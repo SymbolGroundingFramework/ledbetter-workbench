@@ -1,0 +1,11 @@
+{
+  "issues": [
+    {
+      "key": "RAI-1",
+      "summary": "Customer meaning differs between IT and Maintenance",
+      "status": "Open",
+      "description": "IT treats Customer as an integration tenant; Maintenance treats it as a party that owns or operates track. Keep both scoped definitions until reviewed.",
+      "labels": ["customer", "conflict", "it"]
+    }
+  ]
+}

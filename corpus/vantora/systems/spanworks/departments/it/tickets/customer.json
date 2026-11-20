@@ -1,0 +1,11 @@
+{
+  "issues": [
+    {
+      "key": "SPA-1",
+      "summary": "Customer meaning differs between IT and Inspection",
+      "status": "Open",
+      "description": "IT treats Customer as an integration tenant; Inspection treats it as a party that owns or maintains a bridge. Keep both scoped definitions until reviewed.",
+      "labels": ["customer", "conflict", "it"]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Lexicon</h1>
+<p class="lede">Every term the register can bind to a meaning: either a public
+dictionary sense, a private canonical ID minted from the customer's own
+definition, or a ghost — seen, but with nothing to bind it to.</p>
+
+{% if not links %}
+<p class="muted">No grounding has run in this workspace.</p>
+<div class="panel">
+  <p>Run it from a shell, then reload:</p>
+  <pre class="mono">lb lexicon --out out</pre>
+  <p class="dim">Optional public dictionary: <code>--synapedia path\to\synapedia.db</code>.
+    Without one, every term with a definition mints a private canonical ID and
+    every term without one becomes a ghost.</p>
+</div>
+{% else %}
+<div class="panel">
+  <p><strong>{{ total }}</strong> term(s) ·
+    <strong>{{ bound }}</strong> bound ·
+    <strong>{{ counts.get('ghost', 0) }}</strong> ghost(s) ·
+    coverage <strong>{{ coverage }}%</strong></p>
+  <p class="dim">Coverage is bound ÷ total. A ghost is not a failure: it is a
+    term the corpus uses without defining. Public senses are proposals and can
+    be wrong; reviewing one changes its status, never its history.</p>
+</div>
+
+<div class="panel">
+  <table>
+    <tr><th>Term</th><th>Status</th><th>Namespace</th><th>Canonical ID</th>
+      <th>Microgloss</th><th>Definition</th></tr>
+    {% for link in links %}
+    {% set entry = entries.get(link.entry_id) %}
+    <tr>
+      <td>{{ link.term }}</td>
+      <td><span class="badge {{ 'candidate' if link.status == 'ghost' else 'accepted' }}">{{ link.status }}</span></td>
+      <td class="mono">{{ link.namespace or '—' }}</td>
+      <td class="mono">{{ entry.canonical_id if entry else '—' }}</td>
+      <td class="mono">{{ entry.microgloss if entry else '—' }}</td>
+      <td class="muted">{{ (link.definition or '')[:140] }}{% if link.definition and link.definition|length > 140 %}…{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endblock %}

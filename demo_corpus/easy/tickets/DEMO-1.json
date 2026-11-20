@@ -1,0 +1,17 @@
+{
+  "project": "DEMO",
+  "exported_at": "2025-03-01T09:00:00-06:00",
+  "issues": [
+    {
+      "key": "DEMO-1",
+      "summary": "Active customer has two meanings",
+      "type": "Task",
+      "status": "Open",
+      "description": "Sales defines active customer by orders in the last twelve months; Support defines it by an open ticket. Keep both scoped definitions.",
+      "reporter": "Data Governance",
+      "assignee": "Sales Operations",
+      "created": "2025-02-05",
+      "labels": ["customer", "conflict"]
+    }
+  ]
+}

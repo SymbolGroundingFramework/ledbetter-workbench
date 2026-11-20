@@ -1,0 +1,17 @@
+corpus: Ridgeline-like Civil Contractor
+version: 1
+synthetic: true
+owner: Data Architecture (simulated)
+captured_at: 2026-11-09
+source_system: mixed exports from a JD Edwards-style ERP, project controls, materials plants, Confluence, Outlook, Jira
+scope: construction, materials, specialty, federal, and shared ERP ontology terms
+pii: false
+fidelity:
+  - PostgreSQL DDL for five schemas; production ERP customizations are simplified
+  - Confluence pages exported as Markdown; page history not included
+  - email threads exported as .mbox; attachments not included
+  - Jira export is JSON; comments are not included
+  - sample production rows are synthetic and not a statistical sample
+notes: >-
+  Deliberate disagreements are documented in README.md. Do not merge
+  active_project, retainage, or business_unit definitions.

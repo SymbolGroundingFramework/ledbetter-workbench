@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Releases</h1>
+<p class="lede">A release is a frozen copy of the register: exports, domain
+bundles, and a manifest with counts and content hashes. Compare two releases to
+see what changed.</p>
+
+<div class="panel">
+  <form method="post" action="/releases" class="filters">
+    <div><label>Label</label>
+      <input name="label" placeholder="pre-migration baseline"></div>
+    <div><button type="submit">Publish snapshot</button></div>
+  </form>
+  <p class="dim">Written under <code>dist/releases/&lt;timestamp&gt;/</code>.</p>
+</div>
+
+{% if comparison %}
+<div class="panel">
+  <h2>Latest change</h2>
+  <p class="dim">{{ comparison.from }} → {{ comparison.to }}</p>
+  {% if comparison.counts %}
+  <table>
+    <tr><th>Count</th><th class="right">Before</th><th class="right">After</th></tr>
+    {% for name, change in comparison.counts.items() %}
+    <tr><td class="mono">{{ name }}</td>
+        <td class="right">{{ change.before }}</td>
+        <td class="right">{{ change.after }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">No count changes.</p>{% endif %}
+  {% if comparison.classes_added %}
+  <h3>Classes added ({{ comparison.classes_added | length }})</h3>
+  <p class="dim">{% for item in comparison.classes_added[:12] %}{{ item.unit }}/{{ item.department }}:{{ item.label }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+  {% endif %}
+  {% if comparison.classes_removed %}
+  <h3>Classes removed ({{ comparison.classes_removed | length }})</h3>
+  <p class="dim">{% for item in comparison.classes_removed[:12] %}{{ item.unit }}/{{ item.department }}:{{ item.label }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+  {% endif %}
+  {% if comparison.links_added %}
+  <h3>Links added ({{ comparison.links_added | length }})</h3>
+  <p class="dim">{% for item in comparison.links_added[:12] %}{{ item.a }} ↔ {{ item.b }} ({{ item.relation }}, {{ item.status }}){% if not loop.last %}; {% endif %}{% endfor %}</p>
+  {% endif %}
+  {% if comparison.status_changed %}
+  <h3>Status changed ({{ comparison.status_changed | length }})</h3>
+  <p class="dim">{% for item in comparison.status_changed[:12] %}{{ item.a }} ↔ {{ item.b }}: {{ item.from }} → {{ item.to }}{% if not loop.last %}; {% endif %}{% endfor %}</p>
+  {% endif %}
+  {% if comparison.domains_added %}<p>Domains added: {{ comparison.domains_added | join(", ") }}</p>{% endif %}
+  {% if comparison.domains_removed %}<p>Domains removed: {{ comparison.domains_removed | join(", ") }}</p>{% endif %}
+</div>
+{% endif %}
+
+<div class="panel">
+  <h2>Published</h2>
+  {% if snapshots %}
+  <table>
+    <tr><th>Release</th><th>Created</th><th>Label</th>
+        <th class="right">Domains</th><th class="right">Files</th></tr>
+    {% for snap in snapshots %}
+    <tr>
+      <td class="mono">{{ snap.snapshot_id }}</td>
+      <td class="dim">{{ snap.created_at }}</td>
+      <td>{{ snap.label or "—" }}</td>
+      <td class="right">{{ snap.domains | length }}</td>
+      <td class="right">{{ snap.files | length }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="muted">No releases yet. Publish one after a review cycle.</p>
+  {% endif %}
+</div>
+{% endblock %}

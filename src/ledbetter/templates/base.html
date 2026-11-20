@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en" data-theme="{{ theme | default('steel-amber') }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){
+  try{
+    var saved = localStorage.getItem('lb-theme');
+    if(saved === 'dark'){ saved = 'signal-red'; }
+    if(saved === 'light'){ saved = 'steel-amber'; }
+    var valid = ['steel-amber','concrete-crimson','signal-red','safety-orange','blueprint','ledger'];
+    var server = document.documentElement.dataset.theme;
+    if(valid.indexOf(saved) < 0){
+      saved = (server && valid.indexOf(server) >= 0 && server !== 'steel-amber')
+        ? server
+        : ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+           ? 'signal-red' : 'steel-amber');
+    }
+    document.documentElement.dataset.theme = saved;
+  }catch(e){}
+})();
+</script>
+<title>{{ crumb }} · Ledbetter Studio</title>
+<style>
+:root, [data-theme="steel-amber"]{
+  color-scheme: light;
+  --bg:#eef0f1; --panel:#ffffff; --panel2:#e2e7e9; --line:#cbd3d7;
+  --text:#1b2226; --muted:#5f6b72; --dim:#8a959b;
+  --accent:#c46a1b; --accent-2:#3d5a6c; --green:#3f6b4e; --amber:#c46a1b; --red:#a33f35;
+  --side:#182126; --side-ink:#eef3f5; --side-muted:#a7b5bc; --side-line:#2d3b43;
+  --heading-font:Inter,"Segoe UI",system-ui,sans-serif;
+  --heading-size:30px; --heading-weight:650;
+  --shadow:0 1px 2px rgba(27,34,38,.07),0 8px 24px rgba(27,34,38,.04);
+}
+[data-theme="concrete-crimson"]{
+  color-scheme: light;
+  --bg:#ecece9; --panel:#fbfbf9; --panel2:#e2e2dd; --line:#d0d0c8;
+  --text:#1c1c19; --muted:#62625b; --dim:#8a8a81;
+  --accent:#b3261e; --accent-2:#5c6b73; --green:#3f6b4e; --amber:#9a6b2f; --red:#b3261e;
+  --side:#1d1d1b; --side-ink:#f4f1ea; --side-muted:#b3ada1; --side-line:#3a3731;
+  --heading-font:Inter,"Segoe UI",system-ui,sans-serif;
+  --heading-size:30px; --heading-weight:700;
+}
+[data-theme="signal-red"]{
+  color-scheme: dark;
+  --bg:#141414; --panel:#1d1d1d; --panel2:#262626; --line:#3b3b3b;
+  --text:#f2efe9; --muted:#b9b3a9; --dim:#8d877d;
+  --accent:#d7263d; --accent-2:#8d99ae; --green:#7d9b76; --amber:#e0a100; --red:#e63946;
+  --side:#0a0a0a; --side-ink:#f4f0e8; --side-muted:#a9a196; --side-line:#34302b;
+  --heading-font:Inter,"Segoe UI",system-ui,sans-serif;
+  --heading-size:30px; --heading-weight:700;
+}
+[data-theme="safety-orange"]{
+  color-scheme: dark;
+  --bg:#171411; --panel:#211d18; --panel2:#2a251e; --line:#443b30;
+  --text:#f7f0e4; --muted:#c0b3a0; --dim:#938774;
+  --accent:#f26b21; --accent-2:#ffb703; --green:#8aa37e; --amber:#ffb703; --red:#e04a3f;
+  --side:#0c0a08; --side-ink:#faf3e7; --side-muted:#b3a58f; --side-line:#3b3226;
+  --heading-font:Inter,"Segoe UI",system-ui,sans-serif;
+  --heading-size:30px; --heading-weight:700;
+}
+[data-theme="blueprint"]{
+  color-scheme: dark;
+  --bg:#0b1722; --panel:#102435; --panel2:#0c1c2a; --line:#244056;
+  --text:#e7eef5; --muted:#a8bac9; --dim:#758b9e;
+  --accent:#8fc1e3; --accent-2:#d0a35c; --green:#7fb08c; --amber:#d0a35c; --red:#d98a80;
+  --side:#07111a; --side-ink:#eaf2f8; --side-muted:#9db1c2; --side-line:#1b3246;
+  --heading-font:"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  --heading-size:27px; --heading-weight:600;
+}
+[data-theme="ledger"]{
+  color-scheme: light;
+  --bg:#f4efe5; --panel:#fffdf7; --panel2:#ece5d7; --line:#d8cfbe;
+  --text:#232019; --muted:#6c6558; --dim:#918877;
+  --accent:#8a3d2f; --accent-2:#a87832; --green:#416b4e; --amber:#93652b; --red:#9c3d33;
+  --side:#1d1b17; --side-ink:#f0e8d9; --side-muted:#b6ab98; --side-line:#3b352b;
+  --heading-font:Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --heading-size:31px; --heading-weight:600;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:14px/1.55 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--panel);color:var(--text);
+  padding:8px 12px;border:1px solid var(--line);border-radius:6px;z-index:10}
+.skip:focus{left:12px}
+.side{position:fixed;inset:0 auto 0 0;width:238px;background:var(--side);
+  border-right:3px solid var(--accent);padding:22px 16px 16px;
+  display:flex;flex-direction:column;color:var(--side-ink)}
+.brand{font-family:var(--heading-font);font-weight:var(--heading-weight);font-size:17px;
+  letter-spacing:.01em;display:flex;gap:10px;align-items:center;
+  color:var(--side-ink);text-decoration:none}
+.logo{width:24px;height:24px;border-radius:4px;background:var(--accent);position:relative;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);flex:0 0 24px}
+.logo:before,.logo:after{content:"";position:absolute;left:4px;right:4px;height:1px;
+  background:rgba(255,255,255,.72)}
+.logo:before{top:8px;box-shadow:0 5px 0 rgba(255,255,255,.72)}
+.logo:after{top:18px;opacity:.55}
+.ws{color:var(--side-muted);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  margin:8px 0 22px 34px}
+nav{display:flex;flex-direction:column;gap:1px;overflow-y:auto;flex:1;
+  margin:0 -6px;padding:0 6px}
+nav::-webkit-scrollbar{width:8px}
+nav::-webkit-scrollbar-thumb{background:var(--side-line);border-radius:4px}
+.nav-group{margin-bottom:12px}
+.nav-group-label{color:var(--side-muted);font-size:9px;letter-spacing:.16em;
+  text-transform:uppercase;padding:0 11px 5px;opacity:.75;font-weight:600}
+nav a{color:var(--side-muted);padding:6px 11px;border-radius:6px;font-size:12.5px;
+  border-left:2px solid transparent;transition:background .12s,color .12s;
+  display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav a:hover{background:rgba(255,255,255,.05);color:var(--side-ink);text-decoration:none}
+nav a.active{background:rgba(255,255,255,.07);color:var(--side-ink);
+  border-left-color:var(--accent);font-weight:500}
+.foot{margin-top:auto;color:var(--side-muted);font-size:10.5px;line-height:1.7;
+  border-top:1px solid var(--side-line);padding-top:12px}
+.foot a{color:var(--side-ink)}
+main{margin-left:238px;min-height:100vh}
+header{height:52px;border-bottom:1px solid var(--line);display:flex;
+  align-items:center;justify-content:space-between;padding:0 30px;
+  color:var(--muted);font-size:11.5px;background:var(--panel);
+  position:sticky;top:0;z-index:5}
+header .crumb{letter-spacing:.02em}
+header .tools{display:flex;align-items:center;gap:10px}
+.tag{border:1px solid var(--line);border-radius:20px;padding:3px 10px;color:var(--dim);
+  font-size:10.5px;background:var(--panel2);white-space:nowrap}
+.theme{width:auto;background:var(--panel2);color:var(--text);border:1px solid var(--line);
+  border-radius:6px;padding:5px 8px;font-size:10.5px;font-family:inherit;cursor:pointer}
+.theme:hover{border-color:var(--dim)}
+.wrap{padding:34px 30px 48px;max-width:1200px}
+h1{font-family:var(--heading-font);font-size:var(--heading-size);line-height:1.15;
+  margin:0 0 8px;font-weight:var(--heading-weight);letter-spacing:-.015em}
+h1:after{content:"";display:block;width:46px;height:3px;background:var(--accent);
+  margin-top:11px;border-radius:2px}
+h2{font-family:var(--heading-font);font-size:18px;margin:30px 0 10px;
+  font-weight:var(--heading-weight)}
+h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  margin:22px 0 8px;font-weight:600}
+p.lede{color:var(--muted);margin:0 0 24px;max-width:860px;font-size:14.5px}
+.lede strong{color:var(--text)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  padding:15px 16px;box-shadow:var(--shadow)}
+.card .k{color:var(--dim);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase}
+.card .v{font-family:var(--heading-font);font-size:28px;font-weight:var(--heading-weight);
+  margin-top:3px;line-height:1.1}
+.card .s{color:var(--muted);font-size:11px;margin-top:3px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;  padding:18px;margin-top:16px;box-shadow:var(--shadow);overflow:auto}
+.progress{height:10px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:10px 0}
+.progress>div{height:100%;background:var(--accent);transition:width .3s ease}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}
+th{text-align:left;color:var(--dim);font-size:9.5px;letter-spacing:.1em;
+  text-transform:uppercase;padding:8px;border-bottom:2px solid var(--line);
+  background:var(--panel)}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--panel2) 45%,var(--panel))}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;background:var(--panel)}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--panel2) 45%,var(--panel))}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
+.reason{max-width:520px;color:var(--muted);font-size:12px;line-height:1.45}
+.mono{font-family:"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  font-size:11.5px;color:var(--muted);font-variant-ligatures:none}
+.badge{display:inline-block;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;
+  padding:2px 7px;border-radius:10px;border:1px solid var(--line);
+  color:var(--muted);background:var(--panel2);white-space:nowrap}
+.badge.candidate,.badge.open,.badge.proposed,.badge.provisional{color:var(--amber);
+  border-color:color-mix(in srgb,var(--amber) 45%,var(--line));
+  background:color-mix(in srgb,var(--amber) 14%,var(--panel))}
+.badge.accepted,.badge.adjudicated,.badge.conforms{color:var(--green);
+  border-color:color-mix(in srgb,var(--green) 45%,var(--line));
+  background:color-mix(in srgb,var(--green) 14%,var(--panel))}
+.badge.superseded,.badge.disputed,.badge.rejected,.badge.violated,.badge.conflict{color:var(--red);
+  border-color:color-mix(in srgb,var(--red) 45%,var(--line));
+  background:color-mix(in srgb,var(--red) 14%,var(--panel))}
+.badge.deprecated,.badge.distinct{color:var(--muted)}
+.badge.kept{color:var(--accent-2);
+  border-color:color-mix(in srgb,var(--accent-2) 40%,var(--line));
+  background:color-mix(in srgb,var(--accent-2) 12%,var(--panel))}
+.badge.deferred{color:var(--muted)}
+.ok{color:var(--green)} .bad{color:var(--red)} .warn{color:var(--amber)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.doc{max-width:900px;line-height:1.65}
+.doc h1{font-size:25px;margin:4px 0 12px}
+.doc h1:after{display:none}
+.doc h2{font-size:18px;margin:24px 0 8px;padding-top:6px}
+.doc h3{font-size:13px;letter-spacing:.04em;text-transform:none;color:var(--text);
+  margin:18px 0 6px}
+.doc p{margin:0 0 12px}
+.doc ul,.doc ol{margin:6px 0 14px;padding-left:22px}
+.doc li{margin:3px 0}
+.doc blockquote{margin:12px 0;padding:8px 13px;border-left:2px solid var(--accent-2);
+  color:var(--muted);background:var(--panel2)}
+.doc table{margin:12px 0}
+.doc pre{background:var(--panel2);border:1px solid var(--line);border-radius:6px;
+  padding:12px 14px;overflow:auto;font-size:11.5px;line-height:1.5}
+.doc pre code{background:none;border:0;padding:0}
+.doc hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.quote{border-left:2px solid var(--accent-2);padding:9px 13px;color:var(--muted);
+  background:var(--panel2);font-family:"Cascadia Mono",Consolas,monospace;
+  font-size:11.5px;white-space:pre-wrap;border-radius:0 5px 5px 0}
+label{display:block;color:var(--dim);font-size:9.5px;text-transform:uppercase;
+  letter-spacing:.1em;margin:12px 0 4px}
+input,select,textarea{width:100%;background:var(--panel);color:var(--text);
+  border:1px solid var(--line);border-radius:5px;padding:8px 9px;font-size:13px;
+  font-family:inherit}
+input:focus,select:focus,textarea:focus,button:focus-visible{
+  outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px;
+  border-color:var(--accent)}
+button{background:var(--text);color:var(--panel);border:1px solid var(--text);
+  border-radius:5px;padding:9px 16px;font-size:12.5px;font-weight:500;
+  cursor:pointer;margin-top:14px;font-family:inherit;transition:background .12s,border-color .12s}
+button:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+button.danger{background:transparent;color:var(--red);border-color:var(--red)}
+/* compact action buttons inside table rows */
+td button, .rowbtn{margin-top:0;padding:5px 12px;font-size:11px;border-radius:5px;
+  font-weight:600;letter-spacing:.01em}
+.actions{display:inline-flex;gap:8px;align-items:center}
+.actions form{margin:0}
+button.accept{background:var(--green);border-color:var(--green);color:#fff;
+  box-shadow:0 1px 2px rgba(0,0,0,.18)}
+button.accept:hover{background:color-mix(in srgb,var(--green) 80%,#000);
+  border-color:transparent;box-shadow:0 2px 5px rgba(0,0,0,.22)}
+button.accept:active{transform:translateY(1px)}
+button.reject{background:transparent;color:var(--red);border-color:var(--red)}
+button.reject:hover{background:var(--red);color:#fff;
+  box-shadow:0 2px 5px rgba(0,0,0,.22)}
+button.reject:active{transform:translateY(1px)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:color-mix(in srgb,var(--accent) 85%,#000)}
+.showbtn{display:inline-block;font-size:11px;font-weight:600;padding:5px 12px;
+  border-radius:5px;text-decoration:none;border:1px solid;margin-right:6px}
+.showbtn:hover{text-decoration:none;filter:brightness(1.12)}
+.show-green{background:var(--green);border-color:var(--green);color:#fff}
+.show-yellow{background:var(--amber);border-color:var(--amber);color:#fff}
+.show-red{background:var(--red);border-color:var(--red);color:#fff}
+.filters{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px}
+.filters > div{flex:0 0 180px}
+.filters .wide{flex:1 1 240px}
+.error{border:1px solid color-mix(in srgb,var(--red) 45%,var(--line));
+  background:color-mix(in srgb,var(--red) 10%,var(--panel));color:var(--red);
+  padding:10px 12px;border-radius:6px;margin:12px 0}
+.muted{color:var(--muted)} .dim{color:var(--dim)}
+.right{text-align:right}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+code{font-family:"Cascadia Mono","SFMono-Regular",Consolas,monospace;font-size:.92em;
+  background:var(--panel2);border:1px solid var(--line);border-radius:3px;padding:1px 4px}
+@media(max-width:820px){
+  .side{position:static;width:auto;height:auto;padding:14px 16px;flex-direction:row;
+    align-items:center;gap:16px;flex-wrap:wrap;border-right:0;border-bottom:3px solid var(--accent)}
+  .brand{font-size:16px}
+  .ws{display:none}
+  nav{flex-direction:row;overflow-x:auto;gap:4px;width:100%;padding-bottom:2px}
+  nav a{white-space:nowrap;border-left:0;border-bottom:2px solid transparent;
+    padding:7px 9px;font-size:12px}
+  nav a.active{border-left:0;border-bottom-color:var(--accent)}
+  .foot{display:none}
+  main{margin-left:0}
+  header{padding:0 16px}
+  .wrap{padding:24px 16px 40px}
+  h1{font-size:25px}
+  .grid2{grid-template-columns:1fr}
+}
+
+/* Header adapts instead of overlapping between the sidebar breakpoint and wide. */
+.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.tools select{max-width:170px}
+.tools input[name="q"]{min-width:0}
+header{display:flex;align-items:center;gap:12px}
+.crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+@media (max-width:1180px){
+  header{flex-wrap:wrap;padding-top:8px;padding-bottom:8px;row-gap:6px}
+  .crumb{flex:1 1 100%}
+  .tools{flex:1 1 100%;justify-content:flex-start}
+  .tools .tag{display:none}
+  .tools select.theme{max-width:120px}
+  .tools input[name="q"]{width:150px}
+}
+@media (max-width:560px){
+  .tools form{margin-right:0}
+  .tools input[name="q"]{width:120px}
+}
+
+/* Respect a reader who has asked for less motion. */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:0.001ms !important;
+    animation-iteration-count:1 !important;transition-duration:0.001ms !important;
+    scroll-behavior:auto !important}
+}
+.banner{display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+  padding:9px 20px;background:var(--panel2);border-bottom:1px solid var(--accent);
+  font-size:12px}
+.banner a{color:var(--accent);font-weight:600}
+button.linkish{background:none;border:0;color:var(--dim);text-decoration:underline;
+  cursor:pointer;font-size:11px;padding:0}
+label.check{display:flex;gap:9px;align-items:center;text-transform:none;
+  letter-spacing:0;font-size:13px;font-weight:500;margin:10px 0 4px}
+label.check input{width:auto;margin:0}
+a.card{display:block;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--accent)}
+a.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<aside class="side">
+  <a class="brand" href="/" aria-label="Ledbetter Studio home"><span class="logo" aria-hidden="true"></span> Ledbetter Studio</a>
+  <div class="ws">files in · model out</div>
+  {% set nav_groups = [
+    ("Start", [("/welcome", "Welcome", "welcome"),
+               ("/demo", "Demo walkthrough", "demo"),
+               ("/demo-data", "Demo data", "demo-data"),
+               ("/run", "Run analysis", "run"),
+               ("/matches", "Match review", "matches"),
+               ("/search", "Search", "search")]),
+    ("Ontology", [("/ontology", "Ontology", "ontology"),
+               ("/concepts", "Concepts", "concepts"),
+               ("/relationships", "Relationships", "relationships"),
+               ("/rules", "Rules", "rules"),
+               ("/guardrails", "Guardrails", "guardrails"),
+               ("/instances", "Instances", "instances"),
+               ("/vocabulary", "Vocabulary", "vocabulary"),
+               ("/code-systems", "Code systems", "code-systems"),
+               ("/taxonomy", "Taxonomy", "taxonomy"),
+               ("/lint", "Ontology lint", "lint"),
+               ("/axioms", "Axioms", "axioms"),
+               ("/methodology", "Methodology", "methodology"),
+               ("/query", "Query", "query")]),
+    ("Evidence", [("/sources", "Sources", "sources"),
+               ("/candidates", "Candidates", "candidates"),
+               ("/domains", "Domains", "domains"),
+               ("/lineage", "Data movement", "lineage"),
+               ("/provenance", "Evidence trail", "provenance")]),
+    ("Compare", [("/cross-unit", "Compare units", "cross-unit"),
+               ("/table-alignment", "Compare tables", "table-alignment"),
+               ("/systems", "Business units", "systems"),
+               ("/org", "Org structure", "org"),
+               ("/rollups", "Group concepts", "rollups")]),
+    ("Review", [("/reconciliation", "Review term matches", "reconciliation"),
+               ("/calibration", "Automation & trust", "calibration"),
+               ("/questions", "Open questions", "questions"),
+               ("/conflicts", "Conflicts", "conflicts")]),
+    ("More", [("/glossary", "Glossary", "glossary"),
+               ("/lexicon", "Lexicon", "lexicon"),
+               ("/similarity", "Variants", "similarity"),
+               ("/alignment", "Alignment", "alignment"),
+               ("/gaps", "Gaps", "gaps"),
+               ("/kg", "KG architecture", "kg"),
+               ("/export", "Export", "export"),
+               ("/brief", "Executive Brief", "brief"),
+               ("/releases", "Releases", "releases"),
+               ("/docs", "Docs", "docs"),
+               ("/guide", "Guide", "guide"),
+               ("/settings", "Settings", "settings")])] %}
+  <nav aria-label="Primary">
+    {% for group, items in nav_groups %}
+    <div class="nav-group">
+      <div class="nav-group-label">{{ group }}</div>
+      {% for href, label, key in items %}
+      <a href="{{ href }}" class="{{ 'active' if active == key else '' }}"
+         {% if active == key %}aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </nav>
+  <div class="foot">
+    {% if user %}
+      signed in as <strong>{{ user.name }}</strong> · {{ user.role }}<br>
+      <a href="/logout">sign out</a>
+    {% else %}
+      <a href="/login">sign in</a> · read-only
+    {% endif %}
+    <br>local-only · no telemetry<br>{{ db_name | default("studio.db") }}
+  </div>
+</aside>
+<main>
+  <header>
+    <span class="crumb">{{ crumb }}</span>
+    <span class="tools">
+      <form method="post" action="/workspace" style="display:inline-flex;gap:4px;margin-right:10px;align-items:center">
+        <span class="dim" style="font-size:10px;letter-spacing:.08em;text-transform:uppercase"
+              title="Filters which corpus the Sources page shows; the ontology pages report the whole register.">Corpus</span>
+        <select name="name" onchange="this.form.submit()" aria-label="Active workspace"
+                style="background:var(--panel2);color:var(--text);border:1px solid var(--accent);border-radius:6px;padding:5px 8px;font-size:11px;font-weight:600">
+          <option value="all" {% if workspace == 'all' %}selected{% endif %}>All corpora ({{ source_total }})</option>
+          {% for w in workspaces %}
+          <option value="{{ w.name }}" {% if w.name == workspace %}selected{% endif %}>{{ w.label }} ({{ w.sources }})</option>
+          {% endfor %}
+        </select>
+      </form>
+      <form method="get" action="/search" style="display:inline-flex;gap:4px;margin-right:8px">
+        <input name="q" placeholder="Search terms, sources..." aria-label="Search terms and sources"
+               style="width:180px">
+        <button type="submit">Search</button>
+      </form>
+      <span class="tag">{{ tag | default("candidate register") }}</span>
+      <select class="theme" id="themeSelect" aria-label="Color theme">
+        <option value="steel-amber">Steel &amp; Amber</option>
+        <option value="concrete-crimson">Concrete &amp; Crimson</option>
+        <option value="signal-red">Signal Red</option>
+        <option value="safety-orange">Safety Orange</option>
+        <option value="blueprint">Blueprint</option>
+        <option value="ledger">Ledger</option>
+      </select>
+    </span>
+  </header>
+  {% if llm is defined and not llm.configured and not llm_banner_hidden %}
+  <div class="banner" role="status">
+    <span><strong>No model connected.</strong> {{ llm.reason }}</span>
+    <a href="/settings">Configure a model</a>
+    <form method="post" action="/settings/dismiss-llm" style="display:inline">
+      <button type="submit" class="linkish" aria-label="Dismiss this notice">dismiss</button>
+    </form>
+  </div>
+  {% endif %}
+  <div class="wrap" id="content">
+    {% block body %}{% endblock %}
+  </div>
+</main>
+<script>
+/* Tables are written as plain rows; give their header cells column scope so a
+   screen reader can announce the column for each value. */
+(function(){
+  document.querySelectorAll('table').forEach(function(table){
+    var head = table.rows[0];
+    if(!head) return;
+    Array.prototype.forEach.call(head.cells, function(cell){
+      if(cell.tagName === 'TH' && !cell.hasAttribute('scope')) {
+        cell.setAttribute('scope','col');
+      }
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement, sel=document.getElementById('themeSelect');
+  if(!sel) return;
+  sel.value=root.dataset.theme || 'steel-amber';
+  sel.addEventListener('change',function(){
+    var value=sel.value;
+    root.dataset.theme=value;
+    try{ localStorage.setItem('lb-theme',value); }catch(e){}
+    try{
+      var body=new URLSearchParams(); body.set('theme',value);
+      fetch('/settings/theme',{method:'POST',body:body,
+        headers:{'Content-Type':'application/x-www-form-urlencoded'}}).catch(function(){});
+    }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

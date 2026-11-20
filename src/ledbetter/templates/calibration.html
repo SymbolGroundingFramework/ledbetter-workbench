@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Calibration</h1>
+<p class="lede">Model confidence is not a probability until it is measured against
+reviewer decisions. This page reports agreement and what a gated policy would be
+allowed to decide. <strong>Nothing here applies a decision.</strong></p>
+
+<div class="panel">
+  <h2>Reviewed evidence</h2>
+  <table>
+    <tr><th>Scope</th><th class="right">Decided</th><th class="right">Accepted</th>
+        <th class="right">Precision</th></tr>
+    {% for scope in ("reconcile", "table") %}
+    <tr>
+      <td>{{ scope }}</td>
+      <td class="right">{{ report[scope].summary.n }}</td>
+      <td class="right">{{ report[scope].summary.accepted }}</td>
+      <td class="right">
+        {% if report[scope].summary.one_sided %}
+        <span class="warn">unproven</span>
+        {% else %}
+        {{ "%.1f%%" | format((report[scope].summary.precision or 0) * 100) }}
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% for scope in ("reconcile", "table") %}
+  {% if report[scope].summary.one_sided %}
+  <p class="warn">⚠ {{ scope }}: {{ report[scope].summary.warning }}. The
+    auto-accept policy must not enable on one-sided evidence.</p>
+  {% endif %}
+  {% endfor %}
+</div>
+
+{% for scope in ("reconcile", "table") %}
+<div class="panel">
+  <h2>Confidence bins — {{ scope }}</h2>
+  {% if report[scope].bins %}
+  <table>
+    <tr><th>Relation</th><th>Bin</th><th class="right">n</th>
+        <th class="right">Accepted</th><th class="right">Precision</th></tr>
+    {% for row in report[scope].bins %}
+    <tr>
+      <td class="mono">{{ row.relation }}</td>
+      <td class="mono">{{ row.bin }}</td>
+      <td class="right">{{ row.n }}</td>
+      <td class="right">{{ row.accepted }}</td>
+      <td class="right">{{ "%.0f%%" | format(row.precision * 100) }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="muted">No reviewed decisions yet. Calibration needs accepted or
+    rejected proposals; unresolved ones do not teach the model anything.</p>
+  {% endif %}
+</div>
+{% endfor %}
+
+<div class="panel">
+  <h2>Policy dry run</h2>
+  <p>Target precision <strong>{{ "%.0f%%" | format(policy.target * 100) }}</strong>,
+     minimum sample <strong>{{ policy.min_n }}</strong>.</p>
+  <p>Status:
+    {% if policy.enabled %}<span class="badge accepted">threshold found</span>
+    {% else %}<span class="badge unresolved">not enabled</span>{% endif %}</p>
+  <ul>
+    {% for reason in policy.reasons %}<li class="muted">{{ reason }}</li>{% endfor %}
+  </ul>
+  <table>
+    <tr><th>Scope</th><th class="right">Threshold</th>
+        <th class="right">Eligible now</th></tr>
+    <tr><td>term proposals</td>
+        <td class="right">{{ policy.thresholds.reconcile if policy.thresholds.reconcile is not none else "—" }}</td>
+        <td class="right">{{ policy.eligible.reconcile }}</td></tr>
+    <tr><td>table matches</td>
+        <td class="right">{{ policy.thresholds.table if policy.thresholds.table is not none else "—" }}</td>
+        <td class="right">{{ policy.eligible.table }}</td></tr>
+  </table>
+  {% if policy.reject.table %}
+  <p><strong>{{ policy.reject.table }}</strong> would be provisionally rejected:
+    {{ policy.reject.reason }}.</p>
+  {% endif %}
+  {% if policy.escalate.reconcile %}
+  <p><strong>{{ policy.escalate.reconcile }}</strong> escalation(s):
+    {{ policy.escalate.reason }}. They are excluded from the policy.</p>
+  {% if policy.escalations %}
+  <table>
+    <tr><th>Term pair</th><th>Contexts</th><th class="right">Confidence</th></tr>
+    {% for item in policy.escalations %}
+    <tr>
+      <td class="mono">{{ item.term_a }} ↔ {{ item.term_b }}</td>
+      <td class="dim">{{ item.context_a }} vs {{ item.context_b }}</td>
+      <td class="right">{{ "%.2f" | format(item.confidence or 0) }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+  {% endif %}
+  {% if policy.sample %}
+  <h3>Would be eligible (sample)</h3>
+  <table>
+    <tr><th>Item</th><th>Relation</th><th class="right">Confidence</th></tr>
+    {% for item in policy.sample %}
+    <tr>
+      <td class="mono">{{ item.term_a or item.a_table }} ↔ {{ item.term_b or item.b_table }}</td>
+      <td>{{ item.relation or item.relationship }}</td>
+      <td class="right">{{ "%.2f" | format(item.confidence or 0) }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+  <p class="dim">{{ policy.note }}</p>
+</div>
+
+<div class="panel">
+  <h2>Provisional decisions</h2>
+  {% if applied %}<p><strong>{{ applied }}</strong> provisional decision(s) applied. They are excluded from concept merging and can be revoked.</p>{% endif %}
+  {% if revoked %}<p><strong>{{ revoked }}</strong> provisional decision(s) returned to the queue.</p>{% endif %}
+  <p>Audit status:
+    {% if audit.state == "healthy" %}<span class="badge accepted">healthy</span>
+    {% elif audit.state == "demoted" %}<span class="badge conflict">demoted</span>
+    {% else %}<span class="badge unresolved">pending</span>{% endif %}
+    — {{ audit.reason }}.</p>
+  <p><strong>{{ provisional }}</strong> provisional now. Audited:
+     <strong>{{ metrics.audited }}</strong> · upheld <strong>{{ metrics.upheld }}</strong>
+     · agreement {{ "%.0f%%" | format((metrics.agreement or 0) * 100) }}.</p>
+  {% if policy.enabled %}
+  <form method="post" action="/calibration/apply" style="display:inline">
+    <button type="submit">Apply policy provisionally</button>
+  </form>
+  {% else %}
+  <p class="muted">Policy cannot act: no threshold with enough evidence.</p>
+  {% endif %}
+  {% if provisional %}
+  <form method="post" action="/calibration/revoke" style="display:inline">
+    <button type="submit">Revoke all provisional</button>
+  </form>
+  {% endif %}
+  <form method="post" action="/calibration/enforce" style="display:inline">
+    <button type="submit">Check audit and reopen if demoted</button>
+  </form>
+  {% if sample %}
+  <h3>Audit sample</h3>
+  <table>
+    <tr><th>Item</th><th>Relation</th><th class="right">Confidence</th></tr>
+    {% for row in sample %}
+    <tr>
+      <td class="mono">{{ row.term_a or row.a_table }} ↔ {{ row.term_b or row.b_table }}</td>
+      <td>{{ row.relation or row.relationship }}</td>
+      <td class="right">{{ "%.2f" | format(row.confidence or 0) }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+</div>
+{% endblock %}

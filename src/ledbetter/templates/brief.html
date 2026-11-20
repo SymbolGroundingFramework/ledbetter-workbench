@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Executive Brief</h1>
+<p class="lede">Generated from the register, every statement traceable to rows and spans.
+This is a narrative view of evidence, not a claim of completeness.</p>
+
+<div class="cards">
+  <div class="card"><div class="k">Sources read</div><div class="v">{{ counts.sources }}</div></div>
+  <div class="card"><div class="k">Types proposed</div><div class="v">{{ counts.candidates }}</div></div>
+  <div class="card"><div class="k">Definitions</div><div class="v">{{ counts.definitions }}</div></div>
+  <div class="card"><div class="k">Unresolved conflicts</div>
+    <div class="v">{{ disputes | selectattr("status", "equalto", "open") | list | length }}</div></div>
+</div>
+
+<h2>Evidence posture</h2>
+<div class="panel">
+  <p class="{{ 'ok' if prov.ok else 'bad' }}">
+    {{ prov.with_span }} of {{ prov.candidates }} candidates carry a source, locator, and quote.
+    {% if not prov.ok %}{{ prov.missing | length }} candidate(s) failed the provenance gate.{% endif %}
+  </p>
+  <p class="muted">{{ counts.gaps }} gap item(s) record what could not be determined. A gap is a
+    legal output; a guess is a defect.</p>
+</div>
+
+<h2>Where the organization disagrees</h2>
+<div class="panel">
+  {% if disputes %}
+  <table>
+    <tr><th>Term</th><th>Holders</th><th>Status</th></tr>
+    {% for d in disputes %}
+    <tr><td>{{ d.term }}</td><td class="muted">{{ d.holder_a }} vs {{ d.holder_b }}</td>
+      <td><span class="badge {{ d.status }}">{{ d.status }}</span></td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">No definition conflicts were found in the supplied corpus.</p>{% endif %}
+</div>
+
+<h2>What remains unresolved</h2>
+<div class="panel">
+  {% if gaps %}
+  <table>
+    <tr><th>Kind</th><th>Subject</th><th>Reason</th></tr>
+    {% for g in gaps[:40] %}
+    <tr><td><span class="badge">{{ g.kind }}</span></td><td>{{ g.subject }}</td>
+      <td class="muted">{{ g.reason }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">No gaps recorded.</p>{% endif %}
+</div>
+{% endblock %}

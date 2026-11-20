@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Analysis run</h1>
+<p class="lede">Stage-level progress. A stopped run is marked interrupted and can
+be retried; it does not silently restart inside a parser.</p>
+
+<div class="panel" id="job" data-job="{{ job.job_id }}">
+  <p class="mono">{{ job.job_id }}</p>
+  <p>Folder: <span class="mono">{{ job.folder }}</span></p>
+  <p>Status: <span id="status" class="badge candidate">{{ job.status }}</span>
+     · Stage: <span id="stage">{{ job.stage }}</span>
+     · Files: <span id="files">{{ job.files }}</span></p>
+  <div class="progress"><div id="bar" style="width: {{ job.progress }}%"></div></div>
+  <p id="message" class="muted">{{ job.message or '' }}</p>
+  <p id="error" class="bad">{{ job.error or '' }}</p>
+
+  {% if job.status in ("queued", "running") %}
+  <form method="post" action="/jobs/{{ job.job_id }}/cancel">
+    <button type="submit">Cancel</button>
+  </form>
+  {% else %}
+  <form method="post" action="/jobs/{{ job.job_id }}/retry">
+    <button type="submit">Retry from start</button>
+  </form>
+  {% endif %}
+  <p class="dim">Retry is idempotent: ingest uses content hashes and discovery
+    rebuilds derived rows. Read
+    <a href="/docs/analysis-runs">Analysis runs</a>.</p>
+</div>
+
+{% if summary %}
+<h2>What this run produced</h2>
+<div class="panel">
+  {% if summary.counts %}
+  <table>
+    <tr><th>Measure</th><th class="right">Count</th></tr>
+    {% for k, v in summary.counts.items() %}
+    <tr><td>{{ k }}</td><td class="right">{{ v }}</td></tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  {% if summary.provenance.candidates %}
+  <p class="{{ 'ok' if summary.provenance.ok else 'bad' }}">
+    Evidence: {{ summary.provenance.with_span }}/{{ summary.provenance.candidates }}
+    candidate(s) carry a source, a locator, and an exact quote.
+    {% if summary.provenance.quote_verified is defined %}
+    {{ summary.provenance.quote_verified }} quote(s) were found in the cited file{% if summary.provenance.quote_unverified %};
+    {{ summary.provenance.quote_unverified | length }} were not{% endif %}.
+    {% endif %}
+    {% if summary.provenance.missing %} {{ summary.provenance.missing | length }}
+    became gaps.{% endif %}</p>
+  {% endif %}
+
+  {% if summary.llm and summary.llm.enabled %}
+  <p class="{{ 'bad' if summary.llm.errors else 'ok' }}">
+    LLM: {{ summary.llm.calls }} call(s), {{ summary.llm.errors | length }} error(s).
+    {% if summary.llm.accepted %}
+    Accepted {{ summary.llm.accepted.definitions }} definition(s),
+    {{ summary.llm.accepted.concepts }} concept(s),
+    {{ summary.llm.accepted.relations }} relation(s).
+    {% endif %}
+    {% if summary.llm.errors %}
+    <span class="dim">See the gap register for the error text.</span>
+    {% endif %}</p>
+  {% endif %}
+
+  {% if summary.changes %}
+  <p>Corpus: {{ summary.changes.files_after }} file(s)
+    {% if summary.changes.baseline %}·
+    {{ summary.changes.added | length }} added,
+    {{ summary.changes.changed | length }} changed,
+    {{ summary.changes.removed | length }} removed,
+    {{ summary.changes.unchanged }} unchanged
+    {% else %}· first run in this output folder{% endif %}
+    · <a href="/docs/analysis-runs">what changed</a></p>
+  {% endif %}
+</div>
+{% endif %}
+
+<script>
+const job = document.getElementById("job").dataset.job;
+async function poll() {
+  const r = await fetch(`/jobs/${job}/status`, {cache: "no-store"});
+  if (!r.ok) return;
+  const j = await r.json();
+  document.getElementById("status").textContent = j.status;
+  document.getElementById("stage").textContent = j.stage;
+  document.getElementById("files").textContent = j.files;
+  document.getElementById("bar").style.width = j.progress + "%";
+  document.getElementById("message").textContent = j.message || "";
+  document.getElementById("error").textContent = j.error || "";
+  if (["queued", "running"].includes(j.status)) setTimeout(poll, 2000);
+}
+setTimeout(poll, 800);
+</script>
+{% endblock %}

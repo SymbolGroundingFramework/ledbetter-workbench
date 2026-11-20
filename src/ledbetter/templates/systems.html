@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Systems</h1>
+<p class="lede">A corpus may contain sister companies or independently governed
+systems. Their classes are namespaced, never merged.</p>
+<p class="dim">Only same-department pairs are linked: the same string in a different domain is a name collision, not a match. Cross-system links shown here are advisory. Concept-level mappings
+  are proposed and decided on <a href="/reconciliation">Reconciliation</a>; this
+  page is a scope overview, not a second decision register.</p>
+
+<div class="panel">
+  <table>
+    <tr><th>System</th><th class="right">Sources</th><th class="right">Tables</th>
+        <th class="right">Classes</th></tr>
+    {% for name, data in systems.items() %}
+    <tr><td class="mono"><a href="/systems/{{ name | urlencode }}">{{ name }}</a></td><td class="right">{{ data.sources }}</td>
+      <td class="right">{{ data.tables }}</td><td class="right">{{ data.classes }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+
+<h2>Same domain across units</h2>
+<div class="panel">
+  <p class="dim">HR in one unit against HR in another is a same-domain match.
+    Filter and compare at <a href="/cross-unit">Cross-unit alignment</a>.</p>
+</div>
+
+<h2>All cross-system proposals</h2>
+<div class="panel">
+  {% if links %}
+  <table>
+    <tr><th>A</th><th>B</th><th>Relation</th><th class="right">Confidence</th><th>Method</th></tr>
+    {% for l in links %}
+    <tr><td class="mono">{{ l.system_a }}{% if l.department_a %}/{{ l.department_a }}{% endif %}:{{ l.label_a }}</td>
+      <td class="mono">{{ l.system_b }}{% if l.department_b %}/{{ l.department_b }}{% endif %}:{{ l.label_b }}</td>
+      <td><span class="badge">{{ l.relation }}</span></td>
+      <td class="right">{{ "%.2f"|format(l.confidence or 0) }}</td>
+      <td class="muted">{{ l.method }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="muted">No cross-system links proposed. A single-system corpus is the
+    normal case; use <code>systems/&lt;name&gt;/...</code> to declare sister
+    systems, then run <code>lb systems</code>.</p>
+  {% endif %}
+</div>
+{% endblock %}

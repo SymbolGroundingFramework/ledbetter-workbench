@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Conflict Explorer</h1>
+<p class="lede">Same term, different definitions. Both stay visible with their holder and
+date until a named reviewer rules. Ruling never deletes the loser.</p>
+<div class="panel">
+  <table>
+    <tr><th>Term</th><th>A</th><th>B</th><th>Classification</th><th>Severity</th><th>Status</th><th></th></tr>
+    {% for d in rows %}
+    <tr>
+      <td>{{ d.term }}</td>
+      <td>{{ d.holder_a }}<div class="dim">{{ d.at_a }}</div></td>
+      <td>{{ d.holder_b }}<div class="dim">{{ d.at_b }}</div></td>
+      <td><span class="badge candidate">{{ classes[d.disagreement_id] }}</span></td>
+      <td>{{ d.severity }}</td>
+      <td><span class="badge {{ d.status }}">{{ d.status }}</span></td>
+      <td class="right"><a href="/conflicts/{{ d.disagreement_id }}">open</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% if not rows %}<p class="muted">No conflict rows.</p>{% endif %}
+</div>
+{% endblock %}

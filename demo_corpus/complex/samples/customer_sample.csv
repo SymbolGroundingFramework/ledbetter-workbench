@@ -1,0 +1,201 @@
+cust_id,cust_nm,cust_type,email,business_unit_id,created_dt
+1,Pinnacle Logistics,prospect,pinnacle.logistics@example.com,6,2025-02-11
+2,Crescent Industries,prospect,crescent.industries@example.com,5,2021-03-25
+3,Westgate Works,churned,westgate.works@example.com,2,2023-09-28
+4,Blue Harbor Retail Group,active,blue.harbor.retail.group@example.com,5,2021-12-19
+5,Clearpath Systems,prospect,clearpath.systems@example.com,6,2023-01-21
+6,Westgate Logistics,prospect,westgate.logistics@example.com,1,2023-04-06
+7,Pinnacle Holdings,active,pinnacle.holdings@example.com,5,2020-12-01
+8,Lakeside Manufacturing,churned,lakeside.manufacturing@example.com,6,2022-08-21
+9,Oakline Industries,active,oakline.industries@example.com,1,2021-05-14
+10,Keystone Holdings,active,keystone.holdings@example.com,2,2021-12-20
+11,Clearpath Works,active,clearpath.works@example.com,3,2021-06-17
+12,Blue Harbor Works,churned,blue.harbor.works@example.com,1,2020-09-18
+13,Fairview Partners,prospect,fairview.partners@example.com,3,2025-03-16
+14,Northwind Logistics,active,northwind.logistics@example.com,2,2024-02-02
+15,Clearpath Services,active,clearpath.services@example.com,6,2022-05-07
+16,Vista Supply,active,vista.supply@example.com,1,2022-08-20
+17,Ironwood Holdings,active,ironwood.holdings@example.com,1,2024-06-13
+18,Oakline Works,active,oakline.works@example.com,3,2024-12-01
+19,Crescent Retail Group,active,crescent.retail.group@example.com,4,2024-10-20
+20,Lakeside Retail Group,prospect,lakeside.retail.group@example.com,1,2019-10-18
+21,Cascade Retail Group,prospect,cascade.retail.group@example.com,2,2022-02-14
+22,Redwood Works,active,redwood.works@example.com,2,2024-04-21
+23,Redwood Logistics,prospect,redwood.logistics@example.com,6,2019-08-10
+24,Pinnacle Logistics,prospect,pinnacle.logistics@example.com,2,2021-02-23
+25,Pioneer Manufacturing,churned,pioneer.manufacturing@example.com,4,2025-03-04
+26,Pinnacle Works,prospect,pinnacle.works@example.com,2,2023-07-23
+27,Redwood Partners,prospect,redwood.partners@example.com,4,2021-12-22
+28,Pioneer Services,churned,pioneer.services@example.com,2,2021-02-16
+29,Cascade Supply,prospect,cascade.supply@example.com,5,2024-05-06
+30,Vista Manufacturing,prospect,vista.manufacturing@example.com,2,2019-10-08
+31,Fairview Retail Group,churned,fairview.retail.group@example.com,5,2019-12-02
+32,Keystone Supply,active,keystone.supply@example.com,2,2021-12-23
+33,Fairview Services,churned,fairview.services@example.com,4,2025-04-25
+34,Northline Works,active,northline.works@example.com,3,2019-10-09
+35,Highland Services,active,highland.services@example.com,1,2025-03-21
+36,Fairview Logistics,active,fairview.logistics@example.com,3,2022-02-28
+37,Westgate Holdings,active,westgate.holdings@example.com,3,2019-07-28
+38,Crescent Services,prospect,,2,2023-12-15
+39,Crescent Works,prospect,crescent.works@example.com,5,2019-05-28
+40,Keystone Works,active,keystone.works@example.com,3,2019-06-13
+41,Redwood Retail Group,prospect,redwood.retail.group@example.com,5,2020-09-25
+42,Lakeside Manufacturing,active,lakeside.manufacturing@example.com,6,2022-09-22
+43,Crescent Retail Group,active,crescent.retail.group@example.com,4,2021-06-30
+44,Pioneer Holdings,active,pioneer.holdings@example.com,6,2021-03-02
+45,Granite Bay Logistics,active,granite.bay.logistics@example.com,3,2019-04-24
+46,Granite Bay Manufacturing,active,,4,2024-09-25
+47,Keystone Retail Group,active,,6,2021-03-18
+48,Northline Holdings,active,northline.holdings@example.com,3,2024-09-08
+49,Crescent Holdings,churned,crescent.holdings@example.com,6,2023-04-02
+50,Summit Supply,active,summit.supply@example.com,2,2023-10-27
+51,Atlas Holdings,churned,atlas.holdings@example.com,6,2020-11-26
+52,Copperfield Works,active,copperfield.works@example.com,2,2021-03-26
+53,Cascade Retail Group,churned,cascade.retail.group@example.com,6,2025-06-15
+54,Westgate Partners,churned,westgate.partners@example.com,6,2019-01-23
+55,Oakline Logistics,churned,oakline.logistics@example.com,4,2019-07-25
+56,Ironwood Systems,active,ironwood.systems@example.com,4,2024-08-29
+57,Harbor Systems,active,harbor.systems@example.com,6,2022-02-09
+58,Vista Systems,active,vista.systems@example.com,3,2021-08-18
+59,Riverside Works,prospect,riverside.works@example.com,6,2021-05-26
+60,Crescent Holdings,churned,crescent.holdings@example.com,5,2019-03-22
+61,Oakline Supply,churned,oakline.supply@example.com,4,2025-01-13
+62,Harbor Supply,active,harbor.supply@example.com,4,2022-10-08
+63,Beacon Manufacturing,churned,beacon.manufacturing@example.com,4,2025-04-30
+64,Northline Partners,active,northline.partners@example.com,3,2021-05-16
+65,Riverside Partners,active,riverside.partners@example.com,4,2019-03-21
+66,Cascade Holdings,active,cascade.holdings@example.com,1,2021-10-09
+67,Northwind Supply,active,northwind.supply@example.com,4,2021-11-15
+68,Summit Supply,prospect,summit.supply@example.com,5,2019-04-16
+69,Keystone Partners,churned,keystone.partners@example.com,1,2022-05-20
+70,Atlas Logistics,prospect,atlas.logistics@example.com,5,2022-10-29
+71,Crescent Systems,prospect,crescent.systems@example.com,6,2020-09-18
+72,Clearpath Works,active,clearpath.works@example.com,4,2023-11-20
+73,Keystone Services,active,keystone.services@example.com,4,2021-09-25
+74,Keystone Supply,churned,keystone.supply@example.com,4,2021-05-18
+75,Granite Bay Holdings,active,granite.bay.holdings@example.com,5,2021-02-21
+76,Clearpath Partners,churned,clearpath.partners@example.com,4,2019-03-12
+77,Lakeside Partners,active,lakeside.partners@example.com,3,2023-10-09
+78,Harbor Holdings,active,harbor.holdings@example.com,1,2021-02-27
+79,Clearpath Works,active,clearpath.works@example.com,5,2022-03-05
+80,Redwood Services,active,redwood.services@example.com,2,2022-01-28
+81,Cascade Works,active,cascade.works@example.com,4,2020-02-25
+82,Keystone Services,churned,keystone.services@example.com,4,2020-04-12
+83,Beacon Systems,prospect,beacon.systems@example.com,5,2022-05-29
+84,Lakeside Logistics,churned,lakeside.logistics@example.com,4,2024-01-20
+85,Copperfield Supply,churned,copperfield.supply@example.com,2,2021-05-14
+86,Northline Manufacturing,active,northline.manufacturing@example.com,1,2023-08-01
+87,Atlas Systems,active,,1,2021-08-14
+88,Pinnacle Supply,active,pinnacle.supply@example.com,3,2020-08-05
+89,Summit Services,active,summit.services@example.com,3,2024-08-11
+90,Pioneer Logistics,prospect,pioneer.logistics@example.com,1,2020-01-10
+91,Fairview Supply,prospect,fairview.supply@example.com,2,2024-04-11
+92,Pioneer Services,active,pioneer.services@example.com,1,2024-04-09
+93,Riverside Holdings,prospect,riverside.holdings@example.com,3,2023-06-29
+94,Harbor Industries,churned,harbor.industries@example.com,5,2019-01-05
+95,Harbor Systems,churned,,6,2023-12-16
+96,Redwood Services,active,redwood.services@example.com,1,2019-04-29
+97,Atlas Retail Group,active,atlas.retail.group@example.com,4,2020-01-17
+98,Ironwood Systems,prospect,ironwood.systems@example.com,5,2022-01-24
+99,Sterling Systems,active,sterling.systems@example.com,2,2024-09-12
+100,Blue Harbor Logistics,active,blue.harbor.logistics@example.com,3,2019-01-11
+101,Copperfield Supply,churned,copperfield.supply@example.com,3,2025-03-10
+102,Beacon Systems,active,beacon.systems@example.com,2,2023-08-10
+103,Clearpath Systems,churned,clearpath.systems@example.com,4,2019-06-01
+104,Keystone Holdings,prospect,keystone.holdings@example.com,1,2020-08-13
+105,Pinnacle Manufacturing,prospect,pinnacle.manufacturing@example.com,6,2019-11-25
+106,Fairview Works,churned,fairview.works@example.com,5,2019-05-28
+107,Lakeside Services,active,lakeside.services@example.com,4,2020-11-12
+108,Northwind Industries,active,northwind.industries@example.com,2,2021-09-27
+109,Keystone Manufacturing,active,keystone.manufacturing@example.com,4,2025-07-16
+110,Pioneer Services,churned,pioneer.services@example.com,4,2022-03-24
+111,Summit Logistics,churned,summit.logistics@example.com,6,2021-10-21
+112,Copperfield Retail Group,churned,copperfield.retail.group@example.com,4,2025-05-31
+113,Copperfield Services,prospect,copperfield.services@example.com,5,2019-07-20
+114,Clearpath Systems,active,clearpath.systems@example.com,2,2021-02-17
+115,Fairview Manufacturing,prospect,fairview.manufacturing@example.com,1,2025-07-01
+116,Blue Harbor Logistics,active,blue.harbor.logistics@example.com,5,2023-02-07
+117,Granite Bay Manufacturing,active,granite.bay.manufacturing@example.com,6,2022-10-19
+118,Pioneer Logistics,active,pioneer.logistics@example.com,5,2023-02-07
+119,Beacon Industries,active,beacon.industries@example.com,5,2023-04-10
+120,Highland Logistics,active,highland.logistics@example.com,5,2021-06-25
+121,Pinnacle Systems,active,pinnacle.systems@example.com,1,2019-06-02
+122,Sterling Logistics,prospect,sterling.logistics@example.com,3,2025-01-21
+123,Clearpath Manufacturing,churned,clearpath.manufacturing@example.com,3,2019-05-15
+124,Redwood Systems,churned,redwood.systems@example.com,5,2023-01-09
+125,Granite Bay Retail Group,prospect,granite.bay.retail.group@example.com,6,2019-03-29
+126,Riverside Retail Group,active,riverside.retail.group@example.com,5,2021-06-03
+127,Lakeside Holdings,active,lakeside.holdings@example.com,2,2025-01-21
+128,Summit Logistics,prospect,summit.logistics@example.com,5,2022-08-19
+129,Granite Bay Industries,active,granite.bay.industries@example.com,4,2024-01-11
+130,Vista Supply,prospect,vista.supply@example.com,6,2024-11-05
+131,Pinnacle Industries,prospect,pinnacle.industries@example.com,4,2023-12-22
+132,Northline Holdings,active,,6,2022-08-24
+133,Atlas Works,active,atlas.works@example.com,6,2025-03-08
+134,Redwood Partners,churned,redwood.partners@example.com,4,2023-08-31
+135,Riverside Partners,active,riverside.partners@example.com,1,2020-01-09
+136,Northline Partners,prospect,northline.partners@example.com,5,2025-04-19
+137,Fairview Logistics,churned,fairview.logistics@example.com,6,2019-07-30
+138,Atlas Services,active,atlas.services@example.com,2,2020-03-19
+139,Harbor Holdings,prospect,harbor.holdings@example.com,5,2025-03-30
+140,Fairview Services,prospect,fairview.services@example.com,3,2019-01-26
+141,Blue Harbor Supply,churned,,6,2024-12-12
+142,Crescent Systems,active,crescent.systems@example.com,1,2020-09-29
+143,Atlas Industries,prospect,atlas.industries@example.com,4,2022-01-23
+144,Vista Logistics,active,vista.logistics@example.com,5,2022-06-17
+145,Beacon Supply,prospect,,3,2022-03-31
+146,Northwind Systems,churned,northwind.systems@example.com,5,2025-04-07
+147,Highland Logistics,churned,highland.logistics@example.com,1,2024-02-27
+148,Riverside Supply,churned,riverside.supply@example.com,1,2023-07-18
+149,Riverside Manufacturing,churned,riverside.manufacturing@example.com,1,2021-09-23
+150,Beacon Works,prospect,beacon.works@example.com,3,2020-11-19
+151,Pinnacle Logistics,active,pinnacle.logistics@example.com,2,2020-02-26
+152,Redwood Manufacturing,active,redwood.manufacturing@example.com,4,2025-04-28
+153,Pioneer Supply,active,pioneer.supply@example.com,1,2024-04-04
+154,Copperfield Services,prospect,copperfield.services@example.com,4,2024-01-26
+155,Highland Services,prospect,highland.services@example.com,4,2024-03-10
+156,Clearpath Industries,churned,clearpath.industries@example.com,5,2024-05-02
+157,Cascade Systems,prospect,cascade.systems@example.com,5,2020-12-07
+158,Westgate Systems,churned,westgate.systems@example.com,3,2023-05-06
+159,Riverside Supply,prospect,riverside.supply@example.com,1,2025-04-04
+160,Copperfield Services,active,copperfield.services@example.com,3,2023-05-25
+161,Westgate Logistics,active,westgate.logistics@example.com,6,2024-11-26
+162,Fairview Partners,active,,4,2021-02-25
+163,Blue Harbor Manufacturing,prospect,blue.harbor.manufacturing@example.com,6,2024-11-26
+164,Riverside Supply,active,riverside.supply@example.com,6,2023-11-28
+165,Highland Retail Group,churned,highland.retail.group@example.com,2,2024-12-27
+166,Sterling Retail Group,active,sterling.retail.group@example.com,3,2023-04-14
+167,Crescent Manufacturing,active,crescent.manufacturing@example.com,3,2019-08-02
+168,Highland Works,prospect,highland.works@example.com,1,2020-10-18
+169,Vista Manufacturing,churned,vista.manufacturing@example.com,3,2019-04-20
+170,Beacon Works,active,beacon.works@example.com,1,2022-07-29
+171,Westgate Holdings,active,westgate.holdings@example.com,6,2020-07-22
+172,Sterling Systems,prospect,sterling.systems@example.com,2,2020-09-04
+173,Clearpath Supply,churned,clearpath.supply@example.com,1,2021-09-03
+174,Atlas Systems,prospect,atlas.systems@example.com,1,2024-10-11
+175,Westgate Manufacturing,active,westgate.manufacturing@example.com,2,2019-12-17
+176,Highland Logistics,prospect,highland.logistics@example.com,3,2021-11-04
+177,Highland Logistics,active,highland.logistics@example.com,2,2019-07-01
+178,Riverside Manufacturing,churned,riverside.manufacturing@example.com,1,2024-02-18
+179,Redwood Industries,active,redwood.industries@example.com,4,2025-02-02
+180,Cascade Retail Group,active,cascade.retail.group@example.com,3,2020-05-24
+181,Crescent Partners,churned,crescent.partners@example.com,6,2024-07-30
+182,Vista Services,prospect,vista.services@example.com,5,2021-01-09
+183,Riverside Logistics,prospect,riverside.logistics@example.com,2,2023-12-24
+184,Cascade Holdings,churned,cascade.holdings@example.com,6,2023-07-22
+185,Clearpath Manufacturing,prospect,clearpath.manufacturing@example.com,1,2020-06-01
+186,Oakline Holdings,active,oakline.holdings@example.com,6,2024-01-17
+187,Highland Systems,prospect,highland.systems@example.com,6,2022-02-15
+188,Ironwood Industries,active,ironwood.industries@example.com,3,2021-12-02
+189,Redwood Supply,active,redwood.supply@example.com,2,2019-10-31
+190,Westgate Systems,prospect,westgate.systems@example.com,6,2019-09-23
+191,Copperfield Services,active,copperfield.services@example.com,3,2024-09-14
+192,Redwood Manufacturing,active,redwood.manufacturing@example.com,5,2025-06-02
+193,Harbor Manufacturing,prospect,,5,2023-08-10
+194,Keystone Logistics,active,keystone.logistics@example.com,6,2024-10-20
+195,Oakline Works,active,oakline.works@example.com,5,2019-08-15
+196,Vista Manufacturing,active,vista.manufacturing@example.com,3,2024-10-26
+197,Northline Services,active,northline.services@example.com,5,2024-12-25
+198,Pinnacle Manufacturing,active,pinnacle.manufacturing@example.com,5,2019-06-18
+199,Northwind Logistics,prospect,northwind.logistics@example.com,5,2023-09-03
+200,Northwind Systems,active,northwind.systems@example.com,3,2024-02-01

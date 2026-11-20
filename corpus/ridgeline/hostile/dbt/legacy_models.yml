@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: invoice_header
+    description: Legacy billing header exposed as a dbt model.
+    columns:
+      - name: inv_no
+        description: Invoice number.
+        tests:
+          - unique
+          - not_null
+      - name: invoicedt
+        description: Invoice issue date.
+      - name: cust_nm
+        description: Customer legal name.
+        tests:
+          - not_null
+
+  - name: job_master
+    description: Legacy job master exposed as a dbt model.
+    columns:
+      - name: job_no
+        description: Project number in the legacy system.
+        tests:
+          - unique
+      - name: contract_amt
+        description: Original contract amount.

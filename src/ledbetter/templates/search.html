@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Search</h1>
+<p class="lede">One place to locate a term across candidates, definitions,
+sources, reconciliation, and table alignment. Filters scope the question.</p>
+
+<form class="filters" method="get" action="/search">
+  <div><label>Query</label><input name="q" value="{{ result.query }}" placeholder="customer"></div>
+  <div><label>Business unit</label>
+    <select name="unit"><option value="">any</option>
+      {% for unit in result.units %}
+      <option value="{{ unit }}" {% if unit == result.unit %}selected{% endif %}>{{ unit }}</option>
+      {% endfor %}
+    </select></div>
+  <div><label>Domain</label>
+    <select name="domain"><option value="">any</option>
+      {% for domain in result.domains %}
+      <option value="{{ domain }}" {% if domain == result.domain %}selected{% endif %}>{{ domain }}</option>
+      {% endfor %}
+    </select></div>
+  <div><button type="submit">Search</button></div>
+</form>
+
+{% if result.query and not result.groups %}
+<div class="panel"><p class="muted">No match for “{{ result.query }}”.</p></div>
+{% endif %}
+
+{% for group in result.groups %}
+<div class="panel">
+  <h2>{{ group.name }}</h2>
+  <table>
+    <tr><th>Result</th><th>Detail</th><th>Scope</th><th></th></tr>
+    {% for item in group.results %}
+    <tr>
+      <td><strong>{{ item.label }}</strong></td>
+      <td class="muted">{{ item.detail }}</td>
+      <td class="dim mono">{{ item.scope }}</td>
+      <td class="right"><a href="{{ item.href }}">open</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endfor %}
+{% endblock %}

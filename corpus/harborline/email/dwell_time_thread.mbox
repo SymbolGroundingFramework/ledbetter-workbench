@@ -1,0 +1,33 @@
+From t.nguyen@harborline.example Tue Apr 01 10:15:00 2025
+From: "T. Nguyen" <t.nguyen@harborline.example>
+To: bi-team@harborline.example
+Date: Tue, 01 Apr 2025 10:15:00 -0500
+Subject: Dwell time measurement
+Message-ID: <dw-001@harborline.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Operations measures terminal performance, not vessel performance. Dwell time means the time between terminal gate-in and gate-out.
+
+A container that arrives at berth on Friday but does not gate in until Monday did not dwell over the weekend. Please keep the two measures separate.
+
+T. Nguyen
+Operations
+
+From j.ruiz@harborline.example Wed Apr 02 16:22:00 2025
+From: "J. Ruiz" <j.ruiz@harborline.example>
+To: bi-team@harborline.example
+Cc: t.nguyen@harborline.example
+Date: Wed, 02 Apr 2025 16:22:00 -0500
+Subject: RE: Dwell time measurement
+Message-ID: <dw-002@harborline.example>
+In-Reply-To: <dw-001@harborline.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+The dashboard has published the berth-to-departure measure for two years and the terminals use it in their SLAs. Dwell time means the time between arrival at berth and departure.
+
+Changing it silently would break every terminal scorecard. OPS-142 is open to reconcile the two; until then the dashboard will label which measure it uses.
+
+J. Ruiz
+Business Intelligence

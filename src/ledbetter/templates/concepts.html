@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Concepts</h1>
+<p class="lede">The ontology the register currently supports: terms grouped where the
+evidence says they denote one thing. A concept is a view, not a merge — every alias
+keeps its file, its quote, and the proposal that joined it.</p>
+
+{% if not view.concepts %}
+<div class="panel">
+  <p class="muted">No concepts yet.</p>
+  <p>A concept appears when one term has a grounded definition and either a
+    <code>sameConcept</code> proposal joins it to another term, or two identifiers
+    normalize to the same words (<code>cust_nm</code> / <code>customer_name</code>).</p>
+  <p>Run <strong>Deep</strong> analysis with the LLM on, then review
+    <a href="/reconciliation">Reconciliation</a>. Accepted and proposed equivalences
+    both count; rejected ones never do.</p>
+</div>
+{% else %}
+<div class="panel">
+  <p><strong>{{ view.counts.concepts }}</strong> concept(s) ·
+    <strong>{{ view.counts.aliases }}</strong> alias(es) ·
+    <strong>{{ view.counts.links }}</strong> non-equivalence link(s)</p>
+  <p class="dim">A preferred label is chosen for reading, not for truth. Aliases keep
+    their own definitions: two departments may use one concept with different rules,
+    and that is recorded as a conflict link rather than collapsed.</p>
+</div>
+
+{% for concept in view.concepts %}
+<div class="panel">
+  <h2>{{ concept.label }}
+    <span class="badge {{ 'accepted' if concept.aliases | length > 1 else 'candidate' }}">
+      {{ concept.aliases | length }} name(s)</span>
+    <span class="dim mono">confidence {{ concept.confidence }}</span>
+  </h2>
+  <table>
+    <tr><th>Name</th><th>File</th><th>Definition</th><th>Quote</th></tr>
+    {% for alias in concept.aliases %}
+    <tr>
+      <td><strong>{{ alias.name }}</strong><div class="dim">{{ alias.kind }}</div></td>
+      <td class="mono dim">{{ alias.file }}</td>
+      <td class="muted">{{ (alias.definition or '')[:200] }}</td>
+      <td class="mono dim">{{ (alias.quote or '')[:140] }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% if concept.why %}
+  <p class="dim">Because: {% for reason in concept.why %}{{ reason }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  {% endif %}
+</div>
+{% endfor %}
+
+{% if view.links %}
+<div class="panel">
+  <h2>Related, not equivalent</h2>
+  <p class="dim">Broader, narrower, overlapping, and conflict stay as links between
+    concepts. Collapsing them would destroy the distinction a reviewer must rule on.</p>
+  <table>
+    <tr><th>A</th><th>Relation</th><th>B</th><th>Why</th></tr>
+    {% for link in view.links %}
+    <tr>
+      <td><strong>{{ link.a_label }}</strong></td>
+      <td><span class="badge candidate">{{ link.relation }}</span></td>
+      <td><strong>{{ link.b_label }}</strong></td>
+      <td class="muted">{{ (link.why or '')[:180] }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

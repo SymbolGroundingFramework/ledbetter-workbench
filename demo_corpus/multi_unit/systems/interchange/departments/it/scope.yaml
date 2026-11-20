@@ -1,0 +1,6 @@
+kind: department
+name: IT
+system: interchange
+parent: interchange
+department: it
+domain: IT

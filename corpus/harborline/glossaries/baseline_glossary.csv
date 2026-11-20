@@ -1,0 +1,11 @@
+term,definition,owner,status
+Customer,"A party with a commercial agreement with Harborline.",Data Architecture,approved
+Booking,"A customer request that reserves capacity before a shipment exists.",Data Architecture,approved
+Shipment,"A commercial movement of goods from origin to final destination under one booking.",Data Architecture,approved
+Consignment,"Goods tendered under a single house bill of lading.",Data Architecture,approved
+Leg,"One carrier movement between two points within a shipment.",Data Architecture,approved
+Lane,"A repeated origin-destination pair with a planned transit time.",Network Planning,approved
+Exception,"An unplanned event requiring an operations decision.",Operations,approved
+Dwell time,"The time between terminal gate-in and gate-out.",Operations,approved
+Active customer,"An account with at least one invoice posted in the trailing 12 months.",Finance,approved
+Spot rate,"A one-off quoted price for a single shipment, not a contracted lane rate.",Commercial,new

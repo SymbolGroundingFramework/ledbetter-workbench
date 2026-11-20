@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Provenance</h1>
+<p class="lede">Two histories in one place: how the tool reached an interpretation
+(inference provenance), and how the company's data actually moves (business
+lineage). Both are exported to <code>provenance.ttl</code>.</p>
+
+<div class="panel">
+  <p><strong>{{ counts.sources }}</strong> source(s) ·
+    <strong>{{ counts.claims }}</strong> claim(s) ·
+    <strong>{{ counts.proposals }}</strong> proposal(s) ·
+    <strong>{{ counts.reviews }}</strong> review event(s) ·
+    <strong>{{ counts.transfers }}</strong> data transfer(s)</p>
+</div>
+
+<form class="filters" method="get" action="/provenance">
+  <div><label>Term or table</label>
+    <input name="term" value="{{ term }}" placeholder="customer"></div>
+  <div><button type="submit">Trace</button></div>
+</form>
+
+{% if term %}
+<div class="panel">
+  <h2>Inference provenance — {{ term }}</h2>
+  {% if trace %}
+  <table>
+    <tr><th>Term</th><th>Claim</th><th>Source</th><th>Activity</th><th>Agent</th><th>At</th></tr>
+    {% for row in trace %}
+    <tr>
+      <td><strong>{{ row.term }}</strong></td>
+      <td class="mono dim">{{ row.claim.split("/")[-1][:12] }}…</td>
+      <td class="mono dim">{{ row.source.split("/")[-1][:12] }}…</td>
+      <td class="mono dim">{{ row.activity.split("/")[-1] }}</td>
+      <td class="mono dim">{{ row.agent.split("/")[-1] }}</td>
+      <td class="dim">{{ row.at or "unknown" }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="muted">No claim matches that term.</p>
+  {% endif %}
+</div>
+
+<div class="panel">
+  <h2>Business lineage — {{ term }}</h2>
+  {% if lineage %}
+  <table>
+    <tr><th>Source</th><th>Target</th><th>Declared by</th><th>File</th></tr>
+    {% for row in lineage %}
+    <tr>
+      <td class="mono">{{ row.source_table }}</td>
+      <td class="mono">{{ row.target_table }}</td>
+      <td><span class="badge candidate">{{ row.kind }}</span></td>
+      <td class="mono dim">{{ row.source_file }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="muted">No transfer touches that table.</p>
+  {% endif %}
+</div>
+{% endif %}
+
+<p class="dim">The full graph is written on export:
+  <a href="/export">Export &amp; Conformance</a> → <code>provenance.ttl</code>.
+  Inference provenance says how a claim was produced; business lineage says how
+  data moves. Neither is a claim of semantic equivalence.</p>
+{% endblock %}

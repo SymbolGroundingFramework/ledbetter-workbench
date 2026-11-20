@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Axioms</h1>
+<p class="lede">Statements the ontology asserts about the domain — not data
+checks. An axiom is reasonable over: <code>Customer ⊑ Party</code>, or "no
+customer is an employee". Rules that validate data live on
+<a href="/rules">Rules</a> and <a href="/guardrails">Guardrails</a>.</p>
+
+<div class="cards">
+  <div class="card"><div class="k">Proposed</div><div class="v">{{ summary.total - summary.accepted }}</div></div>
+  <div class="card"><div class="k">Accepted</div><div class="v ok">{{ summary.accepted }}</div></div>
+  {% for kind, count in summary.by_kind.items() %}
+  <div class="card"><div class="k">{{ kind }}</div><div class="v">{{ count }}</div></div>
+  {% endfor %}
+</div>
+
+{% if axioms %}
+<table>
+  <tr><th>Kind</th><th>Subject</th><th>Object</th><th>Statement</th><th>Evidence</th><th>Status</th><th></th></tr>
+  {% for a in axioms %}
+  <tr>
+    <td><span class="badge">{{ a.kind }}</span></td>
+    <td class="mono">{{ a.subject }}</td>
+    <td class="mono">{{ a.object }}</td>
+    <td>{{ a.statement }}</td>
+    <td class="dim">{{ (a.evidence or "")[:80] }}</td>
+    <td><span class="badge {{ 'accepted' if a.status == 'accepted' else ('disputed' if a.status == 'rejected' else 'candidate') }}">{{ a.status }}</span></td>
+    <td><div class="actions">
+      {% if a.status != 'accepted' %}
+      <form method="post" action="/axioms/{{ a.axiom_id }}/decide">
+        <input type="hidden" name="status" value="accepted">
+        <button class="accept">Accept</button></form>
+      {% endif %}
+      {% if a.status != 'rejected' %}
+      <form method="post" action="/axioms/{{ a.axiom_id }}/decide">
+        <input type="hidden" name="status" value="rejected">
+        <button class="reject">Reject</button></form>
+      {% endif %}
+    </div></td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<div class="panel"><p class="muted">No axiom proposals yet. They come from the
+  model's reading of the corpus, and from structure (kind disjointness,
+  foreign-key cardinality).</p></div>
+{% endif %}
+
+<p class="dim">Only accepted axioms are exported to OWL, and only when both
+endpoints are terms the module declares — a dangling axiom is never written.</p>
+{% endblock %}

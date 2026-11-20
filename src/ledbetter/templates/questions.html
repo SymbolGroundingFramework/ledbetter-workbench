@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Open questions</h1>
+<p class="lede">Mappings a reviewer examined and could not settle. Each one is a
+question with a subject, two sides, and the files that failed to answer it —
+not a dead row in a proposal table.</p>
+
+{% if stale.claims %}
+<div class="panel">
+  <h2>Evidence changed</h2>
+  <p class="dim">These conclusions rest on a revision that has since been
+    superseded. Nothing was withdrawn automatically — a conclusion with other
+    independent support may still stand.</p>
+  <table>
+    <tr><th>Term</th><th>File</th><th>Affected mappings</th></tr>
+    {% for claim in stale.claims %}
+    <tr>
+      <td><strong>{{ claim.term }}</strong></td>
+      <td class="mono dim">{{ claim.file }}</td>
+      <td>{{ claim.mappings }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+{% if not questions %}
+<div class="panel">
+  <p class="muted">No open questions.</p>
+  <p class="dim">A question appears when a mapping decision is recorded as
+    <strong>unresolved</strong> on <a href="/reconciliation">Reconciliation</a>.</p>
+</div>
+{% else %}
+<div class="panel">
+  <p><strong>{{ questions | length }}</strong> unresolved mapping(s).</p>
+</div>
+<table>
+  <tr><th>Question</th><th>Files</th><th>Suggested next step</th></tr>
+  {% for q in questions %}
+  <tr>
+    <td><strong>{{ q.question }}</strong>
+      {% if q.why %}<div class="dim">{{ q.why[:180] }}</div>{% endif %}</td>
+    <td class="mono dim">{{ q.file_a }}<br>{{ q.file_b }}</td>
+    <td><span class="badge candidate">{{ q.suggested_action }}</span>
+      <div class="dim"><a href="/reconciliation">decide on reconciliation</a></div></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

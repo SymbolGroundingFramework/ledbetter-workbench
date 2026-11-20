@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Settings</h1>
+<p class="lede">Paths and optional LLM routing for the web workbench. Settings are
+stored next to <code>studio.db</code> and take effect on the next analysis run.</p>
+
+{% if saved %}<p class="ok">Settings saved.</p>{% endif %}
+{% if picked %}<p class="warn">Folder selected. Click <strong>Save settings</strong>
+  to make it the default corpus.</p>{% endif %}
+
+<div class="panel" id="appearance">
+  <h2>Appearance</h2>
+  <p class="dim">Color palette for this web interface. The choice is saved with
+    these settings, so a new browser opens with it; this browser also keeps its
+    own choice.</p>
+  <style>
+    .swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .swatches form{margin:0}
+    .swatch{display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer;
+      border:1px solid var(--line);border-radius:8px;background:var(--panel);
+      color:var(--text);font:inherit;text-align:left}
+    .swatch:hover{border-color:var(--accent)}
+    .swatch.picked{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+    .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:6px;
+      border:1px solid rgba(0,0,0,.18);font-weight:600;font-size:13px}
+    .chip .dot{display:inline-block;width:9px;height:9px;border-radius:50%}
+    .swatch.picked::after{content:"current";margin-left:6px;font-size:11px;
+      text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+  </style>
+  <div class="swatches">
+    {% for key, label, bg, ink, accent, scheme in themes %}
+    <form method="post" action="/settings/theme">
+      <input type="hidden" name="theme" value="{{ key }}">
+      <button type="submit" class="swatch{% if theme == key %} picked{% endif %}"
+              title="{{ label }} — {{ scheme }} palette"
+              aria-pressed="{{ 'true' if theme == key else 'false' }}">
+        <span class="chip" style="background:{{ bg }};color:{{ ink }};border-color:{{ accent }}">
+          <span class="dot" style="background:{{ accent }}"></span>Aa
+        </span>
+        <span>{{ label }}</span>
+      </button>
+    </form>
+    {% endfor %}
+  </div>
+</div>
+
+<form method="post" action="/settings" class="panel">
+  <h2>Folders</h2>
+  <label>Default corpus folder</label>
+  <input name="corpus_dir" value="{{ corpus_dir }}" placeholder="C:\corpora\acme">
+  <p class="dim"><a class="tag" href="/browse?target=settings">Browse…</a>
+    Opens the folder list for this machine at the drive level. A browser cannot
+    open a Windows folder dialog, so the workbench lists the folders itself.
+    This is the folder suggested on Sources; nothing is read until you start
+    analysis.</p>
+
+  <label>Analysis output folder</label>
+  <input name="out_dir" value="{{ out_dir }}" required>
+  <p class="dim">Where <code>register.yaml</code>, profile, lexicon, and reports are written.</p>
+
+  <label>Export output folder</label>
+  <input name="dist_dir" value="{{ dist_dir }}" required>
+  <p class="dim">Where Turtle/OWL/SKOS/SHACL/Cypher/SQLite/JSON-LD/CSV/XLSX files are written
+    and where the Export page reads them.</p>
+
+  <h2>Analysis model</h2>
+  <div class="panel" style="margin:0 0 12px">
+    <p>
+      {% if llm_state.configured %}
+      <span class="badge accepted">configured</span>
+      {% else %}
+      <span class="badge disputed">not configured</span>
+      {% endif %}
+      <strong>{{ llm_state.provider }}</strong> · <span class="mono">{{ llm_state.model }}</span>
+      {% if llm_state.key_origin %}<span class="dim">· key from {{ llm_state.key_origin }}
+        {% if llm_state.key_fingerprint %}({{ llm_state.key_fingerprint }}){% endif %}</span>{% endif %}
+    </p>
+    <p class="{% if llm_state.configured %}ok{% else %}warn{% endif %}">{{ llm_state.reason }}</p>
+    <form method="post" action="/settings/test-llm" style="display:inline">
+      <button type="submit" class="accept">Test connection</button>
+    </form>
+    {% if test == 'ok' %}<p class="ok">✔ {{ test_detail }}</p>
+    {% elif test == 'fail' %}<p class="warn">✘ {{ test_detail }}</p>
+    {% elif test == 'off' %}<p class="warn">{{ test_detail }}</p>{% endif %}
+  </div>
+  {% if llm_enabled and llm_provider == 'openrouter' and not has_openrouter_key %}
+  <p class="warn">LLM is enabled, but no OpenRouter key is stored. Add a key or
+    turn LLM off; otherwise cloud calls will fail.</p>
+  {% endif %}
+  <label class="check"><input type="checkbox" name="use_llm" value="on"
+    {% if llm_enabled %}checked{% endif %}>
+    Use the model during analysis</label>
+  <p class="dim">When a key resolves, analysis uses the model unless you switch it
+    off here. With no model, the run is structural only — no ontology — and says so
+plainly. Every model
+    proposal must quote the source and is reviewed like any other candidate.</p>
+
+  <label>Provider</label>
+  <select name="llm_provider">
+    <option value="openrouter" {% if llm_provider == 'openrouter' %}selected{% endif %}>OpenRouter (cloud)</option>
+    <option value="ollama" {% if llm_provider == 'ollama' %}selected{% endif %}>Ollama (local)</option>
+  </select>
+
+  <label>OpenRouter API key</label>
+  {% if has_openrouter_key %}
+  <p class="ok">Reading <code>OPENROUTER_KEY</code> from {{ key_origin }}
+    (<span class="mono">{{ key_fingerprint }}</span>). The workbench never saves
+    the key: it is re-read at every analysis, so a new value takes effect on the
+    next run without a restart.</p>
+  {% else %}
+  <p class="warn">No <code>OPENROUTER_KEY</code> is set. Cloud calls will fail
+    until one is; deterministic extraction still runs.</p>
+  {% endif %}
+  <pre class="mono">setx OPENROUTER_KEY "sk-or-v1-..."</pre>
+  <p class="dim">Set it once in your user environment, then open a new shell —
+    or re-run analysis, because the value is read again each time. For the shell
+    you are in now: <code>$env:OPENROUTER_KEY = "sk-or-v1-..."</code>.
+    Nothing is written to <code>studio.settings.json</code>.</p>
+
+  <label>OpenRouter model ID</label>
+  <input name="openrouter_model" value="{{ openrouter_model }}" placeholder="deepseek/deepseek-v4.1-flash-1017">
+
+  <label>Ollama endpoint</label>
+  <input name="ollama_url" value="{{ ollama_url }}" placeholder="http://127.0.0.1:11434/api/generate">
+
+  <label>Ollama model ID</label>
+  <input name="ollama_model" value="{{ ollama_model }}" placeholder="qwen3:8b">
+
+  <button type="submit">Save settings</button>
+</form>
+
+
+
+<p class="dim">Saving settings requires an admin. Reviewers can start analysis and
+review candidates but cannot change paths or LLM credentials.</p>
+{% endblock %}

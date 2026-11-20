@@ -1,0 +1,15 @@
+From: "P. Novak" <p.novak@harborline.example>
+To: reporting@harborline.example
+Date: Wed, 12 Feb 2025 08:30:00 -0600
+Subject: Weekly report logic
+Message-ID: <sc-002@harborline.example>
+In-Reply-To: <sc-001@harborline.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Shipment is defined as goods tendered under a single house bill of lading. That is how the weekly report counts them, and it matches the house bills customers see.
+
+The report has used this logic since 2023. Changing it now would move every historical number.
+
+P. Novak
+Reporting

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Taxonomy</h1>
+{% if instance_of %}
+<div class="panel">
+  <h2>Individuals, not subclasses</h2>
+  <p class="dim">These sentences name a specific thing, so they are
+    <strong>instance-of</strong> assertions — not entries in the class hierarchy.
+    A feline is-a mammal; Mount Everest is an instance of mountain.</p>
+  <table>
+    <tr><th>Individual</th><th>Type</th></tr>
+    {% for item in instance_of %}
+    <tr><td>{{ item.name }}</td><td class="mono">{{ item.type }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+<p>
+  <a class="tag" href="/ontology">Ontology</a>
+  <a class="tag" href="/lint">Ontology lint</a>
+</p>
+<p class="lede">The is-a hierarchy, and only that. A taxonomy captures "is a kind
+of" — parent and child. It is one relationship, made explicit, not the whole
+ontology. Inference begins here: if B is part of A, and C is part of B, then C is
+part of A.</p>
+
+{% if links %}
+<div class="panel">
+  <h2>Is-a relationships</h2>
+  <table>
+    <tr><th>Child</th><th></th><th>Parent</th></tr>
+    {% for l in links %}
+    <tr><td class="mono">{{ l.child }}</td><td class="dim">is a kind of &rarr;</td>
+        <td class="mono">{{ l.parent }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% else %}
+<div class="panel"><p class="muted">No is-a relationships found yet. They come from
+  prose ("X is a kind of Y") and code inheritance.</p></div>
+{% endif %}
+
+{% if unresolved %}
+<div class="panel">
+  <h2>Unresolved is-a <span class="badge candidate">{{ unresolved | length }}</span></h2>
+  <p class="dim">A sentence said one thing is a kind of another, but an endpoint is
+    not a class in the register — often an identifier or an adjective, not a kind.
+    Nothing is asserted until both ends exist.</p>
+  <table>
+    <tr><th>Child</th><th></th><th>Parent</th></tr>
+    {% for u in unresolved %}
+    <tr><td class="mono">{{ u.child }}</td><td class="dim">said to be a kind of &rarr;</td>
+        <td class="mono">{{ u.parent }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+{% if negated %}
+<div class="panel">
+  <h2>Negated is-a <span class="badge disputed">{{ negated | length }}</span></h2>
+  <p class="dim">"X is not a Y" — a finding, not a link. These matter: they stop a
+    wrong inheritance.</p>
+  <table>
+    <tr><th>Child</th><th></th><th>Parent</th></tr>
+    {% for n in negated %}
+    <tr><td class="mono">{{ n.child }}</td><td class="dim">is <strong>not</strong> a</td>
+        <td class="mono">{{ n.parent }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endblock %}

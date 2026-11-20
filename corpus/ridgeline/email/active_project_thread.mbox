@@ -1,0 +1,42 @@
+From MAILER-DAEMON Mon Nov  9 18:59:43 2026
+From: R. Okafor <r.okafor@example.com>
+To: data-governance@example.com
+Date: Sun, 02 Mar 2025 09:15:00 +0000
+Subject: Active project for field reporting
+Message-ID: <ap1@example.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+For field reporting, an active project means a project with field activity in=
+ the last 90 days. A project with no crew on site is dormant even if the cont=
+ract is still open.
+
+From MAILER-DAEMON Mon Nov  9 18:59:43 2026
+From: J. Reyes <j.reyes@example.com>
+To: data-governance@example.com
+Date: Mon, 03 Mar 2025 14:40:00 +0000
+Subject: RE: Active project for field reporting
+Message-ID: <ap2@example.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+For finance, an active project means a project with a contract value greater =
+than zero and a status other than closed. We need the full backlog in WIP, in=
+cluding projects with no current crew.
+
+From MAILER-DAEMON Mon Nov  9 18:59:43 2026
+From: D. Whitfield <d.whitfield@example.com>
+To: data-governance@example.com
+Date: Tue, 04 Mar 2025 11:05:00 +0000
+Subject: Decision: scope active project
+Message-ID: <ap3@example.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Decision: keep both definitions with scope. Finance uses contract value and s=
+tatus for WIP; Operations uses field activity for crew reporting. Do not merg=
+e the terms.
+

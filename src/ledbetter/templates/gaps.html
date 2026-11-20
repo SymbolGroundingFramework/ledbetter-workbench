@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Gaps</h1>
+<p class="lede">Declared holes in coverage, extraction, evidence, and resolution.
+A gap is not a failure message; it is a governance artifact.</p>
+
+<div class="panel">
+  <p class="muted">Filter:</p>
+  <p><a href="/gaps">All</a>
+    {% for c in counts %} · <a href="/gaps?kind={{ c.kind }}">{{ c.kind }} ({{ c.n }})</a>{% endfor %}
+  </p>
+</div>
+
+<div class="panel">
+  <table>
+    <tr><th>Kind</th><th>Subject</th><th>Reason</th><th>Created</th></tr>
+    {% for g in rows %}
+    <tr><td><span class="badge candidate">{{ g.kind }}</span></td>
+      <td class="mono">{{ g.subject }}</td>
+      <td>{{ g.reason }}</td>
+      <td class="muted">{{ g.created_at }}</td></tr>
+    {% endfor %}
+    {% if not rows %}
+    <tr><td colspan="4" class="muted">No gaps recorded for this filter.</td></tr>
+    {% endif %}
+  </table>
+</div>
+
+<p class="dim">The full narrative is written to <code>out/gap-report.md</code>.
+Read <a href="/docs/ontology-governance">Ontology governance</a> for how gaps
+relate to claims and review.</p>
+{% endblock %}

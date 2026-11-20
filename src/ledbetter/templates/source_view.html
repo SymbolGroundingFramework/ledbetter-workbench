@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ source.display_name }}</h1>
+<p class="lede">
+  <span class="badge">{{ source.kind }}</span>
+  <span class="badge">{{ source.status }}</span>
+  <span class="dim">{{ source.byte_size }} bytes &middot; captured {{ source.captured_at }}</span>
+</p>
+<p><a class="tag" href="/sources">&larr; all sources</a>
+   <span class="tag mono">{{ source.uri }}</span></p>
+
+{% if error %}
+<div class="panel"><p class="muted">{{ error }}</p>
+  <p class="dim">This file is registered and hashed; only textual files can be previewed here.</p></div>
+{% else %}
+{% if truncated %}<div class="panel"><p class="warn">Showing the first 200 KB of a larger file.</p></div>{% endif %}
+<div class="panel">
+  <pre class="quote" style="max-height:70vh;overflow:auto;margin:0">{{ content }}</pre>
+</div>
+{% endif %}
+{% endblock %}

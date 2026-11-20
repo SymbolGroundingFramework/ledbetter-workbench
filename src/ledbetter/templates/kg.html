@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>KG architecture</h1>
+<p class="lede">An entity-centric graph schema derived from the ontology. This
+generates architecture, constraints, indexes, shapes, and a mapping template —
+not instances.</p>
+
+<div class="panel">
+  <strong>Entity-centric baseline</strong>
+  <p class="muted">Classes become node labels or RDF classes; properties become
+    node properties; relations become relationship types or object properties.
+    Event-, fact-, role-, document-, subgraph-, and situation-centric overlays are
+    design options, not generated here.</p>
+  <form method="post" action="/kg">
+    <button type="submit">Generate KG architecture</button>
+  </form>
+</div>
+
+<div class="cards">
+  <div class="card"><div class="k">Classes</div><div class="v">{{ class_count }}</div><div class="s">candidate type layer</div></div>
+  <div class="card"><div class="k">Relations</div><div class="v">{{ manifest.relations if manifest else "—" }}</div><div class="s">proposed edges</div></div>
+  <div class="card"><div class="k">Tables</div><div class="v">{{ counts.tables }}</div><div class="s">mapping candidates</div></div>
+</div>
+
+{% if manifest %}
+<div class="panel">
+  <p class="muted">Generated {{ manifest.generated_at }} · pattern {{ manifest.pattern }}</p>
+</div>
+{% endif %}
+
+<div class="panel">
+  <table>
+    <tr><th>Artifact</th></tr>
+    {% for f in files %}
+    <tr><td class="mono"><a href="/kg/file/{{ f }}">{{ f }}</a></td></tr>
+    {% endfor %}
+    {% if not files %}
+    <tr><td class="muted">No KG architecture generated yet.</td></tr>
+    {% endif %}
+  </table>
+</div>
+
+<div class="panel">
+  <strong>Before loading data</strong>
+  <ol>
+    <li>Review <code>mapping.yaml</code>; replace every <code>TODO</code>.</li>
+    <li>Confirm keys and relationship direction.</li>
+    <li>Resolve identity across systems.</li>
+    <li>Apply schema and constraints before data.</li>
+    <li>Load in batches with <code>MERGE</code>, never blind <code>CREATE</code>.</li>
+  </ol>
+  <p><a href="/docs/knowledge-graph">Read the KG design notes</a>.</p>
+</div>
+{% endblock %}

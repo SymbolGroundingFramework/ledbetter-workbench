@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Instances</h1>
+<p class="lede">The individuals the ontology is about — observed members of each
+concept, read from sample data. An instance is never a definition; it is one
+observed row, linked back to its source.</p>
+
+<div class="panel">
+  <form method="post" action="/instances/populate" style="display:inline">
+    <button type="submit" class="accept">Populate from sample data</button>
+  </form>
+  <form method="post" action="/instances/link" style="display:inline;margin-left:8px">
+    <button type="submit" class="primary">Link instances</button>
+  </form>
+  <p class="dim">Reads CSV sample/export sources into typed instances. Idempotent.</p>
+</div>
+
+{% if counts %}
+<div class="panel">
+  <h2>Concepts</h2>
+  <p>
+    <a class="tag" href="/instances" {% if not concept %}style="font-weight:700"{% endif %}>All {{ total }}</a>
+    {% for c in counts %}
+    <a class="tag" href="/instances?concept={{ c.concept | urlencode }}"
+       {% if concept == c.concept %}style="font-weight:700"{% endif %}>{{ c.concept }} {{ c.n }}</a>
+    {% endfor %}
+  </p>
+</div>
+
+<div class="panel">
+  <h2>{% if concept %}{{ concept }}{% else %}All instances{% endif %}</h2>
+  <table>
+    <tr><th>Label</th><th>Concept</th><th>Source</th><th>Row</th></tr>
+    {% for i in items %}
+    <tr>
+      <td><strong>{{ i.label }}</strong></td>
+      <td><span class="badge">{{ i.concept }}</span></td>
+      <td class="dim mono">{{ i.source }}</td>
+      <td class="dim">{{ i.row_ref }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% else %}
+<div class="panel"><p class="muted">No instances yet. Populate from sample data.</p></div>
+{% endif %}
+{% if edges %}
+<div class="panel">
+  <h2>Edges <span class="dim">({{ edge_total }})</span></h2>
+  <table>
+    <tr><th>Subject</th><th></th><th>Object</th><th>Evidence</th></tr>
+    {% for e in edges %}
+    <tr>
+      <td><strong>{{ e.subject_label }}</strong> <span class="dim">({{ e.subject_concept }})</span></td>
+      <td class="dim">&rarr; {{ e.predicate }} &rarr;</td>
+      <td><strong>{{ e.object_label }}</strong> <span class="dim">({{ e.object_concept }})</span></td>
+      <td class="dim mono">{{ e.evidence }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endblock %}

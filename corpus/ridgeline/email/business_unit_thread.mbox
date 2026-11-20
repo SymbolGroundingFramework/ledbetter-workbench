@@ -1,0 +1,41 @@
+From MAILER-DAEMON Mon Nov  9 18:59:43 2026
+From: S. Patel <s.patel@example.com>
+To: data-governance@example.com
+Date: Thu, 10 Apr 2025 08:30:00 +0000
+Subject: Business unit on the contract
+Message-ID: <bu1@example.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+A business unit is the legal entity we contract through. Sales reports by bus=
+iness unit because each entity signs its own agreements.
+
+From MAILER-DAEMON Mon Nov  9 18:59:43 2026
+From: A. Chen <a.chen@example.com>
+To: data-governance@example.com
+Date: Thu, 10 Apr 2025 16:20:00 +0000
+Subject: RE: Business unit on the contract
+Message-ID: <bu2@example.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+A business unit is an operating unit used for management reporting. A legal e=
+ntity is a contracting party. They are not synonyms; one entity can contain s=
+everal business units.
+
+From MAILER-DAEMON Mon Nov  9 18:59:43 2026
+From: D. Whitfield <d.whitfield@example.com>
+To: data-governance@example.com
+Date: Fri, 11 Apr 2025 09:00:00 +0000
+Subject: Decision: business unit versus legal entity
+Message-ID: <bu3@example.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Decision: business unit means operating unit for reporting; legal entity mean=
+s contracting party. Sales will stop using the terms interchangeably in the g=
+lossary.
+

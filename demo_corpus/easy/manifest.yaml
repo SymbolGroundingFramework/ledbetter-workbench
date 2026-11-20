@@ -1,0 +1,9 @@
+corpus: Ledbetter demo
+version: 1
+synthetic: true
+owner: Ledbetter
+captured_at: 2026-11-10
+source_system: demo DDL, Markdown, email, code, Jira
+scope: customer, order, product
+pii: false
+notes: Tiny corpus bundled with the executable for first-run demonstration.

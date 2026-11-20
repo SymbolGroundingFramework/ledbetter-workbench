@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: One row per customer account. A customer is a party with a commercial agreement with Harborline.
+    columns:
+      - name: customer_id
+        description: Primary key for the customer account.
+      - name: legal_name
+        description: Registered legal name of the customer.
+      - name: account_status
+        description: Lifecycle state; active requires a signed contract.
+      - name: is_active_customer
+        description: True when the account has at least one invoice posted in the trailing 12 months (Finance definition; scoped, not global).
+
+  - name: dim_lane
+    description: One row per lane. A lane is a repeated origin-destination pair with a planned transit time.
+    columns:
+      - name: lane_id
+        description: Primary key for the lane.
+      - name: transit_days
+        description: Planned transit time in days for the lane.
+
+  - name: fct_shipment
+    description: One row per shipment. A shipment is a commercial movement of goods from origin to final destination under one booking.
+    columns:
+      - name: shipment_id
+        description: Primary key for the shipment.
+      - name: booking_id
+        description: The booking this shipment fulfils.
+      - name: consignment_count
+        description: Number of consignments tendered under this shipment; a shipment may carry several.
+      - name: dwell_hours
+        description: Gate-in to gate-out at the terminal (Operations definition).
+
+  - name: fct_exception
+    description: One row per exception. An exception is an unplanned event requiring an operations decision.
+    columns:
+      - name: exception_id
+        description: Primary key for the exception.
+      - name: exception_code
+        description: Reason code from the operations taxonomy.
+      - name: severity
+        description: Low, medium, or high operational impact.

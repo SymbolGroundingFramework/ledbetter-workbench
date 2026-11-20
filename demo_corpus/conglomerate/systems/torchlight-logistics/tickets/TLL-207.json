@@ -1,0 +1,7 @@
+{
+  "key": "TLL-207",
+  "summary": "Stock level must never go negative",
+  "description": "Decision: a stock level may never be negative in any warehouse. Acceptance: usp_AdjustStock throws when the result would be below zero.",
+  "status": "Done",
+  "type": "Decision"
+}

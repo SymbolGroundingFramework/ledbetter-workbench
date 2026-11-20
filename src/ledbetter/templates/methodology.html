@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Methodology</h1>
+<p class="lede">An ontology is built in steps, and it is never finished — the
+process iterates. These are the Ontology 101 stages: scope, competency questions,
+terminology, hierarchy, properties, constraints, population. Each shows where the
+workbench thinks you stand.</p>
+
+<div class="panel">
+  <h2>Where the ontology stands</h2>
+  <table>
+    <tr><th></th><th>Stage</th><th>What it means</th><th class="right">In the register</th><th>Status</th></tr>
+    {% for st in stages %}
+    <tr>
+      <td class="dim">{{ loop.index }}</td>
+      <td><a href="{{ st.href }}"><strong>{{ st.name }}</strong></a></td>
+      <td class="muted">{{ st.description }}</td>
+      <td class="right">{{ st.value }} {{ st.label }}</td>
+      <td><span class="badge {{ 'accepted' if st.status == 'established' else ('candidate' if st.status == 'started' else '') }}">{{ st.status }}</span></td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p class="dim">A stage marked <em>empty</em> is the next thing to work on. The
+    process is a cycle: adding instances often sends you back to properties or
+    even to reuse.</p>
+</div>
+
+<div class="panel" id="questions">
+  <h2>Competency questions <span class="badge candidate">{{ questions | length }}</span></h2>
+  <p class="dim">The questions the ontology must be able to answer — written by
+    domain experts in natural language, before any formal modeling. <strong>Answer
+    with query</strong> resolves the question's terms to concepts, runs a real
+    query over the graph, and stores both the query and its row count. A question
+    that cannot resolve its terms is a gap: that names the next thing to model.</p>
+
+  <form method="post" action="/methodology/questions" class="filters">
+    <div class="wide"><label>New question (natural language)</label>
+      <input name="text" placeholder="Which customers have unresolved incidents?" required></div>
+    <div><button type="submit" class="accept">Add question</button></div>
+  </form>
+
+  {% if questions %}
+  <table>
+    <tr><th>Question</th><th>Status</th><th>Query</th><th>Rows</th><th></th></tr>
+    {% for q in questions %}
+    <tr>
+      <td>{{ q.text }}</td>
+      <td><span class="badge {{ 'accepted' if q.answer_status == 'answered' else ('disputed' if q.answer_status == 'gapped' else '') }}">{{ q.answer_status }}</span></td>
+      <td class="mono dim" style="font-size:10.5px">{{ q.query_text or "" }}</td>
+      <td class="right">{{ q.answer_count if q.answer_count is not none else "" }}</td>
+      <td>
+        <form method="post" action="/methodology/questions/{{ q.question_id }}/answer" style="display:inline">
+          <button type="submit" class="accept">Answer with query</button>
+        </form>
+        <form method="post" action="/methodology/questions/{{ q.question_id }}/check" style="display:inline">
+          <button type="submit">Check terms</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="muted">No competency questions yet. Start with one question the
+    business cannot answer today — that is the Ontology 101 advice.</p>
+  {% endif %}
+</div>
+{% endblock %}

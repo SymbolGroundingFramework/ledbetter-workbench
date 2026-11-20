@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block body %}
+{% set c = view.concept %}
+<h1>{{ c.label }}</h1>
+<p class="lede">
+  <span class="badge {{ c.status }}">{{ c.status }}</span>
+  {% if view.acceptance %}<span class="badge {{ 'accepted' if view.acceptance == 'human' else 'candidate' }}">{{ view.acceptance }}-accepted</span>{% endif %}
+  {% if c.curated %}<span class="badge accepted">curated</span>
+  {% else %}<span class="badge candidate">harvested</span>{% endif %}
+  {% if c.domain %}<span class="tag">{{ c.domain }}</span>{% endif %}
+  <span class="dim">version {{ c.version }} · {{ {"inferred:structure":"from schema"}.get(c.source, c.source) }}</span>
+  {% if view.strength %}
+  <span class="badge {{ 'accepted' if view.strength == 'strong' else 'candidate' }}">
+    {{ view.strength }} evidence</span>
+  <span class="dim">backed by {{ view.source_kinds | join(", ") }}</span>
+  {% endif %}
+</p>
+
+<div class="panel">
+  <h2>Ontological kind</h2>
+  <p class="dim">Which of the four foundational kinds this concept is. The
+    analysis proposes from the label; a reviewer decides. Criteria:
+    <strong>entity</strong> — persists and has identity; <strong>event</strong> —
+    occurs in time; <strong>role</strong> — a thing under a relation or context;
+    <strong>value</strong> — a measure, code, status, or date.</p>
+  <p>
+    <span class="badge">{{ c.kind or "unclassified" }}</span>
+    <span class="dim">basis: {{ c.kind_basis or "unrecorded" }}</span>
+  </p>
+  <form method="post" action="/ontology/concept/{{ c.concept_id }}/kind">
+    <label>Set the kind</label>
+    <select name="kind">
+      {% for kind in ("entity", "event", "role", "value") %}
+      <option value="{{ kind }}" {% if c.kind == kind %}selected{% endif %}>{{ kind }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="accept">Record decision</button>
+  </form>
+</div>
+
+<div class="panel">
+  <h2>Decision</h2>
+  <p class="dim">Accepting puts this concept in the model. Rejecting keeps it out
+    without deleting the evidence. Deprecating retires it; a revision creates a
+    new version instead.</p>
+  <div class="actions">
+    {% if c.status != 'accepted' %}
+    <form method="post" action="/ontology/concept/{{ c.concept_id }}/decide">
+      <input type="hidden" name="status" value="accepted">
+      <button class="accept">Accept</button></form>
+    {% endif %}
+    {% if c.status != 'rejected' %}
+    <form method="post" action="/ontology/concept/{{ c.concept_id }}/decide">
+      <input type="hidden" name="status" value="rejected">
+      <button class="reject">Reject</button></form>
+    {% endif %}
+    {% if c.status != 'deprecated' %}
+    <form method="post" action="/ontology/concept/{{ c.concept_id }}/decide">
+      <input type="hidden" name="status" value="deprecated">
+      <button class="reject">Deprecate</button></form>
+    {% endif %}
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Definition</h2>
+  {% if c.definition %}<p>{{ c.definition }}</p>
+  {% else %}<p class="muted">No definition yet. A curated concept has a written
+    definition; this one was harvested.</p>{% endif %}
+  <form method="post" action="/ontology/concept/{{ c.concept_id }}/curate">
+    <label>Write the definition</label>
+    <textarea name="definition" rows="2" style="width:100%">{{ c.definition or "" }}</textarea>
+    <button type="submit" class="accept">Curate</button>
+  </form>
+</div>
+
+{% if view.identity %}
+<div class="panel">
+  <h2>Identity</h2>
+  <p class="dim">What makes two rows the same thing, taken from the declared
+    primary key. The OWL export states this as <code>owl:hasKey</code>, which is
+    the formal identity criterion, not a display convention.</p>
+  <p>{% for col in view.identity %}<span class="mono tag">{{ col }}</span>{% endfor %}</p>
+</div>
+{% endif %}
+
+{% if view.tax_parents or view.tax_children %}
+<div class="panel">
+  <h2>Taxonomy</h2>
+  {% if view.tax_parents %}
+  <p class="dim">is a kind of: {% for pth in view.tax_parents %}<span class="tag">{{ pth }}</span> {% endfor %}</p>
+  {% endif %}
+  {% if view.tax_children %}
+  <p class="dim">kinds of {{ c.label }}: {% for ch in view.tax_children %}<span class="tag">{{ ch }}</span> {% endfor %}</p>
+  {% endif %}
+</div>
+{% endif %}
+
+{% if view.predicates %}
+<div class="panel">
+  <h2>Relationships</h2>
+  <table>
+    <tr><th>Subject</th><th>Predicate</th><th>Object</th><th>Status</th></tr>
+    {% for p in view.predicates %}
+    <tr>
+      <td class="mono">{{ p.subject }}</td>
+      <td><strong>{{ p.label }}</strong></td>
+      <td class="mono">{{ p.object }}</td>
+      <td><span class="badge {{ p.status }}">{{ p.status }}</span></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+{% if view.instances %}
+<div class="panel">
+  <h2>Instances <span class="dim">({{ view.instances | length }})</span></h2>
+  <p>{% for i in view.instances[:20] %}<span class="tag">{{ i.label }}</span> {% endfor %}
+    {% if view.instances | length > 20 %}<span class="dim">+ {{ view.instances | length - 20 }} more</span>{% endif %}</p>
+</div>
+{% endif %}
+
+{% if view.claims or view.tables %}
+<div class="panel">
+  <h2>Evidence</h2>
+  {% for cl in view.claims %}
+  <p class="dim">“{{ cl.definition }}” <span class="mono">— {{ cl.file }}</span></p>
+  {% endfor %}
+  {% for t in view.tables %}
+  <p class="dim">table <span class="mono">{{ t.table_name }}</span>{% if t.comment %}: {{ t.comment }}{% endif %}
+    <span class="mono">— {{ t.file }}</span></p>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if view.versions | length > 1 %}
+<div class="panel">
+  <h2>Version history</h2>
+  <table>
+    <tr><th>v</th><th>Status</th><th>When</th></tr>
+    {% for v in view.versions %}
+    <tr><td>{{ v.version }}</td><td><span class="badge {{ v.status }}">{{ v.status }}</span></td>
+        <td class="dim">{{ v.created_at }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+<p class="dim"><a href="/ontology">← back to the ontology</a></p>
+{% endblock %}

@@ -1,0 +1,7 @@
+{
+  "key": "MFD-1042",
+  "summary": "Standardize on 'ingredient' not 'part'",
+  "description": "Decision: Meridian Foods and Cressida Dairy use 'ingredient' for a stocked item. Torchlight uses 'part'. Acceptance: both map to the same group-level concept.",
+  "status": "Done",
+  "type": "Decision"
+}

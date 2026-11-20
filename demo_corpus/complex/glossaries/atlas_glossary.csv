@@ -1,0 +1,17 @@
+﻿term,definition,owner,status
+Customer,"A party that buys Atlas products or services.",Sales Operations,approved
+Account,"A billing relationship between Atlas and a customer.",Finance,approved
+Active customer,"A customer with at least one order in the last twelve months.",Sales Operations,approved
+Invoice,"A document that requests payment for goods or services delivered.",Finance,approved
+Invoice date,"The date the invoice was issued.",Finance,approved
+Product,"A saleable item with a stock keeping unit.",Product Management,approved
+SKU,"A unique stock keeping unit identifier for a product.",Product Management,approved
+Inventory,"The quantity of a product on hand at a warehouse.",Logistics,approved
+Employee,"A person employed by Calhoun Industrial Group.",Human Resources,approved
+Department,"An organizational department within a business unit.",Human Resources,approved
+cust_nm,"The customer legal name in CRM.",CRM Team,approved
+customer_name,"The customer legal name in ERP.",ERP Team,approved
+client_name,"The customer legal name in marketing.",Marketing,approved
+account_name,"The customer legal name in support.",Support,approved
+invoicedt,"The invoice issue date in AP.",Finance,approved
+inv_dt,"The invoice issue date in AR.",Finance,approved

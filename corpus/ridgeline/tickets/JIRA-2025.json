@@ -1,0 +1,39 @@
+{
+  "project": "JIRA",
+  "exported_at": "2025-06-01T09:00:00-05:00",
+  "issues": [
+    {
+      "key": "JIRA-4471",
+      "summary": "Invoice date differs between billing and GL extracts",
+      "type": "Bug",
+      "status": "Open",
+      "description": "The billing extract uses invoicedt; the GL extract uses inv_dt. They are the same concept and should map to invoice_date. A report comparing them currently shows different dates for 41 invoices.",
+      "reporter": "A. Chen",
+      "assignee": "Billing Migration",
+      "created": "2025-05-14",
+      "labels": ["invoice", "legacy", "date"]
+    },
+    {
+      "key": "JIRA-4488",
+      "summary": "Legacy customer name columns are not one field",
+      "type": "Task",
+      "status": "In Progress",
+      "description": "customer_legacy has cust_nm, customer, and customer_name. They are intended to be one customer legal name. The migration will map all three and keep the legacy columns.",
+      "reporter": "Billing Migration",
+      "assignee": "Data Architecture",
+      "created": "2025-05-20",
+      "labels": ["customer", "legacy", "migration"]
+    },
+    {
+      "key": "JIRA-4502",
+      "summary": "Work order close procedure has no owning table",
+      "type": "Task",
+      "status": "Open",
+      "description": "close_work_order updates ops.work_order but the procedure is not linked to the table in the data catalog. Add the dependency before the Oracle retirement.",
+      "reporter": "Operations",
+      "assignee": "Data Architecture",
+      "created": "2025-05-28",
+      "labels": ["oracle", "procedure", "lineage"]
+    }
+  ]
+}

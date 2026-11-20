@@ -1,0 +1,6 @@
+kind: department
+name: IT
+system: boreworks
+parent: boreworks
+department: it
+domain: IT

@@ -1,0 +1,6 @@
+kind: department
+name: IT
+system: railworks
+parent: railworks
+department: it
+domain: IT

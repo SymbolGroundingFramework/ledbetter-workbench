@@ -1,0 +1,7 @@
+﻿{
+  "corpus": "benchmarks/hostile/corpus",
+  "notes": "Paraphrase-heavy prose with no DDL. Deterministic extraction is expected to find almost nothing here; the model lane is what this gold measures.",
+  "concepts": ["accounts receivable", "vendor", "depot", "facility", "shipment", "carrier", "refund", "payment"],
+  "relations": [["shipment", "depot"], ["refund", "payment"]],
+  "taxonomy": [["depot", "facility"]]
+}

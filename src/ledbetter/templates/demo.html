@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>The five-minute walkthrough</h1>
+<p class="lede">A script for showing the workbench — or for learning it yourself.
+Each step names the corpus and the page. Follow it top to bottom.</p>
+
+<div class="panel">
+  <h2>1 · What is this? <span class="dim">(30 seconds)</span></h2>
+  <p>Open <a href="/welcome">Welcome</a>. One sentence: the company already has an
+    ontology; this workbench finds it in the files, proves it, and lets you govern
+    it. Point at the three cards: harvest, prove, govern.</p>
+</div>
+
+<div class="panel">
+  <h2>2 · What data? <span class="dim">(30 seconds)</span></h2>
+  <p>Open <a href="/demo-data">Demo data</a>. Two kinds: type 1 artifacts you derive
+    meaning from (DDL, code, docs, emails, tickets), and type 2 transactional rows
+    that populate instances. All fictitious.</p>
+</div>
+
+<div class="panel">
+  <h2>3 · Run it <span class="dim">(1 minute)</span></h2>
+  <p>Open <a href="/run">Run analysis</a>, point at <code class="mono">demo_corpus/complex</code>,
+    and analyze. Nine domains of DDL, code, docs, emails, tickets. Then open
+    <a href="/sources">Sources</a> to show every file is hashed and captured.</p>
+</div>
+
+<div class="panel">
+  <h2>4 · Matches decide themselves <span class="dim">(1 minute)</span></h2>
+  <p>Open <a href="/matches">Match review</a>. Every proposed match is green, yellow,
+    or red with a written reason. Filter to red, then yellow. Accept the greens in
+    one click. The point: a person reviews the uncertain, not the routine.</p>
+</div>
+
+<div class="panel">
+  <h2>5 · The ontology is the product <span class="dim">(1 minute)</span></h2>
+  <p>Open <a href="/ontology">Ontology</a>. Promote inferred candidates, then accept a
+    few. This is the governed model — concepts, relationships, rules — not a log of
+    matches. Open <a href="/relationships">Relationships</a> to show a named predicate
+    (<code class="mono">Customer places Order</code>) with its FK evidence beside it.</p>
+</div>
+
+<div class="panel">
+  <h2>6 · Rules that enforce <span class="dim">(1 minute)</span></h2>
+  <p>Open <a href="/rules">Rules</a> — candidate business rules with their structural
+    evidence and the conflicts found. Then <a href="/guardrails">Guardrails</a>:
+    accepted rules compiled to SHACL and validated against the data. This is the
+    "model proposes, constraint disposes" half.</p>
+</div>
+
+<div class="panel">
+  <h2>7 · Ask it a question <span class="dim">(30 seconds)</span></h2>
+  <p>Open <a href="/query">Query</a>. Run "All concepts", then a competency question.
+    The ontology answers in SPARQL over the governed registry and its instances.</p>
+</div>
+
+<div class="panel">
+  <h2>8 · Optional: the UMS handshake <span class="dim">(30 seconds)</span></h2>
+  <p>Open <a href="/ontology">Ontology</a> and export the UMS handshake. The workbench
+    emits a descriptor and candidates the SGF/UMS lane can load — works with or
+    without UMS. Then show <code class="mono">demo_corpus/conglomerate</code> for the
+    nested-group case.</p>
+</div>
+
+<p class="dim">The whole tour is about five minutes. Every page states what it does
+  in one line under the title, and every claim links back to its evidence.</p>
+{% endblock %}

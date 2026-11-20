@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Sign in</h1>
+<p class="lede">Local accounts gate writes. Reading stays open; accepting a definition,
+ruling a conflict, or exporting is an attributed act.</p>
+
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+<form method="post" action="/login" class="panel" style="max-width:420px">
+  <input type="hidden" name="next" value="{{ next }}">
+  <label>Name</label>
+  <input name="name" required autofocus>
+  <label>Password</label>
+  <input name="password" type="password" required>
+  <button type="submit">Sign in</button>
+</form>
+
+<p class="dim">No account yet? Create one from the CLI:<br>
+<code>lb user add "Your Name" --role admin</code></p>
+{% endblock %}

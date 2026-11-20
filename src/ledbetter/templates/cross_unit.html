@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Cross-unit alignment</h1>
+<p class="lede">Same domain, different business unit. A conglomerate's HR, finance,
+or inventory ontology, unit by unit, with the matches proposed between them.
+Nothing is merged; every row is a proposal.</p>
+
+{% if grid.units and grid.domains %}
+<div class="panel">
+  <h2>Domain matrix</h2>
+  <p class="dim">Classes per domain and business unit. A blank cell means the unit
+    has no class in that domain — not that the domain is absent from the company.</p>
+  <table>
+    <tr><th>Domain</th>{% for unit in grid.units %}<th>{{ unit }}</th>{% endfor %}
+        <th class="right">Matches</th></tr>
+    {% for domain in grid.domains %}
+    <tr>
+      <td><a href="/domains/{{ domain | urlencode }}"><strong>{{ domain }}</strong></a></td>
+      {% for unit in grid.units %}
+      <td class="right">{{ grid.cells[domain].get(unit, "") }}</td>
+      {% endfor %}
+      <td class="right">{{ grid.links.get(domain, 0) }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+{% if synonyms %}
+<div class="panel">
+  <h2>Possible synonyms <span class="badge candidate">{{ synonyms | length }}</span></h2>
+  <p class="dim">Different words, same kind of thing — matched on structure and
+    domain, not name. These are candidates for review, not assertions.</p>
+  <table>
+    <tr><th>Concept A</th><th>Concept B</th><th>Domain</th><th class="right">Structure</th><th>Evidence</th></tr>
+    {% for c in synonyms %}
+    <tr>
+      <td><strong>{{ c.a }}</strong> <span class="dim">({{ c.a_unit }})</span></td>
+      <td><strong>{{ c.b }}</strong> <span class="dim">({{ c.b_unit }})</span></td>
+      <td>{{ c.domain }}</td>
+      <td class="right">{{ "%.0f%%" | format(c.structure * 100) }}</td>
+      <td class="dim">{{ c.evidence }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+{% if not groups %}
+<div class="panel">
+  <p class="muted">No same-domain cross-unit matches.</p>
+  <p class="dim">This appears when the corpus has more than one business unit with
+    the same department, e.g. <code>systems/alpha/departments/hr</code> and
+    <code>systems/beta/departments/hr</code>, each defining a class with the same
+    or similar name.</p>
+</div>
+{% else %}
+<table>
+  <tr><th>Domain</th><th class="right">Units</th><th class="right">Matches</th><th></th></tr>
+  {% for group in groups %}
+  <tr>
+    <td><strong>{{ group.department }}</strong></td>
+    <td class="right">{{ group.systems }}</td>
+    <td class="right">{{ group.links | length }}</td>
+    <td class="right"><a href="/domains/{{ group.department | urlencode }}">compare units</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

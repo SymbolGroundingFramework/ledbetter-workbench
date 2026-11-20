@@ -1,0 +1,18 @@
+# Helvica Group org chart (fictitious).
+units:
+  - id: helvica-group
+    name: Helvica Group
+    kind: group
+    parent: null
+  - id: meridian-foods
+    name: Meridian Foods
+    kind: subsidiary
+    parent: helvica-group
+  - id: cressida-dairy
+    name: Cressida Dairy
+    kind: subsidiary
+    parent: meridian-foods
+  - id: torchlight-logistics
+    name: Torchlight Logistics
+    kind: subsidiary
+    parent: helvica-group

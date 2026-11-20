@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Documentation</h1>
+<p class="lede">The docs are versioned with the code. This page renders the
+repository’s Markdown; the files remain the source of truth.</p>
+
+<div class="panel">
+<table>
+  <tr><th>Document</th><th>Purpose</th><th>Audience</th><th>Status</th></tr>
+  {% for d in docs %}
+  <tr>
+    <td><a href="/docs/{{ d.slug }}">{{ d.title }}</a>
+      {% if not d.exists %}<span class="badge disputed">missing</span>{% endif %}</td>
+    <td class="muted">{{ d.description }}</td>
+    <td>{{ d.audience }}</td>
+    <td><span class="badge {{ 'accepted' if d.status == 'current' else 'candidate' }}">
+      {{ d.status }}</span></td>
+  </tr>
+  {% endfor %}
+</table>
+</div>
+
+<p class="dim">Update the core docs in the same change as the behavior. See
+<a href="/docs/readme">README</a> for the status table and
+<a href="/docs/cli">Command reference</a> for the CLI.</p>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Domains</h1>
+<p class="lede">A domain is a scope claim, not a folder. A proposal needs at least two
+independent signal classes — path, declaration, or table prefix — and a human may
+rename, merge, split, or reject it.</p>
+
+<div class="panel">
+  <table>
+    <tr><th>Domain</th><th>What it holds</th><th>Systems</th><th>Classes</th><th>Cross-unit matches</th><th>Status</th><th>Basis</th><th>Sources</th><th>Candidates</th></tr>
+    {% for d in rows %}
+    <tr>
+      <td><a href="/domains/{{ d.name | urlencode }}">{{ d.name }}</a></td>
+      <td class="dim" style="font-size:11px;max-width:220px">
+        {% set ts = members[d.domain_id] %}
+        {% if ts %}{{ ts | map(attribute="table_name") | join(", ") }}{% else %}&mdash;{% endif %}
+      </td>
+      <td>{{ summary.get(d.name.lower(), {}).get("systems", 0) }}</td>
+      <td>{{ summary.get(d.name.lower(), {}).get("classes", 0) }}</td>
+      <td>{{ summary.get(d.name.lower(), {}).get("cross_unit_links", 0) }}</td>
+      <td><span class="badge {{ d.status }}">{{ d.status }}</span></td>
+      <td class="muted">{{ d.basis }}</td>
+      <td>{{ d.sources }}</td>
+      <td><a href="/candidates?domain={{ d.domain_id }}">{{ d.candidates }}</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% if not rows %}<p class="muted">No domains inferred: no token had two independent signals.</p>{% endif %}
+</div>
+
+<p class="dim">The registry proposes scope. It does not assign terms to domains, and a
+domain without an owner is still a candidate, not a fact.</p>
+{% endblock %}

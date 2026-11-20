@@ -1,0 +1,19 @@
+term,definition,owner,status
+Business unit,"A reporting and operating entity with its own profit-and-loss statement.",Corporate Finance,approved
+Segment,"Construction or Materials; the two reportable groups.",Corporate Finance,approved
+Project,"A bounded construction engagement with a contract, a budget, and a schedule.",Project Controls,approved
+Active project,"A project with a contract value greater than zero and a status other than closed.",Finance,approved
+Cost code,"The lowest unit of budget and cost collection on a project.",Project Controls,approved
+Change order,"A contract modification that changes scope, price, or time.",Commercial,approved
+Retainage,"Contract funds withheld until the owner accepts the work.",Finance,approved
+Work in progress,"Costs and estimated earnings in excess of billings on an active project.",Finance,approved
+Joint venture,"A project owned with a partner under a separate legal entity.",Corporate Development,approved
+Mix design,"The approved proportions of aggregate, asphalt binder, and additives for a product.",Materials Quality,approved
+Production batch,"One production run of a mix design at a plant.",Materials Operations,approved
+Aggregate,"Crushed stone, sand, or gravel produced or sold by the Materials segment.",Materials Commercial,approved
+Well,"A drilled water or mineral extraction structure.",Water Engineering,approved
+Tunnel segment,"A precast ring segment installed by a tunnel boring machine.",Tunnel Engineering,approved
+cust_nm,"The customer's legal name on the legacy billing extract.",Billing Migration,approved
+invoicedt,"The date the invoice was issued.",Billing Migration,approved
+job_no,"The legacy identifier for a project.",Job Cost Migration,approved
+ext_amt,"The extended amount on an invoice line.",Billing Migration,approved

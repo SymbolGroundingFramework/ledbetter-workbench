@@ -1,0 +1,9 @@
+From: Support <support@example.com>
+To: Data Governance <data-governance@example.com>
+Date: Tue, 04 Feb 2025 09:00:00 -0600
+Subject: Active customer meaning
+Message-ID: <demo-active-1@example.com>
+Content-Type: text/plain; charset="utf-8"
+
+For support, an active customer means a customer with an open support ticket.
+The sales definition uses an order in the last twelve months instead.

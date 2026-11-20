@@ -1,0 +1,39 @@
+{
+  "project": "ATLAS",
+  "exported_at": "2025-06-01T09:00:00-05:00",
+  "issues": [
+    {
+      "key": "ATLAS-101",
+      "summary": "Customer names differ across CRM, ERP, marketing, and support",
+      "type": "Task",
+      "status": "In Progress",
+      "description": "CRM stores cust_nm, ERP stores customer_name, marketing stores client_name, and support stores account_name. They refer to the same customer name. Build a cross-system alias map and do not rename the physical columns.",
+      "reporter": "Data Governance",
+      "assignee": "Data Architecture",
+      "created": "2025-02-03",
+      "labels": ["customer", "alias", "cross-system"]
+    },
+    {
+      "key": "ATLAS-102",
+      "summary": "Invoice date names differ across ERP, AP, and AR",
+      "type": "Bug",
+      "status": "Open",
+      "description": "ERP uses invoice_dt, AP uses invoicedt, and AR uses inv_dt. All mean invoice issue date. A consolidated aging report currently joins on the wrong field for AR.",
+      "reporter": "Finance",
+      "assignee": "Data Architecture",
+      "created": "2025-02-11",
+      "labels": ["invoice", "date", "finance"]
+    },
+    {
+      "key": "ATLAS-103",
+      "summary": "Active customer has two operational meanings",
+      "type": "Task",
+      "status": "Open",
+      "description": "Sales defines active customer by an order in the last 12 months; Support defines it by an open ticket. Both appear on dashboards. Decide whether to scope or split, but do not average them.",
+      "reporter": "Sales Operations",
+      "assignee": "Data Governance",
+      "created": "2025-03-05",
+      "labels": ["customer", "metric", "conflict"]
+    }
+  ]
+}

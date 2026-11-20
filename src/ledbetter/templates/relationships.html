@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Relationships</h1>
+<p class="lede">Two layers, kept apart. <strong>Candidate relationships</strong> are
+named, directional predicates the analysis infers — the ontology layer.
+<strong>Structural evidence</strong> is the foreign keys and naming they rest on.
+A foreign key is a clue, not a relationship.</p>
+
+<div class="cards">
+  <div class="card"><div class="k">Candidate relationships</div>
+    <div class="v">{{ inferred_count }}</div><div class="s">named predicates</div></div>
+  <div class="card"><div class="k">Awaiting review</div>
+    <div class="v">{{ counts.get('proposed', 0) }}</div><div class="s">proposed</div></div>
+  <div class="card"><div class="k">Accepted</div>
+    <div class="v ok">{{ counts.get('accepted', 0) }}</div><div class="s">in the model</div></div>
+  <div class="card"><div class="k">Foreign keys</div>
+    <div class="v">{{ structural.fks | length }}</div><div class="s">structural evidence</div></div>
+</div>
+
+<div class="panel">
+  <h2>Review relationships
+    {% if status %}<span class="badge candidate">{{ status }}</span>{% endif %}
+  </h2>
+  <p class="dim">Read each as <em>subject &rarr; predicate &rarr; object</em>. Tick
+    several and decide them together, or decide one at a time. Accepting is what
+    puts a predicate into the model.</p>
+
+  <p class="dim">
+    <a class="tag" href="/relationships">All</a>
+    <a class="tag" href="/relationships?status=proposed">Proposed {{ counts.get('proposed', 0) }}</a>
+    <a class="tag" href="/relationships?status=accepted">Accepted {{ counts.get('accepted', 0) }}</a>
+    <a class="tag" href="/relationships?status=rejected">Rejected {{ counts.get('rejected', 0) }}</a>
+  </p>
+
+  {% if candidates %}
+  <form method="post" action="/ontology/bulk" id="bulkForm">
+    <input type="hidden" name="kind" value="predicate">
+    <input type="hidden" name="status" id="bulkStatus" value="">
+    <div class="actions" style="margin-bottom:8px">
+      <button type="button" class="accept" onclick="setBulkStatus('accepted')">Accept selected</button>
+      <button type="button" class="reject" onclick="setBulkStatus('rejected')">Reject selected</button>
+      <button type="button" class="linkish" onclick="toggleAll(true)">select all</button>
+      <button type="button" class="linkish" onclick="toggleAll(false)">clear</button>
+      <span class="dim" id="selCount">0 selected</span>
+    </div>
+    <table>
+      <tr><th style="width:24px"><span class="dim">sel</span></th>
+          <th>Subject</th><th>Predicate</th><th>Object</th><th>Evidence</th>
+          <th>Status</th><th>Decide</th></tr>
+      {% for c in candidates %}
+      <tr>
+        <td><input type="checkbox" name="ids" value="{{ c.predicate_id }}"
+                   class="rowsel" aria-label="Select {{ c.subject }} {{ c.label }} {{ c.object }}"></td>
+        <td class="mono">{{ c.subject }}</td>
+        <td><strong>{{ c.label }}</strong></td>
+        <td class="mono">{{ c.object }}</td>
+        <td class="dim">{{ c.evidence }}</td>
+        <td><span class="badge {{ 'accepted' if c.status == 'accepted' else ('disputed' if c.status == 'rejected' else 'candidate') }}">{{ c.status }}</span></td>
+        <td>
+          <div class="actions">
+            {% if c.status != 'accepted' %}
+            <form method="post" action="/ontology/predicate/{{ c.predicate_id }}/decide">
+              <input type="hidden" name="status" value="accepted">
+              <button class="accept">Accept</button></form>
+            {% endif %}
+            {% if c.status != 'rejected' %}
+            <form method="post" action="/ontology/predicate/{{ c.predicate_id }}/decide">
+              <input type="hidden" name="status" value="rejected">
+              <button class="reject">Reject</button></form>
+            {% endif %}
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </form>
+  {% else %}<p class="muted">No relationships with that status.</p>{% endif %}
+</div>
+
+{% if structural.hubs %}
+<div class="panel">
+  <h2>Hub entities</h2>
+  <p class="dim">Tables with the most inbound references — likely core concepts.</p>
+  <p>{% for name, count in structural.hubs %}
+    <span class="tag">{{ name }} · {{ count }}</span>{% endfor %}</p>
+</div>
+{% endif %}
+
+<div class="panel">
+  <h2>Structural evidence <span class="badge">foreign keys</span></h2>
+  <p class="dim">The storage constraints the candidates above rest on. These are
+    not themselves relationships.</p>
+  {% if structural.fks %}
+  <table>
+    <tr><th>From</th><th></th><th>To</th><th>Scope</th></tr>
+    {% for e in structural.fks %}
+    <tr>
+      <td class="mono">{{ e.from_table }}.{{ e.from_column }}</td>
+      <td class="dim">&rarr;</td>
+      <td class="mono">{{ e.to_table }}.{{ e.to_column }}</td>
+      <td class="dim">{{ e.scope }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">No foreign keys declared in the parsed DDL.</p>{% endif %}
+</div>
+
+{% if structural.orphans %}
+<div class="panel">
+  <h2>Orphan tables</h2>
+  <p class="dim">No links in or out — standalone reference data, or a relationship
+    the DDL did not declare.</p>
+  <p>{% for name in structural.orphans %}<span class="tag">{{ name }}</span>{% endfor %}</p>
+</div>
+{% endif %}
+
+<script>
+function toggleAll(on){
+  document.querySelectorAll('.rowsel').forEach(function(box){ box.checked = on; });
+  updateCount();
+}
+function updateCount(){
+  var n = document.querySelectorAll('.rowsel:checked').length;
+  var el = document.getElementById('selCount');
+  if (el) el.textContent = n + ' selected';
+}
+function setBulkStatus(status){
+  var chosen = document.querySelectorAll('.rowsel:checked');
+  if (!chosen.length){ alert('Tick at least one relationship first.'); return; }
+  document.getElementById('bulkStatus').value = status;
+  document.getElementById('bulkForm').submit();
+}
+document.querySelectorAll('.rowsel').forEach(function(box){
+  box.addEventListener('change', updateCount);
+});
+</script>
+{% endblock %}

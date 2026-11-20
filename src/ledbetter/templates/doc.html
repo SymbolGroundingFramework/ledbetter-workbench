@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block body %}
+<p><a href="/docs">← Documentation</a></p>
+<h1>{{ doc.title }}</h1>
+<p class="lede">{{ doc.description }} · <span class="badge {{ 'accepted' if doc.status == 'current' else 'candidate' }}">{{ doc.status }}</span></p>
+<div class="doc">
+{{ body|safe }}
+</div>
+{% endblock %}

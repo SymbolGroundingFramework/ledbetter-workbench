@@ -1,0 +1,6 @@
+kind: department
+name: Inspection
+system: spanworks
+parent: spanworks
+department: inspection
+domain: Bridges

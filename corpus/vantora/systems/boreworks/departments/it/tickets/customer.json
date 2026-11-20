@@ -1,0 +1,11 @@
+{
+  "issues": [
+    {
+      "key": "BOR-1",
+      "summary": "Customer meaning differs between IT and Operations",
+      "status": "Open",
+      "description": "IT treats Customer as an integration tenant; Operations treats it as a party that commissions a tunnel drive. Keep both scoped definitions until reviewed.",
+      "labels": ["customer", "conflict", "it"]
+    }
+  ]
+}

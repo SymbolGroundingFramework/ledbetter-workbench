@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Vocabulary</h1>
+<p class="lede">Standard terms on loan. The schema.org reference layer is read-only;
+local concepts stay primary. Crosswalks are proposals a reviewer ratifies — never
+a merge.</p>
+
+<div class="panel">
+  <form method="post" action="/vocabulary/import" style="display:inline">
+    <button type="submit" class="accept">Import schema.org reference</button>
+  </form>
+  <p class="dim">Loads a curated slice (Person, Organization, Order, Invoice,
+    Product, Employee, PostalAddress) as reference concepts.</p>
+</div>
+
+{% if reference %}
+<div class="panel">
+  <h2>Reference concepts</h2>
+  <p>{% for c in reference %}<span class="tag">{{ c.label }}</span>{% endfor %}</p>
+</div>
+{% endif %}
+
+<div class="panel">
+  <h2>Crosswalk proposals</h2>
+  <p class="dim">Local class &rarr; standard type. Review before accepting.</p>
+  {% if proposals %}
+  <table>
+    <tr><th>Local concept</th><th>Standard type</th><th>Relation</th></tr>
+    {% for p in proposals %}
+    <tr>
+      <td class="mono">{{ p.local }}</td>
+      <td class="mono">{{ p.target }}</td>
+      <td><span class="badge {{ 'accepted' if p.relation == 'exactMatch' else 'candidate' }}">{{ p.relation }}</span></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">No crosswalks to propose yet.</p>{% endif %}
+</div>
+{% endblock %}

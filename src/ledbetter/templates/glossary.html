@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Glossary</h1>
+<p class="lede">Short definitions for the standards and the Workbench terms used
+in the interface.</p>
+
+<h2>Standards</h2>
+<div class="panel">
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><strong>RDF</strong></td><td>Resource Description Framework; data as subject–predicate–object triples.</td></tr>
+<tr><td><strong>RDFS</strong></td><td>RDF Schema; classes, properties, labels, domain and range.</td></tr>
+<tr><td><strong>OWL</strong></td><td>Web Ontology Language; richer axioms and inference.</td></tr>
+<tr><td><strong>SKOS</strong></td><td>Simple Knowledge Organization System; concepts, labels, broader/narrower.</td></tr>
+<tr><td><strong>SHACL</strong></td><td>Shapes Constraint Language; validates a data graph against shapes.</td></tr>
+<tr><td><strong>SPARQL</strong></td><td>Query language for RDF graphs.</td></tr>
+<tr><td><strong>OWL reasoner</strong></td><td>A program that derives entailments or checks consistency from OWL axioms. The Workbench exports OWL; it does not run a reasoner.</td></tr>
+<tr><td><strong>Triple / IRI</strong></td><td>A triple is one RDF statement; an IRI is the global identifier used for its terms.</td></tr>
+<tr><td><strong>TBox / ABox</strong></td><td>TBox is the terminology (classes, properties); ABox is the instance assertions.</td></tr>
+<tr><td><strong>Property graph / Cypher</strong></td><td>A graph of nodes and edges with properties; Cypher is its common query language.</td></tr>
+<tr><td><strong>GraphRAG</strong></td><td>Retrieval augmented by a graph of entities and relations, often used to ground LLM answers.</td></tr>
+</table>
+</div>
+
+<h2>Workbench terms</h2>
+<div class="panel">
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><strong>Ontology</strong></td><td>The type layer: classes, properties, relations, constraints, definitions. Not a set of instances.</td></tr>
+<tr><td><strong>Knowledge graph</strong></td><td>Instances plus their types and relations; requires an instance graph. The Workbench currently produces the ontology/type graph.</td></tr>
+<tr><td><strong>Candidate</strong></td><td>A proposed type-layer row with a source, locator, and quote.</td></tr>
+<tr><td><strong>Standing</strong></td><td>The confidence state: candidate, corroborated, accepted, disputed, rejected, retired.</td></tr>
+<tr><td><strong>Register</strong></td><td>The candidate and evidence store; the artifact the Workbench defends.</td></tr>
+<tr><td><strong>Projection</strong></td><td>An export that declares what it drops. A projection is not a new home.</td></tr>
+<tr><td><strong>Loss report</strong></td><td>The mandatory declaration of what a projection omits.</td></tr>
+<tr><td><strong>Scope</strong></td><td>An organizational boundary: group, system, business unit, department.</td></tr>
+<tr><td><strong>System</strong></td><td>A separately governed source system or sister company.</td></tr>
+<tr><td><strong>Domain</strong></td><td>A functional area such as Finance, HR, or CRM.</td></tr>
+<tr><td><strong>Sister system</strong></td><td>A separately governed system mapped by proposal, never merged by label.</td></tr>
+<tr><td><strong>Ghost</strong></td><td>A term seen but not resolvable to a definition.</td></tr>
+<tr><td><strong>Alias</strong></td><td>A spelling variant pointing at a term, not a new concept.</td></tr>
+<tr><td><strong>Term matching (type level)</strong></td><td><strong>Built.</strong> Proposing that two <em>names</em> denote one concept: identifier variants (<code>cust_nm</code> → <code>customer_name</code>), the same label across sister systems, the same label in DDL and code, and a term bound to a dictionary sense. Every match is a proposal with a reviewer; nothing is merged automatically.</td></tr>
+<tr><td><strong>Instance / entity resolution</strong></td><td>Deciding that two <em>records</em> (row 12 in CRM, row 8841 in ERP) denote the same real thing: blocking, keys, adjudication. <strong>Not implemented</strong> — the Workbench reads no records, so it has nothing to resolve at that level.</td></tr>
+</table>
+</div>
+
+<div class="panel">
+  <p><strong>The difference is the level, not the wording.</strong> Two names for one
+  concept is a type-layer question, and the Workbench answers it with proposals:
+  <em>Variant</em>, <em>Systems</em>, and <em>Lexicon</em> pages, plus DDL/code evidence
+  merged onto one candidate. Two rows for one customer is a record-layer question and
+  needs instance data — keys, joins, survivorship — that a file-in type workbench does
+  not read.</p>
+  <p class="dim">Because matching is a proposal, similarity never merges on its own:
+  <code>customer</code> and <code>client</code> stay separate unless a reviewer, a
+  dictionary sense, or an accepted mapping says otherwise. Preserving the two sides is
+  the point — see <a href="/docs/ontology-governance">Ontology governance</a>.</p>
+</div>
+{% endblock %}

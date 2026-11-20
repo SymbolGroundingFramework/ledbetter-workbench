@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Data lineage</h1>
+<p class="lede">Explicit data movement: this target is written from these sources.
+Found in SQL and in ETL specifications (XML/JSON), which are labelled with the
+tool that declared them. It is a physical fact about the pipeline, not a claim
+that the columns mean the same thing.</p>
+
+{% if not rows %}
+<div class="panel">
+  <p class="muted">No lineage edges found.</p>
+  <p class="dim">Edges come from SQL in the corpus: <code>CREATE TABLE … AS
+    SELECT</code>, <code>INSERT … SELECT</code>, <code>MERGE … USING</code>, and
+    dbt models with <code>ref()</code>/<code>source()</code>.</p>
+</div>
+{% else %}
+<div class="panel">
+  <p><strong>{{ rows | length }}</strong> edge(s).</p>
+</div>
+<table>
+  <tr><th>Target</th><th>Source</th><th>Declared by</th><th>File</th></tr>
+  {% for row in rows %}
+  <tr>
+    <td class="mono">{{ row.target_table }}</td>
+    <td class="mono">{{ row.source_table }}</td>
+    <td><span class="badge candidate">{{ row.kind }}</span>
+      {% if row.kind.startswith("etl:") %}<div class="dim">candidate, from a specification</div>{% endif %}</td>
+    <td class="mono dim">{{ row.source_file }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+<h2>Column-level transfers</h2>
+{% if columns %}
+<table>
+  <tr><th>Target column</th><th>Source column</th><th>Declared by</th><th>File</th></tr>
+  {% for row in columns %}
+  <tr>
+    <td class="mono">{{ row.target_table }}.{{ row.target_column }}</td>
+    <td class="mono">{{ row.source_table }}.{{ row.source_column }}</td>
+    <td><span class="badge candidate">{{ row.kind }}</span></td>
+    <td class="mono dim">{{ row.source_file }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="muted">No column-level mapping declared.</p>
+{% endif %}
+{% endblock %}

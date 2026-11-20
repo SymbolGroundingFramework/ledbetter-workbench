@@ -1,0 +1,39 @@
+From MAILER-DAEMON Tue Nov 10 17:46:08 2026
+From: Sales Operations <sales@example.com>
+To: data-governance@example.com
+Date: Sat, 01 Mar 2025 10:00:00 +0000
+Subject: Active customer definition
+Message-ID: <ac1@example.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+For sales, an active customer means a customer with at least one order in the=
+ last twelve months.
+
+From MAILER-DAEMON Tue Nov 10 17:46:08 2026
+From: Support <support@example.com>
+To: data-governance@example.com
+Date: Tue, 04 Mar 2025 14:00:00 +0000
+Subject: RE: Active customer definition
+Message-ID: <ac2@example.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Support treats an active customer as a customer with an open support ticket. =
+The two counts differ and both are used on dashboards.
+
+From MAILER-DAEMON Tue Nov 10 17:46:08 2026
+From: Data Governance <dg@example.com>
+To: data-governance@example.com
+Date: Wed, 05 Mar 2025 09:30:00 +0000
+Subject: Decision: scope active customer
+Message-ID: <ac3@example.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Decision: keep both definitions with scope. Sales uses the order-window defin=
+ition; Support uses the open-ticket definition. Do not merge.
+

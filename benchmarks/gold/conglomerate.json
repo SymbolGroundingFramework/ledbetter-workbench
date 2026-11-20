@@ -1,0 +1,53 @@
+{
+  "corpus": "demo_corpus/conglomerate",
+  "notes": "Gold derived from the DDL that ships in the corpus: eleven tables and the seven declared foreign keys, plus one is-a sentence in the Meridian glossary. Junction tables are modeled as relationships, not classes, so assignment is not a gold concept. Business unit is defined in the Helvica glossary, so it is a gold concept.",
+  "concepts": [
+    "customer",
+    "department",
+    "employee",
+    "ingredient",
+    "invoice",
+    "part",
+    "payment",
+    "sales order",
+    "stock level",
+    "warehouse",
+    "business unit"
+  ],
+  "relations": [
+    [
+      "assignment",
+      "employee"
+    ],
+    [
+      "assignment",
+      "department"
+    ],
+    [
+      "employee",
+      "employee"
+    ],
+    [
+      "payment",
+      "invoice"
+    ],
+    [
+      "sales order",
+      "customer"
+    ],
+    [
+      "stock level",
+      "part"
+    ],
+    [
+      "stock level",
+      "warehouse"
+    ]
+  ],
+  "taxonomy": [
+    [
+      "subsidiary",
+      "business unit"
+    ]
+  ]
+}

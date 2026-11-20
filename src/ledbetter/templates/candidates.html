@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Candidates</h1>
+<p class="lede">Every row is a proposal, not a fact. A candidate with no quote is a defect;
+a gap is a legal answer.</p>
+
+<form class="filters" method="get" action="/candidates">
+  {% if domain_id %}<input type="hidden" name="domain" value="{{ domain_id }}">{% endif %}
+  <div><label>Kind</label><select name="kind">
+    <option value="">all</option>
+    {% for k in kinds %}<option value="{{ k }}" {{ 'selected' if k == kind else '' }}>{{ k }}</option>{% endfor %}
+  </select></div>
+  <div><label>Standing</label><select name="standing">
+    <option value="">all</option>
+    {% for s in standings %}<option value="{{ s }}" {{ 'selected' if s == standing else '' }}>{{ s }}</option>{% endfor %}
+  </select></div>
+  <div class="wide"><label>Search label</label><input name="q" value="{{ q }}"></div>
+  <div><button type="submit">Filter</button></div>
+</form>
+
+<div class="panel">
+  <table>
+    <tr><th>Label</th><th>Kind</th><th>Standing</th><th>Evidence</th><th>Extractor</th></tr>
+    {% for c in rows %}
+    <tr>
+      <td><a href="/candidates/{{ c.candidate_id }}">{{ c.label }}</a></td>
+      <td><span class="badge">{{ c.kind }}</span></td>
+      <td><span class="badge {{ c.standing }}">{{ c.standing }}</span></td>
+      <td>{{ c.evidence_count }}</td>
+      <td class="mono">{{ c.extractor }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% if not rows %}<p class="muted">No candidates match.</p>{% endif %}
+  {% if total %}
+  <p class="dim">Showing {{ (page - 1) * per_page + 1 }}–{{ [page * per_page, total] | min }}
+    of {{ total }}.
+    {% if page > 1 %}<a href="/candidates?{{ base_qs }}{% if base_qs %}&{% endif %}page={{ page - 1 }}">previous</a>{% endif %}
+    {% if page * per_page < total %}<a href="/candidates?{{ base_qs }}{% if base_qs %}&{% endif %}page={{ page + 1 }}">next</a>{% endif %}
+  </p>
+  {% endif %}
+</div>
+{% endblock %}

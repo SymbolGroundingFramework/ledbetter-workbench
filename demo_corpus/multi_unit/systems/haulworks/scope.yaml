@@ -1,0 +1,5 @@
+kind: business_unit
+name: HaulWorks
+system: haulworks
+parent: vantora
+domain: Logistics

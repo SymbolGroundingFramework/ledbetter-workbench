@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Export &amp; Conformance</h1>
+<p class="lede">A projection, not a new home. The loss report is mandatory: if it is empty,
+the export is refused.</p>
+
+<form method="post" action="/export">
+  <button type="submit">Project the register to open formats</button>
+</form>
+
+<form method="post" action="/export/bundle">
+  <button type="submit">Download ontology bundle (.zip)</button>
+</form>
+
+{% if exported %}<p class="ok">Exported and checked against the SHACL shapes.</p>{% endif %}
+{% if conformance_error %}<p class="warn">Conformance check did not run: {{ conformance_error }}</p>{% endif %}
+
+{% if conformance %}
+<h2>Conformance</h2>
+<div class="panel">
+  <p class="{{ 'ok' if conformance.conforms else 'bad' }}">
+    <strong>{{ 'Conforms' if conformance.conforms else 'Does not conform' }}</strong>
+    · checked {{ conformance.checked_at }}</p>
+  <p class="dim">Shapes prove the graph matches the declared constraints. They do
+    not prove a definition is true, current, or authoritative.</p>
+  <pre class="mono">{{ conformance.report }}</pre>
+</div>
+{% endif %}
+
+{% if manifest %}
+<h2>Last export</h2>
+<div class="panel">
+  <p class="muted">{{ manifest.exported_at }} · formats: {{ manifest.formats | join(", ") }}</p>
+  <table>
+    <tr><th>Format</th><th class="right">Count</th></tr>
+    {% for k, v in manifest.counts.items() %}
+    <tr><td>{{ k }}</td><td class="right">{{ v }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% else %}
+<p class="muted">No export manifest yet. Any files already in the export folder are listed below.</p>
+{% endif %}
+
+{% if files %}
+<h2>Files</h2>
+<div class="panel"><table>
+  {% for f in files %}<tr><td class="mono"><a href="/export/file/{{ f }}">{{ f }}</a></td></tr>{% endfor %}
+</table></div>
+{% endif %}
+{% endblock %}

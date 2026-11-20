@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Match review</h1>
+<p class="lede">Every proposed match is scored automatically, with a reason.
+  <span class="badge accepted">green</span> accept &middot;
+  <span class="badge unresolved">yellow</span> review &middot;
+  <span class="badge conflict">red</span> contradicts the evidence.</p>
+
+{% if auto %}<div class="panel"><p><strong>{{ auto }}</strong> green match(es)
+  accepted automatically, recorded as <code>auto:triage</code>.</p></div>{% endif %}
+
+<div class="panel">
+  <h2>At a glance — click a colour to filter</h2>
+  <p>
+    <a class="showbtn show-green" href="/matches?color=green{% if filters.q %}&q={{ filters.q | urlencode }}{% endif %}">● green {{ summary.green }} — show</a>
+    <a class="showbtn show-yellow" href="/matches?color=yellow{% if filters.q %}&q={{ filters.q | urlencode }}{% endif %}">● yellow {{ summary.yellow }} — show</a>
+    <a class="showbtn show-red" href="/matches?color=red{% if filters.q %}&q={{ filters.q | urlencode }}{% endif %}">● red {{ summary.red }} — show</a>
+    <a class="tag" href="/matches{% if filters.q %}?q={{ filters.q | urlencode }}{% endif %}">All {{ total }}</a>
+  </p>
+  {% if summary.green_pending %}
+  <form method="post" action="/matches/auto" style="display:inline">
+    <button type="submit" class="accept">Accept {{ summary.green_pending }} pending green</button>
+  </form>
+  {% else %}
+  <button class="accept" disabled style="opacity:.45;cursor:default">No pending green to accept</button>
+  {% endif %}
+  <p class="dim">Automatic acceptance applies only to green, pending proposals.
+    Yellow and red stay for review. Every automatic decision is recorded with
+    the actor <code>auto:triage</code>.</p>
+</div>
+
+<div class="panel">
+  <h2>Filter</h2>
+  <p>
+    {% for name, label in (("green","Green"),("yellow","Yellow"),("red","Red")) %}
+    <a class="tag" href="/matches?color={{ name }}{% if filters.q %}&q={{ filters.q | urlencode }}{% endif %}{% if filters.kind %}&kind={{ filters.kind }}{% endif %}{% if filters.status %}&status={{ filters.status }}{% endif %}"
+       {% if filters.color == name %}style="font-weight:700"{% endif %}>{{ label }} {{ summary[name] }}</a>
+    {% endfor %}
+    <a class="tag" href="/matches{% if filters.q %}?q={{ filters.q | urlencode }}{% endif %}"
+       {% if not filters.color %}style="font-weight:700"{% endif %}>All {{ total }}</a>
+  </p>
+  <form class="filters" method="get" action="/matches">
+    <div><label>Search</label>
+      <input name="q" value="{{ filters.q }}" placeholder="cust, address, employee"></div>
+    <div><label>Kind</label>
+      <select name="kind">
+        <option value="">any</option>
+        {% for value, label in (("term","term"),("table","table"),("link","link")) %}
+        <option value="{{ value }}" {% if filters.kind == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select></div>
+    <div><label>Status</label>
+      <select name="status">
+        <option value="">any</option>
+        {% for value in ("proposed","accepted","rejected","distinct","unresolved","provisional") %}
+        <option value="{{ value }}" {% if filters.status == value %}selected{% endif %}>{{ value }}</option>
+        {% endfor %}
+      </select></div>
+    <div><label>Sort</label>
+      <select name="sort">
+        <option value="">severity</option>
+        {% for value, label in (("confidence","confidence"),("name","name"),("status","status")) %}
+        <option value="{{ value }}" {% if filters.sort == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select></div>
+    <div><label>Colour</label>
+      <select name="color">
+        <option value="">any</option>
+        {% for value, label in (("green","green"),("yellow","yellow"),("red","red")) %}
+        <option value="{{ value }}" {% if filters.color == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select></div>
+    <div><button type="submit">Apply</button>
+      <a class="tag" href="/matches">Clear</a></div>
+  </form>
+  <p class="dim">Showing <strong>{{ items | length }}</strong> of {{ total }}{% if truncated %} (first {{ cap }} of {{ shown }} matching — refine the filter){% endif %}.</p>
+</div>
+
+{% if not items %}
+<div class="panel"><p class="muted">No matches satisfy this filter.</p>
+  <p class="dim"><a href="/matches">Clear the filter</a> to see everything.</p></div>
+{% else %}
+<div class="panel" style="padding:10px 14px">
+  <form method="post" action="/matches/bulk" id="bulkform" style="display:inline-flex;gap:8px;align-items:center">
+    <input type="hidden" name="next" value="/matches">
+    <button type="submit" class="accept" name="status" value="accepted">Accept selected</button>
+    <button type="submit" class="reject" name="status" value="rejected">Reject selected</button>
+    <span class="dim" style="margin-left:8px">tick rows, then apply</span>
+  </form>
+</div>
+<table>
+  <tr><th><input type="checkbox" id="selall" aria-label="Select all"
+      onclick="document.querySelectorAll('.sel').forEach(c=>c.checked=this.checked)"></th>
+      <th>Score</th><th>Match</th><th>Kind</th><th>Relation</th>
+      <th class="right">Confidence</th><th>Why</th><th>Status</th><th></th></tr>
+  {% for item in items %}
+  <tr>
+    <td>{% if item.color != "red" %}<input type="checkbox" class="sel" name="sel"
+        value="{{ item.kind }}:{{ item.id }}" form="bulkform">{% endif %}</td>
+    <td>
+      {% if item.color == "green" %}<span class="badge accepted">● green</span>
+      {% elif item.color == "yellow" %}<span class="badge unresolved">● yellow</span>
+      {% else %}<span class="badge conflict">● red</span>{% endif %}
+    </td>
+    <td><strong>{{ item.a }}</strong> ↔ <strong>{{ item.b }}</strong>
+      <div class="dim">{{ item.scope }}</div></td>
+    <td>{{ item.kind }}</td>
+    <td class="mono">{{ item.relation }}</td>
+    <td class="right">{{ "%.2f" | format(item.confidence) }}</td>
+    <td class="reason">{{ item.reason }}</td>
+    <td><span class="badge {{ item.status }}">{{ item.status }}</span></td>
+    <td>
+      {% if item.color == "red" %}
+      <span class="dim">contradicts evidence</span>
+      {% else %}
+      <div class="actions">
+        <form method="post" action="{{ item.action }}">
+          <input type="hidden" name="status" value="accepted">
+          <input type="hidden" name="next" value="/matches">
+          <button type="submit" class="accept">Accept</button>
+        </form>
+        <form method="post" action="{{ item.action }}">
+          <input type="hidden" name="status" value="rejected">
+          <input type="hidden" name="next" value="/matches">
+          <button type="submit" class="reject">Reject</button>
+        </form>
+      </div>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

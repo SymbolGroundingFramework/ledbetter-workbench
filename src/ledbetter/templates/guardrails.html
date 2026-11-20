@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Guardrails</h1>
+<p class="lede">The model proposes; the constraint disposes. Accepted business
+rules compile to SHACL and validate the instance data. This page reports which
+rules hold, which are violated, and which are not machine-expressible.</p>
+
+<div class="cards">
+  <div class="card"><div class="k">Rules validated</div><div class="v">{{ result.validated }}</div>
+    <div class="s">accepted rules checked</div></div>
+  <div class="card"><div class="k">Conform</div><div class="v ok">{{ result.conforms }}</div>
+    <div class="s">constraints hold</div></div>
+  <div class="card"><div class="k">Violated</div><div class="v bad">{{ result.violated }}</div>
+    <div class="s">constraint breaches</div></div>
+  <div class="card"><div class="k">Not expressible</div><div class="v">{{ result.not_expressible }}</div>
+    <div class="s">prose beyond SHACL</div></div>
+</div>
+
+{% if result.note %}<div class="panel"><p class="muted">{{ result.note }}</p></div>{% endif %}
+
+<div class="panel">
+  <h2>Rule validation</h2>
+  {% if result.results %}
+  <table>
+    <tr><th>Rule</th><th>Kind</th><th>Outcome</th></tr>
+    {% for r in result.results %}
+    <tr>
+      <td>{{ r.statement }}</td>
+      <td><span class="badge">{{ result.rules[loop.index0].kind }}</span></td>
+      <td>
+        {% if r.status == "conforms" %}<span class="badge accepted">conforms</span>
+        {% elif r.status == "violated" %}<span class="badge disputed">violated</span>
+        {% else %}<span class="badge">not expressible</span>{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="muted">No accepted rules to validate. Accept rules on the
+    <a href="/ontology">Ontology</a> page first.</p>
+  {% endif %}
+</div>
+{% endblock %}

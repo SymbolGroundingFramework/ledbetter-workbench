@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Rules</h1>
+<p class="lede">Two layers, kept apart. <strong>Candidate business rules</strong> are
+plain-language statements the analysis infers. <strong>Structural constraints</strong>
+(CHECK, NOT NULL, UNIQUE, enums) are the fragments they rest on. A CHECK is a clue,
+not a rule.</p>
+
+<p>
+  <a class="tag" href="/ontology">Ontology</a>
+  <a class="tag" href="/guardrails">Guardrails</a>
+</p>
+<div class="cards">
+  <div class="card"><div class="k">Candidate rules</div><div class="v">{{ candidate_rules | length }}</div>
+    <div class="s">inferred statements</div></div>
+  <div class="card"><div class="k">Vocabularies</div><div class="v">{{ enums | length }}</div>
+    <div class="s">allowed-value lists</div></div>
+  <div class="card"><div class="k">Conflicts</div><div class="v">{{ conflicts | length }}</div>
+    <div class="s">same column, different values</div></div>
+  <div class="card"><div class="k">Gaps</div><div class="v">{{ gaps | length }}</div>
+    <div class="s">no rule where expected</div></div>
+</div>
+
+{% if corroboration and corroboration.corroborated %}
+<div class="panel">
+  <h2>Corroborated rules <span class="badge accepted">{{ corroboration.corroborated }}</span></h2>
+  <p class="dim">Stated in prose <em>and</em> enforced in schema or code — the
+    strongest rules, with the shared terms as evidence.</p>
+  <table>
+    <tr><th>Rule</th><th>Stated in</th><th>Enforced in</th><th>Shared terms</th></tr>
+    {% for c in corroboration.corroborated_rules %}
+    <tr>
+      <td>{{ c.statement }}</td>
+      <td class="dim">{{ c.stated_in }}</td>
+      <td class="dim">{{ c.enforced_in }}</td>
+      <td class="mono dim">{{ c.shared_terms | join(", ") }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+<div class="panel">
+  <h2>Axioms or shapes?</h2>
+  <p class="dim">A rule is a constraint on data; an axiom is a statement about the
+    domain. <strong>axiom</strong> means the rule implies an OWL statement
+    (cardinality, exclusivity) and belongs in
+    <a href="/axioms">Axioms</a>; <strong>shape</strong> means it validates data and
+    compiles to SHACL; <strong>derivation</strong> computes a value; the rest is
+    human policy.</p>
+</div>
+
+<div class="panel">
+  <h2>Candidate business rules <span class="badge candidate">for review</span></h2>
+  <p class="dim">Plain-language statements inferred from constraints. Each names
+    the structural fragment it came from.</p>
+  {% if candidate_rules %}
+  <table>
+    <tr><th>Statement</th><th>Kind</th><th>Becomes</th><th>Evidence</th></tr>
+    {% for r in candidate_rules %}
+    <tr>
+      <td>{{ r.statement }}</td>
+      <td><span class="badge">{{ r.kind }}</span></td>
+      <td><span class="badge {{ 'accepted' if rule_target(r.kind, r.statement) == 'axiom' else 'candidate' }}">{{ rule_target(r.kind, r.statement) }}</span></td>
+      <td class="dim">{{ r.evidence }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">No candidate rules inferred.</p>{% endif %}
+</div>
+
+{% if conflicts %}
+<div class="panel">
+  <h2>Rule conflicts <span class="badge disputed">{{ conflicts | length }}</span></h2>
+  <p class="dim">The same column name allows different values in different tables —
+    one word, several meanings.</p>
+  {% for c in conflicts %}
+  <h3>{{ c.column }}</h3>
+  <table>
+    <tr><th>Table</th><th>Allowed values</th></tr>
+    {% for table, values in c["definitions"]|items %}
+    <tr><td class="mono">{{ table }}</td>
+        <td class="mono">{{ values | join(", ") }}</td></tr>
+    {% endfor %}
+  </table>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if gaps %}
+<div class="panel">
+  <h2>Rule gaps <span class="badge candidate">{{ gaps | length }}</span></h2>
+  <p class="dim">A status/type/code column with no allowed values and no check.</p>
+  <table>
+    <tr><th>Column</th><th>Issue</th><th>Scope</th></tr>
+    {% for g in gaps %}
+    <tr><td class="mono">{{ g.table }}.{{ g.column }}</td>
+        <td class="muted">{{ g.issue }}</td><td class="dim">{{ g.scope }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+<div class="panel">
+  <h2>Structural constraints <span class="badge">evidence</span></h2>
+  <p class="dim">The allowed-value lists and check expressions the candidate rules
+    above rest on. These are not themselves business rules.</p>
+  {% if enums %}
+  <table>
+    <tr><th>Column</th><th>Allowed values</th><th>Scope</th></tr>
+    {% for e in enums %}
+    <tr><td class="mono">{{ e.table }}.{{ e.column }}</td>
+        <td class="mono">{{ e["values"] | join(", ") }}</td>
+        <td class="dim">{{ e.scope }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">No enum vocabularies found.</p>{% endif %}
+  {% if checks %}
+  <table>
+    <tr><th>Column</th><th>Expression</th><th>Scope</th></tr>
+    {% for c in checks %}
+    <tr><td class="mono">{{ c.table }}.{{ c.column }}</td>
+        <td class="mono">{{ c.expression }}</td><td class="dim">{{ c.scope }}</td></tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+</div>
+{% endblock %}

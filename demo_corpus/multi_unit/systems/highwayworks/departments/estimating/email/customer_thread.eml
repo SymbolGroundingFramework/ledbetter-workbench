@@ -1,0 +1,10 @@
+From: HighwayWorks IT <it@example.com>
+To: HighwayWorks Estimating <ops@example.com>
+Date: Tue, 10 Nov 2026 09:00:00 -0600
+Subject: Customer naming conflict
+Message-ID: <highwayworks-customer-1@example.com>
+Content-Type: text/plain; charset="utf-8"
+
+IT records Customer as a tenant in the integration platform.
+Estimating records Customer as a party that awards a highway contract.
+The two definitions are not the same. Do not merge them; decide the scope.

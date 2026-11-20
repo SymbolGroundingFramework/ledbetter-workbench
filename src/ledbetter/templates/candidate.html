@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block body %}
+<p><a href="/candidates">← Candidates</a></p>
+<h1>{{ row.label }}</h1>
+<p>
+  <span class="badge {{ row.standing }}">{{ row.standing }}</span>
+  <span class="badge">{{ row.kind }}</span>
+  <span class="muted">extractor {{ row.extractor }}{% if row.confidence %} ·
+    confidence {{ row.confidence }}{% endif %}</span>
+</p>
+{% if row.definition %}<div class="panel"><strong>Definition</strong>
+  <p class="muted">{{ row.definition }}</p></div>{% endif %}
+
+<div class="panel">
+  <form method="post" action="/candidates/{{ row.candidate_id }}/decide">
+    <div class="filters">
+      <div><label>Decision</label><select name="action">
+        <option value="accept">Accept</option>
+        <option value="reject">Reject</option>
+        <option value="reset">Reset to candidate</option>
+      </select></div>
+      <div><label>Actor</label><input name="actor" required></div>
+      <div class="wide"><label>Note</label><input name="note"></div>
+      <div><button type="submit">Record decision</button></div>
+    </div>
+  </form>
+</div>
+
+<h2>Evidence</h2>
+<div class="panel">
+  <table>
+    <tr><th>Source</th><th>Locator</th><th>Quote</th></tr>
+    {% for s in spans %}
+    <tr><td>{{ s.source }}</td><td class="mono">{{ s.selector }}</td>
+      <td><div class="quote">{{ s.quote }}</div></td></tr>
+    {% endfor %}
+  </table>
+  {% if not spans %}<p class="bad">No evidence span. This candidate fails the provenance gate.</p>{% endif %}
+</div>
+{% endblock %}

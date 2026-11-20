@@ -1,0 +1,6 @@
+kind: department
+name: IT
+system: spanworks
+parent: spanworks
+department: it
+domain: IT

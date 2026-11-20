@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Ledbetter Workbench</h1>
+<div class="panel">
+  <strong>Start here</strong>
+  <p class="muted">Three things most people do first:</p>
+  <p>
+    <a class="tag" href="/matches">1. Review automatic matches</a>
+    <a class="tag" href="/cross-unit">2. Compare business units</a>
+    <a class="tag" href="/sources">3. Check what was ingested</a>
+  </p>
+  <p class="dim"><span class="badge accepted">● green</span> strong evidence, can be accepted.
+    <span class="badge unresolved">● yellow</span> plausible but conditional or weak.
+    <span class="badge conflict">● red</span> evidence contradicts, or already rejected.
+    Every row states why.</p>
+</div>
+
+
+<p class="lede">The register is the product. Every candidate below cites a source, a locator,
+and the sentence it came from; disagreements stay visible until a named person rules.</p>
+
+{% if user and user.role in ("reviewer", "admin") %}
+<div class="panel">
+  <strong>Analyze the corpus</strong>
+  <p class="muted">Runs ingest, parsing, extraction, conflicts, domains, and reports
+    over the configured corpus folder. If none is set, it uses the demo corpus.</p>
+  <form method="post" action="/analysis/start-default">
+    <button type="submit" class="accept">Analyze all files</button>
+  </form>
+</div>
+{% else %}
+<div class="panel">
+  <strong>Analyze the corpus</strong>
+  <p class="muted">Sign in as a reviewer to run analysis.</p>
+  <p><a class="tag" href="/login?next=/">Sign in to analyze</a></p>
+</div>
+{% endif %}
+
+{% if counts.sources == 0 %}
+<div class="panel">
+  <strong>No corpus registered yet.</strong>
+  <p class="muted">Ingest a folder from <a href="/sources">Sources</a> (reviewer sign-in required),
+    or run:</p>
+  <p class="mono">lb ingest &lt;folder&gt; &nbsp;·&nbsp; lb discover --out out</p>
+</div>
+{% endif %}
+
+<div class="cards">
+  <div class="card"><div class="k">Sources</div><div class="v">{{ counts.sources }}</div>
+    <div class="s">hashed at ingest</div></div>
+  <div class="card"><div class="k">Tables</div><div class="v">{{ counts.tables }}</div>
+    <div class="s">classified roles</div></div>
+  <div class="card"><div class="k">Candidates</div><div class="v">{{ counts.candidates }}</div>
+    <div class="s">with evidence</div></div>
+  <div class="card"><div class="k">Definitions</div><div class="v">{{ counts.definitions }}</div>
+    <div class="s">{{ counts.disagreements }} conflict rows</div></div>
+  <div class="card"><div class="k">Gaps</div><div class="v">{{ counts.gaps }}</div>
+    <div class="s">legal output</div></div>
+</div>
+
+<div class="panel">
+  <strong>Provenance</strong>
+  <span class="badge {{ 'accepted' if prov.ok else 'disputed' }}">
+    {{ 'PASS' if prov.ok else 'FAIL' }}</span>
+  <span class="muted">{{ prov.with_span }}/{{ prov.candidates }} candidates cite a source,
+    a locator, and an exact quote.</span>
+  {% if prov.missing %}
+  <ul class="muted">{% for m in prov.missing[:8] %}<li>{{ m.candidate }} — {{ m.reason }}</li>{% endfor %}</ul>
+  {% endif %}
+</div>
+
+<h2>Table roles</h2>
+<div class="panel">
+  <table>
+    <tr><th>Role</th><th class="right">Tables</th></tr>
+    {% for r in roles %}<tr><td>{{ r.role }}</td><td class="right">{{ r.n }}</td></tr>{% endfor %}
+  </table>
+</div>
+
+<h2>Latest sources</h2>
+<div class="panel">
+  <table>
+    <tr><th>File</th><th>Kind</th><th>Status</th><th>Bytes</th><th>Hash</th></tr>
+    {% for s in sources %}
+    <tr><td>{{ s.display_name }}</td><td><span class="badge">{{ s.kind }}</span></td>
+      <td>{{ s.status }}</td><td>{{ s.byte_size }}</td>
+      <td class="mono">{{ s.sha256[:12] }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+
+<h2>Open conflicts</h2>
+<div class="panel">
+  {% if conflicts %}
+  <table>
+    <tr><th>Term</th><th>Holders</th><th>Status</th><th></th></tr>
+    {% for d in conflicts %}
+    <tr><td>{{ d.term }}</td><td class="muted">{{ d.holder_a }} vs {{ d.holder_b }}</td>
+      <td><span class="badge {{ d.status }}">{{ d.status }}</span></td>
+      <td class="right"><a href="/conflicts/{{ d.disagreement_id }}">review</a></td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<span class="muted">No conflicts. That is a finding, not a success.</span>{% endif %}
+</div>
+{% endblock %}

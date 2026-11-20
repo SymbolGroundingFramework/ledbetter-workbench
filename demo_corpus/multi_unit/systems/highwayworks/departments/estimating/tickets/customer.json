@@ -1,0 +1,11 @@
+{
+  "issues": [
+    {
+      "key": "HIG-1",
+      "summary": "Customer meaning differs between IT and Estimating",
+      "status": "Open",
+      "description": "IT treats Customer as an integration tenant; Estimating treats it as a party that awards a highway contract. Keep both scoped definitions until reviewed.",
+      "labels": ["customer", "conflict", "it"]
+    }
+  ]
+}

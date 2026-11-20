@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Ontology lint</h1>
+<p>
+  <a class="tag" href="/ontology">Ontology</a>
+  <a class="tag" href="/taxonomy">Taxonomy</a>
+  <a class="tag" href="/guardrails">Guardrails</a>
+</p>
+<p class="lede"><strong>One of these checks is logical, the rest are heuristic.</strong>
+  A class that is a subclass of a class it is disjoint with is unsatisfiable, and
+  that is computed over the subclass closure, not guessed. Tautology, univocity,
+  class-vs-instance, is-a overloading, orphans, and cycles are pattern checks.
+  Reasoning tools are not a luxury —
+they are how you catch the modeling anti-patterns that derail enterprise projects.
+Each finding names the problem and its evidence; a reviewer decides.</p>
+
+<div class="cards">
+  <div class="card"><div class="k">High</div><div class="v bad">{{ summary.high }}</div></div>
+  <div class="card"><div class="k">Medium</div><div class="v warn">{{ summary.medium }}</div></div>
+  <div class="card"><div class="k">Low</div><div class="v">{{ summary.low }}</div></div>
+  <div class="card"><div class="k">Total</div><div class="v">{{ summary.total }}</div></div>
+</div>
+
+{% if findings %}
+<table>
+  <tr><th>Severity</th><th>Kind</th><th>Subject</th><th>Finding</th></tr>
+  {% for f in findings %}
+  <tr>
+    <td><span class="badge {{ 'disputed' if f.severity == 'high' else ('candidate' if f.severity == 'medium' else '') }}">{{ f.severity }}</span></td>
+    <td class="mono">{{ f.kind }}</td>
+    <td><strong>{{ f.subject }}</strong></td>
+    <td class="muted">{{ f.detail }}{% if f.evidence %}<div class="dim" style="font-size:11px">{{ f.evidence }}</div>{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<div class="panel"><p class="ok">No anti-patterns found. The ontology is clean.</p></div>
+{% endif %}
+{% endblock %}

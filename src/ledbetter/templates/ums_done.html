@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>UMS export</h1>
+<p class="lede">The handshake is written. These files are owned by Ledbetter; a
+UMS loader can consume them, and the workbench needs nothing from UMS to make them.</p>
+<div class="panel">
+  {% if descriptor %}<p>Descriptor: <code class="mono">{{ descriptor }}</code></p>{% endif %}
+  <p>Candidates: <code class="mono">{{ candidates }}</code></p>
+  <p class="dim">No credentials are ever written. The descriptor's connection is a
+    CSV directory placeholder for the loader to point at real data.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+From MAILER-DAEMON Thu Nov 19 09:00:00 2026
+From: Group Data <data@helvica.example>
+To: Units <units@helvica.example>
+Date: Thu, 19 Nov 2026 09:00:00 +0000
+Subject: Ingredient vs part — one concept or two?
+Message-ID: <hg1@helvica.example>
+Content-Type: text/plain; charset="utf-8"
+
+Meridian and Cressida say "ingredient"; Torchlight says "part". For group
+reporting we need to know: are these the same kind of thing?
+
+From MAILER-DAEMON Thu Nov 19 10:30:00 2026
+From: Torchlight Data <data@torchlight.example>
+To: Group Data <data@helvica.example>
+Date: Thu, 19 Nov 2026 10:30:00 +0000
+Subject: RE: Ingredient vs part
+Message-ID: <hg2@helvica.example>
+Content-Type: text/plain; charset="utf-8"
+
+Same kind of thing. A stocked item with an id, a name, and a unit cost. The
+word differs by unit; the meaning is the same.

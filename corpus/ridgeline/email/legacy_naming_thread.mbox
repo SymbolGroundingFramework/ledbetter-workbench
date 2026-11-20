@@ -1,0 +1,42 @@
+From MAILER-DAEMON Mon Nov  9 19:06:17 2026
+From: Billing Migration <billing.migration@example.com>
+To: data-governance@example.com
+Date: Thu, 01 May 2025 10:00:00 +0000
+Subject: Legacy field names in the billing extract
+Message-ID: <lg1@example.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+In the legacy extract, cust_nm means the customer legal name, and invoicedt m=
+eans the date the invoice was issued. The same extract also has inv_dt and cu=
+stomer_name on some rows.
+
+From MAILER-DAEMON Mon Nov  9 19:06:17 2026
+From: Data Architecture <data.architecture@example.com>
+To: data-governance@example.com
+Date: Thu, 01 May 2025 15:30:00 +0000
+Subject: RE: Legacy field names in the billing extract
+Message-ID: <lg2@example.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Map cust_nm and customer_name to the canonical customer name, custid to custo=
+mer id, invoicedt and inv_dt to invoice date, and ext_amt to extended amount.=
+ Do not rename the legacy columns until the extract retires.
+
+From MAILER-DAEMON Mon Nov  9 19:06:17 2026
+From: Billing Migration <billing.migration@example.com>
+To: data-governance@example.com
+Date: Fri, 02 May 2025 09:45:00 +0000
+Subject: Decision: keep legacy spellings mapped
+Message-ID: <lg3@example.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Decision: the legacy spellings stay in place and are mapped in the ontology; =
+the canonical names are used in reporting. cust_nm and customer_name are one =
+concept with two spellings.
+

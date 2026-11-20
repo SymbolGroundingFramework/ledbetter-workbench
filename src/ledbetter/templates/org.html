@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Org chart</h1>
+<p class="lede">How the business units relate. Scope still comes from the
+artifacts; this is the group structure used to read comparisons as parent/child,
+sibling, or cousin instead of treating every unit as a peer.</p>
+
+<div class="panel">
+  <h2>Tree</h2>
+  {% if tree %}
+  <ul class="org-tree">
+    {% for node in tree recursive %}
+    <li>
+      <a href="/systems/{{ node.unit.name | urlencode }}"><strong>{{ node.unit.name }}</strong></a>
+      <span class="dim"> · {{ node.unit.kind }}{% if node.unit.parent_name %} · under
+        {{ node.unit.parent_name }}{% endif %}</span>
+      {% if node.children %}<ul>{{ loop(node.children) }}</ul>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">No business units registered yet. Ingest a corpus with
+    <code>systems/&lt;unit&gt;/</code> paths.</p>
+  {% endif %}
+</div>
+
+<div class="panel">
+  <h2>Set a parent</h2>
+  <p class="dim">A unit cannot be its own ancestor; cycles are rejected.</p>
+  <form class="filters" method="post" action="/org/parent">
+    <div><label>Unit</label>
+      <select name="child">
+        {% for unit in units %}<option value="{{ unit.name }}">{{ unit.name }}</option>{% endfor %}
+      </select></div>
+    <div><label>Parent</label>
+      <select name="parent">
+        <option value="">(no parent / root)</option>
+        {% for unit in units %}<option value="{{ unit.name }}">{{ unit.name }}</option>{% endfor %}
+      </select></div>
+    <div><button type="submit">Save</button></div>
+  </form>
+</div>
+
+<div class="panel">
+  <h2>Units</h2>
+  <table>
+    <tr><th>Unit</th><th>Kind</th><th>Parent</th><th class="right">Ownership</th></tr>
+    {% for unit in units %}
+    <tr>
+      <td><a href="/systems/{{ unit.name | urlencode }}">{{ unit.name }}</a></td>
+      <td>{{ unit.kind }}</td>
+      <td>{{ unit.parent_name or "—" }}</td>
+      <td class="right">{{ "%.0f%%" | format(unit.ownership_pct * 100) if unit.ownership_pct is not none else "—" }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

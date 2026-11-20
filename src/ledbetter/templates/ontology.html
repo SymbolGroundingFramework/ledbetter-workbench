@@ -1,0 +1,241 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Ontology</h1>
+<p class="lede">The governed model: accepted concepts, predicates, and rules.
+Matching and structural inference feed candidates here; review decides what
+becomes canon. Nothing merges; edits are new versions.</p>
+<p>
+  <a class="tag" href="/taxonomy">Taxonomy</a>
+  <a class="tag" href="/lint">Ontology lint</a>
+  <a class="tag" href="/guardrails">Guardrails</a>
+  <a class="tag" href="/instances">Instances</a>
+  <a class="tag" href="/query">Query</a>
+</p>
+
+{% if promoted %}
+<div class="panel">
+  <p><span class="badge accepted">promoted</span>
+    {% set parts = promoted.split(',') %}
+    {{ parts[0] }} concept(s), {{ parts[1] }} predicate(s), {{ parts[2] }} rule(s)
+    added as proposals. Nothing is accepted until a reviewer decides.</p>
+</div>
+{% endif %}
+
+<p class="dim">“Accepted” here means accepted into the registry. Items marked
+  <strong>unreviewed</strong> were promoted automatically and have not had a human
+  decision — open a concept to see its acceptance provenance.</p>
+<div class="cards">
+  <a class="card" href="/concepts"><div class="k">Concepts</div>
+    <div class="v">{{ summary.concepts.accepted }}</div>
+    <div class="s">accepted{% if summary.concepts.proposed %} · {{ summary.concepts.proposed }} to review{% endif %}</div></a>
+  <a class="card" href="/relationships"><div class="k">Predicates</div>
+    <div class="v">{{ summary.predicates.accepted }}</div>
+    <div class="s">accepted{% if summary.predicates.proposed %} · {{ summary.predicates.proposed }} to review{% endif %}</div></a>
+  <a class="card" href="/rules"><div class="k">Rules</div>
+    <div class="v">{{ summary.rules.accepted }}</div>
+    <div class="s">accepted{% if summary.rules.proposed %} · {{ summary.rules.proposed }} to review{% endif %}</div></a>
+</div>
+
+<div class="panel">
+  <div class="actions">
+    <form method="post" action="/ontology/promote">
+      <button type="submit" class="accept">Promote inferred candidates</button>
+    </form>
+    <form method="post" action="/ontology/mine">
+      <button type="submit">Mine rules &amp; relationships</button>
+    </form>
+    <form method="post" action="/export/ums">
+      <button type="submit">Export UMS handshake</button>
+    </form>
+  </div>
+  <p class="dim">Promote turns structural inference into stored proposals. Mine reads
+    prose for rules and relationships. Export writes the UMS descriptor.</p>
+</div>
+
+
+<form method="post" action="/ontology/bulk" id="bulkConcepts">
+  <input type="hidden" name="kind" value="concept">
+  <input type="hidden" name="status" id="bulkConceptsStatus" value="">
+</form>
+<form method="post" action="/ontology/bulk" id="bulkPredicates">
+  <input type="hidden" name="kind" value="predicate">
+  <input type="hidden" name="status" id="bulkPredicatesStatus" value="">
+</form>
+<form method="post" action="/ontology/bulk" id="bulkRules">
+  <input type="hidden" name="kind" value="rule">
+  <input type="hidden" name="status" id="bulkRulesStatus" value="">
+</form>
+<div class="panel">
+  <h2>Concepts</h2>
+  {% if proposed_concepts %}
+  <h3>Proposed {{ proposed_concepts | length }}</h3>
+  <div class="actions" style="margin-bottom:8px">
+    <button type="button" class="accept" onclick="bulkDecide('bulkConcepts','accepted')">Accept selected</button>
+    <button type="button" class="reject" onclick="bulkDecide('bulkConcepts','rejected')">Reject selected</button>
+    <button type="button" class="linkish" onclick="selectAll('sel-concept',true)">select all</button>
+    <span class="dim">tick rows, then apply</span>
+  </div>
+  <table>
+    <tr><th style="width:24px"><input type="checkbox" aria-label="Select all proposed concepts"
+          onclick="selectAll('sel-concept', this.checked)"></th>
+        <th>Label</th><th>Definition</th><th>Domain</th><th></th></tr>
+    {% for c in proposed_concepts %}
+    <tr>
+      <td><input type="checkbox" class="sel-concept" name="ids"
+                 value="{{ c.concept_id }}" form="bulkConcepts"
+                 aria-label="Select {{ c.label }}"></td>
+      <td><strong>{{ c.label }}</strong></td>
+      <td class="muted">{{ (c.definition or '')[:120] }}</td>
+      <td class="dim">{{ c.domain }}</td>
+      <td><div class="actions">
+        <form method="post" action="/ontology/concept/{{ c.concept_id }}/decide">
+          <input type="hidden" name="status" value="accepted">
+          <button class="accept">Accept</button></form>
+        <form method="post" action="/ontology/concept/{{ c.concept_id }}/decide">
+          <input type="hidden" name="status" value="rejected">
+          <button class="reject">Reject</button></form>
+      </div></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+  {% if accepted_concepts %}
+  <h3>Accepted</h3>
+  <table>
+    <tr><th>Label</th><th>Kind</th><th>Definition</th><th>Domain</th><th>Source</th><th class="right">v</th></tr>
+    {% for c in accepted_concepts %}
+    <tr>
+      <td><a href="/ontology/concept/{{ c.concept_id }}"><strong>{{ c.label }}</strong></a></td>
+      <td><span class="badge">{{ c.kind or "entity" }}</span></td>
+      <td class="muted">{{ (c.definition or '')[:140] }}</td>
+      <td class="dim">{{ c.domain }}</td>
+      <td class="dim">{{ {"inferred:structure": "from schema", "schema.org": "schema.org"}.get(c.source, c.source) }}</td>
+      <td class="right dim">{{ c.version }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% elif not proposed_concepts %}
+  <p class="muted">No concepts yet. Promote candidates or add them from Candidates.</p>
+  {% endif %}
+</div>
+
+<div class="panel">
+  <h2>Predicates</h2>
+  {% if proposed_pred %}
+  <h3>Proposed {{ proposed_pred | length }}</h3>
+  <div class="actions" style="margin-bottom:8px">
+    <button type="button" class="accept" onclick="bulkDecide('bulkPredicates','accepted')">Accept selected</button>
+    <button type="button" class="reject" onclick="bulkDecide('bulkPredicates','rejected')">Reject selected</button>
+    <button type="button" class="linkish" onclick="selectAll('sel-predicate',true)">select all</button>
+    <span class="dim">tick rows, then apply</span>
+  </div>
+  <table>
+    <tr><th style="width:24px"><input type="checkbox" aria-label="Select all proposed predicates"
+          onclick="selectAll('sel-predicate', this.checked)"></th>
+        <th>Subject</th><th>Predicate</th><th>Object</th><th>Evidence</th><th></th></tr>
+    {% for p in proposed_pred %}
+    <tr>
+      <td><input type="checkbox" class="sel-predicate" name="ids"
+                 value="{{ p.predicate_id }}" form="bulkPredicates"
+                 aria-label="Select {{ p.label }}"></td>
+      <td class="mono">{{ p.subject }}</td>
+      <td><strong>{{ p.label }}</strong></td>
+      <td class="mono">{{ p.object }}</td>
+      <td class="dim">{{ p.evidence }}</td>
+      <td><div class="actions">
+        <form method="post" action="/ontology/predicate/{{ p.predicate_id }}/decide">
+          <input type="hidden" name="status" value="accepted">
+          <button class="accept">Accept</button></form>
+        <form method="post" action="/ontology/predicate/{{ p.predicate_id }}/decide">
+          <input type="hidden" name="status" value="rejected">
+          <button class="reject">Reject</button></form>
+      </div></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+  {% if accepted_pred %}
+  <h3>Accepted</h3>
+  <table>
+    <tr><th>Subject</th><th>Predicate</th><th>Object</th><th>Evidence</th></tr>
+    {% for p in accepted_pred %}
+    <tr>
+      <td class="mono">{{ p.subject }}</td>
+      <td><strong>{{ p.label }}</strong></td>
+      <td class="mono">{{ p.object }}</td>
+      <td class="dim">{{ p.evidence }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% elif not proposed_pred %}
+  <p class="muted">No predicates yet.</p>
+  {% endif %}
+</div>
+
+<div class="panel">
+  <h2>Rules</h2>
+  {% if proposed_rules %}
+  <h3>Proposed {{ proposed_rules | length }}</h3>
+  <div class="actions" style="margin-bottom:8px">
+    <button type="button" class="accept" onclick="bulkDecide('bulkRules','accepted')">Accept selected</button>
+    <button type="button" class="reject" onclick="bulkDecide('bulkRules','rejected')">Reject selected</button>
+    <button type="button" class="linkish" onclick="selectAll('sel-rule',true)">select all</button>
+    <span class="dim">tick rows, then apply</span>
+  </div>
+  <table>
+    <tr><th style="width:24px"><input type="checkbox" aria-label="Select all proposed rules"
+          onclick="selectAll('sel-rule', this.checked)"></th>
+        <th>Statement</th><th>Kind</th><th>Evidence</th><th></th></tr>
+    {% for r in proposed_rules %}
+    <tr>
+      <td><input type="checkbox" class="sel-rule" name="ids"
+                 value="{{ r.rule_id }}" form="bulkRules"
+                 aria-label="Select rule"></td>
+      <td>{{ r.statement }}</td>
+      <td><span class="badge">{{ r.kind }}</span></td>
+      <td class="dim">{{ r.evidence }}</td>
+      <td><div class="actions">
+        <form method="post" action="/ontology/rule/{{ r.rule_id }}/decide">
+          <input type="hidden" name="status" value="accepted">
+          <button class="accept">Accept</button></form>
+        <form method="post" action="/ontology/rule/{{ r.rule_id }}/decide">
+          <input type="hidden" name="status" value="rejected">
+          <button class="reject">Reject</button></form>
+      </div></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+  {% if accepted_rules %}
+  <h3>Accepted</h3>
+  <table>
+    <tr><th>Statement</th><th>Kind</th><th>Evidence</th></tr>
+    {% for r in accepted_rules %}
+    <tr>
+      <td>{{ r.statement }}</td>
+      <td><span class="badge">{{ r.kind }}</span></td>
+      <td class="dim">{{ r.evidence }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% elif not proposed_rules %}
+  <p class="muted">No rules yet.</p>
+  {% endif %}
+</div>
+<script>
+function selectAll(marker, on){
+  document.querySelectorAll('.' + marker).forEach(function(box){ box.checked = on; });
+}
+function bulkDecide(formId, status){
+  var form = document.getElementById(formId);
+  var chosen = form.querySelectorAll('input[name="ids"]:checked');
+  if (!chosen.length){
+    // inputs use the form attribute, so query by marker instead
+    chosen = document.querySelectorAll('input[name="ids"][form="' + formId + '"]:checked');
+  }
+  if (!chosen.length){ alert('Tick at least one row first.'); return; }
+  document.getElementById(formId + 'Status').value = status;
+  form.submit();
+}
+</script>
+{% endblock %}

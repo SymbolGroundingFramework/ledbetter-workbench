@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Rollups</h1>
+<p class="lede">A group-level concept proposed from several child concepts. Accepting
+creates it in the parent's scope and records the children it summarizes; the
+children are never merged.</p>
+
+{% if not rollups %}
+<div class="panel">
+  <p class="muted">No rollups proposed. This needs a parent unit and at least two
+    child units sharing a class name in the same domain.</p>
+</div>
+{% else %}
+<table>
+  <tr><th>Concept</th><th>Domain</th><th>Parent</th><th>Children</th>
+      <th class="right">Confidence</th><th>Status</th><th></th></tr>
+  {% for item in rollups %}
+  <tr>
+    <td><strong>{{ item.label }}</strong></td>
+    <td>{{ item.domain }}</td>
+    <td>{{ item.parent_unit }}</td>
+    <td class="dim">{{ item.members | map(attribute="unit") | join(", ") }}</td>
+    <td class="right">{{ "%.2f" | format(item.confidence or 0) }}</td>
+    <td><span class="badge {{ item.status }}">{{ item.status }}</span></td>
+    <td>
+      {% for value, label in (("accepted","Accept"),("rejected","Reject")) %}
+      <form method="post" action="/rollups/{{ item.rollup_id }}/decide" style="display:inline">
+        <input type="hidden" name="status" value="{{ value }}">
+        <button type="submit">{{ label }}</button>
+      </form>
+      {% endfor %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

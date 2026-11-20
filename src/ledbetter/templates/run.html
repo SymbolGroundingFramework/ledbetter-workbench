@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Run analysis</h1>
+<p class="lede">One button: read the files, derive the ontology candidates, keep
+the evidence and conflicts, and write the reports.</p>
+
+<div class="panel">
+  <p>Corpus folder:</p>
+  <p class="mono">{{ folder }}</p>
+
+  {% if llm is defined %}
+  <p>
+    {% if llm.configured %}
+    <span class="badge accepted">model</span>
+    This run will use <strong>{{ llm.provider }}</strong> ·
+    <span class="mono">{{ llm.model }}</span>.
+    {% else %}
+    <span class="badge disputed">structural only — not an ontology</span>
+    No model is connected. This run reads structure, code, and prose patterns, but
+    it will <strong>not</strong> produce concepts, named relationships, taxonomy,
+    mereology, or prose rules. A model is required for the ontology work; a key is
+    not (Ollama is local). <a href="/settings">Connect a model</a>.
+    {% endif %}
+  </p>
+  {% endif %}
+
+  {% if user and user.role in ("reviewer", "admin") %}
+  <form method="post" action="/analysis/start-default">
+    <label>Mode</label>
+    <select name="mode">
+      <option value="quick">Quick — ingest, discover, report</option>
+      <option value="deep">Deep — adds exports, KG architecture, and conformance</option>
+    </select>
+    <p><label><input type="checkbox" name="clean" value="1">
+      Start clean — clear the current register before reading these files</label></p>
+    <button type="submit">Analyze all files</button>
+  </form>
+  {% if foreign %}
+  <p class="warn">{{ foreign }} file(s) in the register are outside this folder.
+    Analysis adds to them unless you tick “Start clean”.</p>
+  {% endif %}
+  <p class="dim">Uses the configured folder. If it does not exist, uses the
+    bundled easy demo corpus. <a href="/sources">Choose another folder</a> or
+    <a href="/settings">change the default</a>.</p>
+  {% else %}
+  <p class="muted">Sign in as a reviewer to run analysis.</p>
+  <p><a class="tag" href="/login?next=/run">Sign in</a></p>
+  {% endif %}
+</div>
+
+<div class="panel">
+  <strong>What happens</strong>
+  <ol>
+    <li>Files are walked and hashed.</li>
+    <li>DDL, documents, email, Jira JSON, and code are parsed.</li>
+    <li>Classes, properties, relations, constraints, and definitions become candidates.</li>
+    <li>Conflicts, domains, gaps, and coverage are recorded.</li>
+    <li>The register and reports are written.</li>
+  </ol>
+  <p class="dim">No database connection. The folder is read as files.</p>
+</div>
+{% endblock %}

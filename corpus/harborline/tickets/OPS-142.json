@@ -1,0 +1,30 @@
+{
+  "project": "OPS",
+  "exported_at": "2026-10-30T09:00:00-05:00",
+  "issues": [
+    {
+      "key": "OPS-142",
+      "summary": "Align dwell-time metric with terminal gate events",
+      "type": "Task",
+      "status": "Done",
+      "resolution": "BI will publish gate-in to gate-out as the operational measure; the berth measure stays as a labelled secondary metric.",
+      "reporter": "T. Nguyen",
+      "assignee": "J. Ruiz",
+      "created": "2025-04-03",
+      "resolved": "2025-11-18",
+      "labels": ["metrics", "ontology", "terminal"]
+    },
+    {
+      "key": "OPS-151",
+      "summary": "Stop conflating shipment and consignment in the weekly report",
+      "type": "Bug",
+      "status": "Done",
+      "resolution": "Report now counts shipments and consignments separately; definitions linked from the ontology page.",
+      "reporter": "A. Silva",
+      "assignee": "A. Silva",
+      "created": "2025-02-12",
+      "resolved": "2025-03-01",
+      "labels": ["reporting", "ontology"]
+    }
+  ]
+}

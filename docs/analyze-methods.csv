@@ -1,0 +1,37 @@
+rank,method,group,recall,ground,cost,latency,scale,determinism,incremental,risk,weighted
+1,Abbreviation and lexicon expansion,recall,4,5,5,5,5,5,5,5,4.75
+2,Same-name different-definition conflict detector,conflict,4,5,5,5,5,5,5,5,4.75
+3,Definition-text blocking,candidates,4,4,5,5,5,5,5,4,4.5
+4,Ruling cache keyed by normalized pair,cost,3,5,5,5,5,5,5,5,4.5
+5,Token-budget governor with hard ceiling,cost,3,5,5,5,5,5,5,5,4.5
+6,Lexical blocking + LLM adjudication,candidates,3,5,5,5,5,5,5,4,4.45
+7,Incremental analysis by file hash,cost,3,5,5,5,5,5,5,4,4.45
+8,Coverage accounting (analyzed vs total),cost,3,5,5,5,5,5,4,5,4.45
+9,Constrained JSON output,prompt,3,5,5,5,5,5,4,4,4.4
+10,Register-mediated reduction,reduce,4,5,4,4,5,5,4,4,4.4
+11,Confidence cascade: rules then LLM for gray zone,cost,3,5,5,5,5,4,5,4,4.4
+12,Embedding blocking + ANN,candidates,5,4,4,4,5,4,4,2,4.3
+13,BM25 top-k retrieval per term,candidates,3,4,5,5,5,5,5,3,4.2
+14,Code identifier usage mining (AST/regex),recall,3,5,5,5,4,5,4,3,4.2
+15,MinHash near-duplicate collapse,cost,3,4,5,5,5,5,4,4,4.2
+16,Structure-aware units (DDL/email/ticket/code),prompt,4,5,3,3,5,5,4,4,4.15
+17,Structural DDL signatures (FK/table shape),candidates,2,5,5,5,5,5,5,3,4.15
+18,Priority sampling of prose files by yield,cost,3,4,5,5,5,4,4,4,4.15
+19,Streaming partial results,ops,3,4,5,5,5,5,4,3,4.15
+20,Schema-shape cross-system matching,candidates,2,5,5,5,5,5,4,3,4.1
+21,Email thread and header aware extraction,recall,4,4,4,4,5,4,3,3,4.05
+22,Ticket field and label aware extraction,recall,4,4,4,4,5,4,3,3,4.05
+23,Parallel workers with adaptive backoff,ops,3,4,5,3,5,5,5,4,4.05
+24,Multi-file shard packing,prompt,3,4,4,4,5,5,4,4,3.95
+25,Department/system sweep,recall,5,4,3,3,4,4,2,4,3.9
+26,Active learning on uncertain pairs,cost,4,4,4,4,4,4,3,2,3.85
+27,Human queue with LLM pre-ranking,ops,3,5,2,2,5,4,4,4,3.6
+28,Fixed chunks with overlap,prompt,3,4,3,3,4,4,3,5,3.5
+29,Graph community detection then per-cluster LLM,reduce,4,3,3,4,4,3,3,2,3.45
+30,LLM synonym expansion per cluster,recall,4,3,3,3,4,4,3,3,3.45
+31,Multi-model voting on gray zone,cost,4,4,2,2,4,4,3,3,3.4
+32,Single mega-prompt,prompt,4,3,4,5,1,3,1,4,3.25
+33,"Fixed chunks, no overlap",prompt,2,4,3,3,4,4,3,5,3.25
+34,One call per file,prompt,3,4,2,2,1,4,2,4,2.7
+35,Per-file summary then global synthesis,reduce,3,2,2,2,2,3,2,3,2.35
+36,Hierarchical tree reduce,reduce,3,2,1,1,4,3,2,2,2.35

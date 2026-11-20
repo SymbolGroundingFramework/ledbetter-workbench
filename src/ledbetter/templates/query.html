@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Query</h1>
+<p class="lede">Ask the ontology a question in SPARQL, over the governed registry
+and its instances. Read-only; derived facts are computed, not stored.</p>
+
+<div class="panel">
+  <h2>Competency questions</h2>
+  <p class="dim">Can the ontology answer what it should?</p>
+  <table>
+    <tr><th>Question</th><th>Answered</th><th class="right">Results</th></tr>
+    {% for c in competency %}
+    <tr>
+      <td>{{ c.question }}</td>
+      <td>{% if c.answered %}<span class="badge accepted">yes</span>
+          {% else %}<span class="badge disputed">no</span>{% endif %}</td>
+      <td class="right">{{ c.count }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="panel">
+  <h2>SPARQL</h2>
+  <form class="filters" method="get" action="/query">
+    <div class="wide"><label>Query</label>
+      <textarea name="q" rows="4" style="width:100%">{{ q }}</textarea></div>
+    <div><button type="submit">Run</button></div>
+  </form>
+  <p class="dim">Samples:
+    {% for name, sql in samples.items() %}
+    <a class="tag" href="/query?q={{ sql | urlencode }}">{{ name }}</a>
+    {% endfor %}
+  </p>
+</div>
+
+{% if result %}
+<div class="panel">
+  {% if result.error %}
+  <p class="bad">{{ result.error }}</p>
+  {% else %}
+  <p class="dim">{{ result.count }} row(s){% if result.count > 200 %}, showing first 200{% endif %}.</p>
+  {% if result.rows %}
+  <table>
+    <tr>{% for col in result.columns %}<th>{{ col }}</th>{% endfor %}</tr>
+    {% for row in result.rows %}
+    <tr>{% for cell in row %}<td class="mono">{{ cell }}</td>{% endfor %}</tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">No results.</p>{% endif %}
+  {% endif %}
+</div>
+{% endif %}
+{% if derived %}
+<div class="panel">
+  <h2>Derived facts <span class="badge">RDFS inference</span></h2>
+  <p class="dim">Inferred from predicates and instances — labeled as derived, never
+    stored as assertions.</p>
+  <table>
+    <tr><th>Fact</th><th>Kind</th></tr>
+    {% for f in derived[:30] %}
+    <tr>
+      <td>{{ f.fact }}</td>
+      <td><span class="badge {{ 'candidate' if f.derived else '' }}">{{ f.kind }}</span></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endblock %}

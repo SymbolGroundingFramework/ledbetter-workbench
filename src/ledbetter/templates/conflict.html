@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block body %}
+<p><a href="/conflicts">← Conflicts</a></p>
+<h1>{{ d.term }}</h1>
+<p><span class="badge {{ d.status }}">{{ d.status }}</span>
+  <span class="muted">severity {{ d.severity }}{% if d.ruling %} · ruling {{ d.ruling }}{% endif %}</span></p>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+<div class="grid2">
+  <div class="panel">
+    <div class="k dim">CLAIM A</div>
+    <p class="muted">{{ a.holder }} · {{ a.asserted_at or "undated" }}</p>
+    <p>{{ a.definition }}</p>
+    <span class="badge {{ a.standing }}">{{ a.standing }}</span>
+    {% if prov_a %}<div class="quote">{{ prov_a.quote }}</div>
+      <p class="mono">{{ prov_a.source }} · {{ prov_a.selector }}</p>{% endif %}
+  </div>
+  <div class="panel">
+    <div class="k dim">CLAIM B</div>
+    <p class="muted">{{ b.holder }} · {{ b.asserted_at or "undated" }}</p>
+    <p>{{ b.definition }}</p>
+    <span class="badge {{ b.standing }}">{{ b.standing }}</span>
+    {% if prov_b %}<div class="quote">{{ prov_b.quote }}</div>
+      <p class="mono">{{ prov_b.source }} · {{ prov_b.selector }}</p>{% endif %}
+  </div>
+</div>
+
+{% if d.status in ("open", "deferred") %}
+<h2>Ruling</h2>
+<form method="post" action="/conflicts/{{ d.disagreement_id }}/resolve" class="panel">
+  <label>Ruling</label>
+  <select name="ruling">
+    {% for value, label in rulings %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+  </select>
+  <label>Actor (required)</label>
+  <input name="actor" required placeholder="who is deciding?">
+  <label>Rationale</label>
+  <input name="note" placeholder="basis for the decision">
+  <div class="grid2">
+    <div><label>Scope A (scope-partition only)</label><input name="scope_a" placeholder="Finance"></div>
+    <div><label>Scope B (scope-partition only)</label><input name="scope_b" placeholder="Sales"></div>
+    <div><label>New term A (split only)</label><input name="term_a"></div>
+    <div><label>New term B (split only)</label><input name="term_b"></div>
+  </div>
+  <p class="dim">a/b governs: winner accepted, loser superseded with valid-until.
+    supersede: later version wins. split: two concepts. scope-partition: both valid in declared
+    domains. defer: no change.</p>
+  <button type="submit">Apply ruling</button>
+</form>
+{% else %}
+<p class="muted">This conflict has been ruled {{ d.ruling }}; both claims remain visible.</p>
+{% endif %}
+{% endblock %}

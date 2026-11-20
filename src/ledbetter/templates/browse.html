@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Choose a folder</h1>
+<p class="lede">This lists folders on the machine running the workbench — it does
+not open a Windows Explorer window, because a browser cannot hand a local path
+back to the server. Click a folder name to go into it, then <strong>Use</strong>
+to select it.</p>
+
+{% if error %}<p class="warn">{{ error }}</p>{% endif %}
+
+<form method="get" action="/browse" class="panel">
+  <div class="filters">
+    <div class="wide"><label>Path</label>
+      <input name="path" value="{{ path }}" placeholder="C:\corpora\acme"></div>
+    <input type="hidden" name="target" value="{{ target }}">
+    <div><button type="submit">Go to folder</button></div>
+  </div>
+</form>
+
+<div class="panel">
+  <p class="mono">{{ path or "This machine" }}</p>
+  <p class="dim">
+    <a href="/browse?target={{ target }}">Drives</a>
+    {% if path %} · {% if parent %}<a href="/browse?path={{ parent_url }}&target={{ target }}">↑ parent folder</a>{% else %}<a href="/browse?target={{ target }}">↑ drives</a>{% endif %}{% endif %}
+  </p>
+  <table>
+    <tr><th>{% if path %}Folder{% else %}Drive{% endif %}</th><th>Action</th></tr>
+    {% if not path %}
+      {% for d in drives %}
+      <tr><td><a href="/browse?path={{ d.url }}&target={{ target }}">{{ d.name }}</a></td>
+        <td><a class="tag" href="/browse?path={{ d.url }}&target={{ target }}">Open</a></td></tr>
+      {% endfor %}
+      {% if not drives %}<tr><td colspan="2" class="muted">No drives found.</td></tr>{% endif %}
+    {% else %}
+      {% for d in dirs %}
+      <tr><td><a href="/browse?path={{ d.url }}&target={{ target }}">{{ d.name }}</a></td>
+        <td>
+          {% if target == 'settings' %}
+          <a class="tag" href="/settings?corpus_dir={{ d.url }}">Use</a>
+          {% else %}
+          <a class="tag" href="/sources?folder={{ d.url }}">Use</a>
+          {% endif %}
+        </td></tr>
+      {% endfor %}
+      {% if not dirs %}<tr><td colspan="2" class="muted">No subfolders.</td></tr>{% endif %}
+    {% endif %}
+  </table>
+
+  {% if path %}
+  <form method="get" action="/sources">
+    <input type="hidden" name="folder" value="{{ path }}">
+    <button type="submit">Use this folder for analysis</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

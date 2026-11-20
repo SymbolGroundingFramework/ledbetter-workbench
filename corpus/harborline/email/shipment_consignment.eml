@@ -1,0 +1,14 @@
+From: "A. Silva" <a.silva@harborline.example>
+To: reporting@harborline.example
+Date: Tue, 11 Feb 2025 11:05:00 -0600
+Subject: Shipment vs consignment in the weekly report
+Message-ID: <sc-001@harborline.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Two terms keep getting mixed up in the weekly report. Shipment refers to a commercial movement of goods from origin to final destination under one booking. Consignment refers to goods tendered under a single house bill of lading.
+
+A shipment can carry several consignments, so a count of shipments is not a count of house bills. Please stop using them interchangeably.
+
+A. Silva
+Network Planning

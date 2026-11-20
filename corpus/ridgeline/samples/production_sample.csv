@@ -1,0 +1,6 @@
+batch_id,facility_code,product_code,production_date,quantity_tons,batch_ticket,test_type,result_value,specification_limit,passed
+1001,RIVERBEND-PLANT,AGG-57,2025-04-01,820.5,T-1001,gradation,98.2,"95-100",true
+1002,RIVERBEND-PLANT,ASPH-12,2025-04-01,410.0,T-1002,asphalt_content,5.4,"5.0-6.0",true
+1003,NORTHGATE-ASP,EMUL-1,2025-04-02,220.0,T-1003,asphalt_content,5.9,"5.5-6.5",true
+1004,DELTA-QUARRY,AGG-89,2025-04-02,610.0,T-1004,gradation,91.0,"95-100",false
+1005,NORTHSOUND-DEPOT,AGG-57,2025-04-03,540.0,T-1005,gradation,99.0,"95-100",true

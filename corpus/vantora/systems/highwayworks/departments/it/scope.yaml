@@ -1,0 +1,6 @@
+kind: department
+name: IT
+system: highwayworks
+parent: highwayworks
+department: it
+domain: IT

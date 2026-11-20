@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Alignment</h1>
+<p class="lede">A mapping is a row with a status and a reviewer, not an implication.
+Unmapped classes stay unresolved; the pack declares that loss.</p>
+
+{% if not profile %}
+<div class="panel">
+  <h2>Register a profile</h2>
+  <form method="post" action="/alignment/init">
+    <div class="filters">
+      <div><label>Name</label><input name="name" required placeholder="bfo-cco-subset"></div>
+      <div><label>Version</label><input name="version" required placeholder="2.0"></div>
+      <div><label>IRI</label><input name="iri" placeholder="http://purl.obolibrary.org/obo/..."></div>
+      <div><label>Authority</label><input name="authority" placeholder="owner"></div>
+      <div><button type="submit">Register</button></div>
+    </div>
+  </form>
+</div>
+{% else %}
+<div class="panel">
+  <strong>{{ profile.name }}@{{ profile.version }}</strong>
+  <span class="muted">{{ profile.iri or "no IRI" }} · authority {{ profile.authority or "unstated" }}</span>
+  <form method="post" action="/alignment/export" style="margin-top:10px">
+    <input type="hidden" name="profile" value="{{ profile.name }}@{{ profile.version }}">
+    <button type="submit">Export Alignment Pack</button>
+  </form>
+  {% if exported %}<p class="ok">Alignment Pack written to dist/alignment-pack.yaml</p>{% endif %}
+</div>
+
+<div class="cards">
+  <div class="card"><div class="k">Classes</div><div class="v">{{ cov.classes }}</div></div>
+  <div class="card"><div class="k">Mapped</div><div class="v">{{ cov.mapped }}</div>
+    <div class="s">{{ cov.asserted }} asserted</div></div>
+  <div class="card"><div class="k">Unresolved</div><div class="v">{{ cov.unmapped | length }}</div>
+    <div class="s">legal gap</div></div>
+</div>
+
+<h2>Class mappings</h2>
+<div class="panel">
+  <table>
+    <tr><th>Class</th><th>Current</th><th>Set mapping</th></tr>
+    {% for c in classes %}
+    {% set m = mapped.get(c.candidate_id) %}
+    <tr>
+      <td><a href="/candidates/{{ c.candidate_id }}">{{ c.label }}</a></td>
+      <td>
+        {% if m %}
+        <span class="mono">{{ m.target_iri }}</span><br>
+        <span class="badge">{{ m.match_type }}</span>
+        <span class="badge {{ m.status }}">{{ m.status }}</span>
+        {% else %}<span class="dim">unmapped</span>{% endif %}
+      </td>
+      <td>
+        <form method="post" action="/alignment/map" style="display:flex;gap:6px;flex-wrap:wrap">
+          <input type="hidden" name="candidate_id" value="{{ c.candidate_id }}">
+          <input type="hidden" name="profile" value="{{ profile.name }}@{{ profile.version }}">
+          <input name="target" required placeholder="target IRI" style="min-width:200px"
+                 value="{{ m.target_iri if m else '' }}">
+          <select name="match" style="width:110px">
+            {% for t in match_types %}<option value="{{ t }}" {{ 'selected' if m and m.match_type == t else '' }}>{{ t }}</option>{% endfor %}
+          </select>
+          <select name="status" style="width:110px">
+            {% for s in statuses %}<option value="{{ s }}" {{ 'selected' if m and m.status == s else '' }}>{{ s }}</option>{% endfor %}
+          </select>
+          <input name="actor" required placeholder="reviewer" style="width:130px">
+          <button type="submit" style="margin:0">set</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+{% if cov.unmapped %}
+<h2>Unresolved classes</h2>
+<div class="panel"><p class="muted">
+  {% for c in cov.unmapped %}{{ c.label }}{% if not loop.last %} · {% endif %}{% endfor %}
+</p></div>
+{% endif %}
+{% endif %}
+{% endblock %}

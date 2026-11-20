@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ detail.department }}</h1>
+<p class="lede">One domain across the conglomerate: what each business unit calls
+this area, and the same-domain matches proposed between units. Matches are
+proposals; nothing is merged.</p>
+
+<div class="panel">
+  <p><strong>{{ detail.classes }}</strong> class(es) across
+    <strong>{{ detail.systems | length }}</strong> system(s) ·
+    <strong>{{ detail.links | length }}</strong> same-domain cross-unit match(es).</p>
+</div>
+
+{% for system, classes in detail.by_system.items() %}
+<div class="panel">
+  <h2>{{ system }}</h2>
+  <table>
+    <tr><th>Class</th><th>Context</th><th>Definition</th></tr>
+    {% for row in classes %}
+    <tr>
+      <td class="mono">{{ row.label }}</td>
+      <td class="dim">{{ row.context or "—" }}</td>
+      <td class="muted">{{ (row.definition or '')[:200] }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endfor %}
+
+<div class="panel">
+  <h2>Same-domain matches across units</h2>
+  {% if detail.links %}
+  <table>
+    <tr><th>A</th><th>B</th><th>Org</th><th>Relation</th><th class="right">Confidence</th><th>Status</th><th></th></tr>
+    {% for link in detail.links %}
+    <tr>
+      <td><strong>{{ link.system_a }}</strong>: {{ link.label_a }}</td>
+      <td><strong>{{ link.system_b }}</strong>: {{ link.label_b }}</td>
+      <td><span class="badge candidate">{{ link.relation }}</span></td>
+      <td class="right">{{ "%.2f" | format(link.confidence or 0) }}</td>
+      <td><span class="badge {{ link.status }}">{{ link.status }}</span></td>
+      <td>
+        {% for value, label in (("accepted","Accept"),("rejected","Reject"),("distinct","Distinct"),("unresolved","Unresolved")) %}
+        <form method="post" action="/cross-unit/{{ link.link_id }}/decide" style="display:inline">
+          <input type="hidden" name="status" value="{{ value }}">
+          <button type="submit">{{ label }}</button>
+        </form>
+        {% endfor %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="muted">No same-domain cross-unit match was proposed for this domain.</p>
+  {% endif %}
+  <p class="dim">Only links whose department matches on both sides appear here.
+    Cross-domain links stay on <a href="/systems">Systems</a>.</p>
+</div>
+{% endblock %}

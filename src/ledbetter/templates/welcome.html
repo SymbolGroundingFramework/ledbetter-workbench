@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Ledbetter Workbench</h1>
+<p class="lede" style="font-size:17px">Your company already has an ontology.
+It is just scattered across database schemas, application code, tickets, emails,
+and documents. This workbench finds it, proves it, and lets you govern it.</p>
+
+<div class="panel">
+  <h2>The pain it removes</h2>
+  <p>Nobody can answer "what do we mean by <em>customer</em>?" without a meeting.
+  The same word means different things in different systems; different words mean
+  the same thing; and the definitions live in people's heads, not in anything a
+  machine can read. When you integrate systems, migrate a unit, or point an AI at
+  your data, that ambiguity is the whole problem.</p>
+</div>
+
+<div class="cards">
+  <div class="card"><div class="k">1 · Harvest</div>
+    <div class="v" style="font-size:20px">Read the files</div>
+    <div class="s">DDL, Java, Python, C#, tickets, emails, docs, ETL — no database access, nothing executed.</div></div>
+  <div class="card"><div class="k">2 · Prove</div>
+    <div class="v" style="font-size:20px">Cite evidence</div>
+    <div class="s">Every concept, relationship, and rule carries the exact file, line, and quote it came from.</div></div>
+  <div class="card"><div class="k">3 · Govern</div>
+    <div class="v" style="font-size:20px">Decide &amp; enforce</div>
+    <div class="s">Review proposals, accept what is true, validate rules, and export the ontology.</div></div>
+</div>
+
+<div class="panel">
+  <h2>What you get</h2>
+  <table>
+    <tr><th>Capability</th><th>What it does</th></tr>
+    <tr><td><a href="/ontology"><strong>Ontology</strong></a></td>
+        <td>The governed model — concepts, relationships, and rules you have accepted.</td></tr>
+    <tr><td><a href="/matches"><strong>Match review</strong></a></td>
+        <td>Proposed matches scored green / yellow / red, each with a written reason.</td></tr>
+    <tr><td><a href="/relationships"><strong>Relationships</strong></a></td>
+        <td>Named connections (Customer places Order) inferred from structure, for review.</td></tr>
+    <tr><td><a href="/rules"><strong>Rules</strong></a> &amp; <a href="/guardrails"><strong>Guardrails</strong></a></td>
+        <td>Business rules and the SHACL validation that enforces them.</td></tr>
+    <tr><td><a href="/instances"><strong>Instances</strong></a></td>
+        <td>The real individuals (customers, orders) the ontology is about.</td></tr>
+    <tr><td><a href="/cross-unit"><strong>Compare units</strong></a></td>
+        <td>How one business unit's meaning differs from another's, with evidence.</td></tr>
+    <tr><td><a href="/provenance"><strong>Evidence trail</strong></a></td>
+        <td>Every claim traced to its source, revision, and reviewer.</td></tr>
+  </table>
+</div>
+
+<div class="panel">
+  <h2>Start here</h2>
+  <p class="muted">Three steps, a few minutes:</p>
+  <p>
+    <a class="tag" href="/run">1. Run an analysis</a>
+    <a class="tag" href="/matches">2. Review the matches</a>
+    <a class="tag" href="/ontology">3. Accept into the ontology</a>
+    <a class="tag" href="/demo-data">See the demo data</a>
+  </p>
+  <p class="dim">Local-first: your files never leave this machine. No sign-in is
+    required to explore. Every automatic decision is recorded and reversible.</p>
+</div>
+
+<div class="panel">
+  <h2>Your first ten minutes</h2>
+  <p class="muted">One trail, in order:</p>
+  <table>
+    <tr><th></th><th>Go to</th><th>Why</th></tr>
+    <tr><td class="dim">1</td><td><a href="/welcome">Welcome</a></td><td>what this is and the pain it removes</td></tr>
+    <tr><td class="dim">2</td><td><a href="/demo-data">Demo data</a></td><td>the fictitious corpora you can point at</td></tr>
+    <tr><td class="dim">3</td><td><a href="/run">Run analysis</a></td><td>analyze <code class="mono">demo_corpus/complex</code></td></tr>
+    <tr><td class="dim">4</td><td><a href="/matches">Match review</a></td><td>green / yellow / red, with reasons</td></tr>
+    <tr><td class="dim">5</td><td><a href="/ontology">Ontology</a></td><td>the governed model you accept</td></tr>
+    <tr><td class="dim">6</td><td><a href="/guardrails">Guardrails</a></td><td>rules enforced against the data</td></tr>
+    <tr><td class="dim">7</td><td><a href="/query">Query</a></td><td>ask the ontology a question</td></tr>
+    <tr><td class="dim">8</td><td><a href="/demo">Demo walkthrough</a></td><td>the full five-minute script</td></tr>
+  </table>
+</div>
+
+<div class="panel">
+  <h2>What it is not</h2>
+  <p class="muted">It does not guess. It does not merge without a decision. It does
+    not replace your editors or databases. And it says so, honestly, when it does
+    not know — a gap is a legal answer.</p>
+</div>
+{% endblock %}

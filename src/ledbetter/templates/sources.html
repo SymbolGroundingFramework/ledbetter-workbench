@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Sources</h1>
+<p class="lede">The corpus is declared, hashed, and announced. Silence about inputs is
+indistinguishable from correct coverage.</p>
+
+{% if scoped %}
+<div class="panel">
+  <p><span class="badge candidate">{{ scope_label }}</span>
+    Showing {{ shown }} of this register's sources — the ontology pages report the
+    whole register, not this filter.</p>
+  <form method="post" action="/workspace">
+    <input type="hidden" name="name" value="all">
+    <button type="submit">Show all corpora</button>
+  </form>
+</div>
+{% endif %}
+
+{% if error %}
+<div class="panel error">
+  <p class="bad"><strong>Analysis did not start.</strong> {{ error }}</p>
+  <p>Check the folder path, then read
+    <a href="/docs/ingest-layout">Ingestion layout and scope manifests</a>
+    for the required folder structure and `scope.yaml` examples.</p>
+</div>
+{% endif %}
+
+{% if scope_missing %}
+<div class="panel error">
+  <p class="warn"><strong>{{ scope_missing }} file(s) have no declared scope.</strong>
+    They were analyzed using the folder path, so names may be inferred.</p>
+  <p>Add a <code>scope.yaml</code> to each business unit or department and run
+    the analysis again. See
+    <a href="/docs/ingest-layout">Ingestion layout and scope manifests</a>.</p>
+</div>
+{% endif %}
+
+{% if ingested %}<p class="ok">{{ ingested }} file(s) registered and discovered.</p>{% endif %}
+
+{% if user and user.role in ("reviewer", "admin") %}
+<div class="panel">
+  <strong>One-click analysis</strong>
+  <p class="muted">Analyze the configured corpus folder. If none is set, use the
+    bundled demo corpus.</p>
+  <form method="post" action="/analysis/start-default">
+    <div class="filters">
+      <div class="wide"><label>Mode</label>
+        <select name="mode">
+          <option value="quick">Quick — ingest, discover, report</option>
+          <option value="deep">Deep — adds exports, KG, conformance</option>
+        </select></div>
+      <div><button type="submit">Analyze all files</button></div>
+    </div>
+  </form>
+</div>
+{% endif %}
+
+{% if user and user.role in ("reviewer", "admin") %}
+<div class="panel">
+  <h2>Start analysis</h2>
+  <form method="post" action="/analysis/start">
+    <div class="filters">
+      <div class="wide"><label>Corpus folder on this machine</label>
+        <input name="folder" value="{{ folder or '' }}" required placeholder="C:\corpora\acme"></div>
+      <div><button type="submit">Start analysis</button></div>
+    </div>
+    <p class="dim">Runs ingest, discovery, and candidate extraction against the
+      folder. <a class="tag" href="/browse?target=corpus">Browse…</a> lists this
+      machine's drives and folders, or read
+      <a href="/docs/ingest-layout">Ingestion layout and scope manifests</a>.
+      The server reads files from its own filesystem; a browser cannot open a
+      Windows folder dialog or hand the server a local path.</p>
+  </form>
+</div>
+<div class="panel">
+  <strong>First run?</strong>
+  <span class="muted">Load the bundled three-table demo: customer, order, product,
+    one conflict, one email, one code class.</span>
+  <form method="post" action="/sources/demo">
+    <button type="submit">Load demo corpus</button>
+  </form>
+</div>
+{% else %}
+<div class="panel">
+  {% if user %}
+  <p class="muted">You are signed in as a {{ user.role }}. Starting analysis
+    requires the reviewer or admin role.</p>
+  {% else %}
+  <p class="muted">Sign in as a reviewer to start analysis, or load the demo
+    after signing in.</p>
+  <p><a class="tag" href="/login?next=/sources">Sign in to start analysis</a></p>
+  {% endif %}
+</div>
+{% endif %}
+<div class="panel">
+  <table>
+    <tr><th>File</th><th>Kind</th><th>Status</th><th>Bytes</th><th>Captured</th><th>SHA-256</th></tr>
+    {% for s in rows %}
+    <tr><td><a href="/sources/{{ s.source_id }}/view">{{ s.display_name }}</a>
+      <div class="dim" style="font-size:10px">{{ s.tables }} table(s) &middot; {{ s.candidates }} candidate(s)</div></td>
+    <td><span class="badge">{{ s.kind }}</span></td>
+      <td>{{ s.status }}</td><td>{{ s.byte_size }}</td>
+      <td class="muted">{{ s.captured_at }}</td><td class="mono">{{ s.sha256[:16] }}…</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

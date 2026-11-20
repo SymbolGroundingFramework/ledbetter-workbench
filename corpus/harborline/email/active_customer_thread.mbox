@@ -1,0 +1,51 @@
+From d.okafor@harborline.example Mon Mar 04 09:12:00 2024
+From: "D. Okafor" <d.okafor@harborline.example>
+To: data-architecture@harborline.example
+Date: Mon, 04 Mar 2024 09:12:00 -0600
+Subject: Active customer definition
+Message-ID: <ac-001@harborline.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Finance needs one number for the board pack. Active customer means an account with at least one invoice posted in the trailing 12 months.
+
+We are not counting a booking as activity until it is invoiced. That is the number the auditors reconcile.
+
+D. Okafor
+Finance Data Steward
+
+From m.chen@harborline.example Wed Mar 06 14:40:00 2024
+From: "M. Chen" <m.chen@harborline.example>
+To: data-architecture@harborline.example
+Cc: d.okafor@harborline.example
+Date: Wed, 06 Mar 2024 14:40:00 -0600
+Subject: RE: Active customer definition
+Message-ID: <ac-002@harborline.example>
+In-Reply-To: <ac-001@harborline.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Sales cannot use the invoice rule. Plenty of accounts book freight for months before the first invoice posts. Active customer means an account that has created a booking in the last 90 days.
+
+If we adopt Finance's rule, pipeline reporting loses roughly a fifth of the accounts the sales team is actively working.
+
+M. Chen
+Sales Operations
+
+From r.patel@harborline.example Thu Mar 07 08:05:00 2024
+From: "R. Patel" <r.patel@harborline.example>
+To: data-architecture@harborline.example
+Cc: d.okafor@harborline.example, m.chen@harborline.example
+Date: Thu, 07 Mar 2024 08:05:00 -0600
+Subject: RE: Active customer definition
+Message-ID: <ac-003@harborline.example>
+In-Reply-To: <ac-001@harborline.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+We will keep both definitions and scope them by team: Finance's definition governs revenue reporting, Sales' definition governs pipeline reporting. Do not merge them in the semantic layer.
+
+The register will show both with holders and dates. If an executive asks for one number, the answer names the scope.
+
+R. Patel
+Data Architecture

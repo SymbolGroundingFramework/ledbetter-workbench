@@ -1,0 +1,27 @@
+From MAILER-DAEMON Mon Nov  9 19:28:22 2026
+From: P. Alvarez <p.alvarez@example.com>
+To: data-governance@example.com
+Date: Mon, 02 Jun 2025 13:20:00 +0000
+Subject: Fwd: invoice date mapping
+Message-ID: <fwd-inv-1@example.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Forwarding the billing note.
+
+> On 1 June 2025, Billing Migration wrote:
+> For the legacy extract, invoicedt means the invoice issue date. The GL extr=
+act
+> uses inv_dt for the same meaning. Both map to invoice_date in the canonical=
+ model.
+>
+> The customer name appears as cust_nm and customer_name on the same row; bot=
+h mean
+> the customer legal name.
+
+Please confirm the mapping for the June close.
+
+P. Alvarez
+Project Controls
+

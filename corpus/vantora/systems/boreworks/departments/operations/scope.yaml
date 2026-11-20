@@ -1,0 +1,6 @@
+kind: department
+name: Operations
+system: boreworks
+parent: boreworks
+department: operations
+domain: Tunnels

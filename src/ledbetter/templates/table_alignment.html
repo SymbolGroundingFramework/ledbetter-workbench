@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Table alignment</h1>
+<p class="lede">Same domain, different unit: tables that may hold the same kind of
+thing, with the columns that correspond and the columns that do not. A proposal
+for review, not a merge.</p>
+
+<form class="filters" method="get" action="/table-alignment">
+  <div><label>Purpose</label><input name="purpose" value="{{ purpose }}"
+    placeholder="consolidated headcount"></div>
+  <div><button type="submit">Filter</button></div>
+</form>
+
+{% if matches %}
+<div class="panel">
+  <h2>Proposals</h2>
+  <p class="dim">Adjudicated from the shortlist. A relationship is a proposal;
+    conditions are recorded, and nothing is merged.</p>
+</div>
+<table>
+  <tr><th>A</th><th>B</th><th>Relationship</th><th class="right">Confidence</th>
+      <th>Why</th><th>Conditions</th><th>Purpose</th><th>Status</th><th></th></tr>
+  {% for m in matches %}
+  <tr>
+    <td><a href="/table-alignment/{{ m.match_id }}"><strong>{{ m.a_table }}</strong></a><div class="dim">{{ m.a_unit }} / {{ m.department }}</div></td>
+    <td><strong>{{ m.b_table }}</strong><div class="dim">{{ m.b_unit }} / {{ m.department }}</div></td>
+    <td><span class="badge candidate">{{ m.relationship }}</span></td>
+    <td class="right">{{ "%.2f" | format(m.confidence or 0) }}</td>
+    <td class="muted">{{ (m.rationale or '')[:160] }}</td>
+    <td class="dim">{{ m.conditions[:120] }}</td>
+    <td class="dim">{{ m.purpose or "general" }}</td>
+    <td><span class="badge {{ m.status }}">{{ m.status }}</span></td>
+    <td>
+      {% for value, label in (("accepted","Accept"),("rejected","Reject"),("distinct","Distinct"),("unresolved","Unresolved")) %}
+      <form method="post" action="/table-alignment/{{ m.match_id }}/decide" style="display:inline">
+        <input type="hidden" name="status" value="{{ value }}">
+        <button type="submit">{{ label }}</button>
+      </form>
+      {% endfor %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% elif not pairs %}
+<div class="panel">
+  <p class="muted">No same-domain table pairs found.</p>
+  <p class="dim">This needs at least two business units with the same department,
+    each containing tables with comparable columns.</p>
+</div>
+{% else %}
+<table>
+  <tr><th>Unit A</th><th>Unit B</th><th>Org</th><th class="right">Score</th>
+      <th class="right">Column coverage</th><th>Matched columns</th><th>Gaps</th></tr>
+  {% for pair in pairs %}
+  <tr>
+    <td><strong>{{ pair.a.table }}</strong>
+      <div class="dim">{{ pair.a.unit }} / {{ pair.a.department }}</div></td>
+    <td><strong>{{ pair.b.table }}</strong>
+      <div class="dim">{{ pair.b.unit }} / {{ pair.b.department }}</div></td>
+    <td class="dim">{{ pair.relationship or "—" }}</td>
+    <td class="right">{{ "%.3f" | format(pair.score) }}</td>
+    <td class="right">{{ "%.0f%%" | format(pair.columns.coverage * 100) }}</td>
+    <td class="mono dim">
+      {% for m in pair.columns.matched[:6] %}
+      {{ m.source_column }} → {{ m.target_column }}{% if not loop.last %}, {% endif %}
+      {% endfor %}
+    </td>
+    <td class="dim">{{ pair.columns.unmatched_source | length }} /
+      {{ pair.columns.unmatched_target | length }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<p class="dim">Score fuses name, BM25 over columns, character n-grams, and exact
+  column overlap. Coverage is matched columns over the smaller table. Neither is
+  a probability of equivalence.</p>
+{% endif %}
+{% endblock %}

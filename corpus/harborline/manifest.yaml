@@ -1,0 +1,15 @@
+corpus: Harborline Freight
+version: 1
+synthetic: true
+owner: Data Architecture (simulated)
+captured_at: 2026-11-09
+source_system: mixed exports from harborline_core, dbt, Confluence, Outlook, Jira
+scope: commercial and operational ontology terms
+pii: false
+fidelity:
+  - Confluence pages exported as Markdown; page history not included
+  - email threads exported as .mbox/.eml; attachments not included
+  - Jira export is JSON; comments are not included
+notes: >-
+  Deliberate disagreements are documented in README.md. Do not merge
+  active_customer or dwell_time definitions.

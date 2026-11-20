@@ -1,0 +1,28 @@
+{
+  "project": "RISK",
+  "exported_at": "2026-10-31T10:00:00-05:00",
+  "issues": [
+    {
+      "key": "RISK-1042",
+      "summary": "WIP exposure on dormant projects",
+      "type": "Risk",
+      "status": "Open",
+      "description": "Finance counts projects with no crew as active because the contract is open; operations excludes them. The WIP report and the field dashboard disagree on the active project count.",
+      "reporter": "J. Reyes",
+      "assignee": "D. Whitfield",
+      "created": "2025-03-05",
+      "labels": ["active_project", "wip", "reporting"]
+    },
+    {
+      "key": "OPS-7781",
+      "summary": "Business unit used as legal entity in sales reports",
+      "type": "Bug",
+      "status": "In Progress",
+      "description": "Sales reports group by legal entity but label the column business unit. Corporate Finance says business unit is an operating unit and one legal entity can contain several.",
+      "reporter": "A. Chen",
+      "assignee": "S. Patel",
+      "created": "2025-04-11",
+      "labels": ["business_unit", "legal_entity", "reporting"]
+    }
+  ]
+}

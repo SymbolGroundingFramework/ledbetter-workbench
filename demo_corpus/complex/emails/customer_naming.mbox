@@ -1,0 +1,40 @@
+From MAILER-DAEMON Tue Nov 10 17:46:08 2026
+From: CRM Team <crm@example.com>
+To: data-governance@example.com
+Date: Sat, 01 Feb 2025 09:00:00 +0000
+Subject: Customer fields
+Message-ID: <cn1@example.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+In CRM the customer legal name is cust_nm and the key is cust_id. The ERP cal=
+ls the same fields customer_name and customer_id.
+
+From MAILER-DAEMON Tue Nov 10 17:46:08 2026
+From: ERP Team <erp@example.com>
+To: data-governance@example.com
+Date: Sat, 01 Feb 2025 11:00:00 +0000
+Subject: RE: Customer fields
+Message-ID: <cn2@example.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Correct. Our sales_invoice uses customer_id and customer_name. Marketing uses=
+ client_key and client_name for the same account. Support uses acct_id and ac=
+count_name.
+
+From MAILER-DAEMON Tue Nov 10 17:46:08 2026
+From: Data Governance <dg@example.com>
+To: data-governance@example.com
+Date: Sun, 02 Feb 2025 08:00:00 +0000
+Subject: Decision: one customer concept, four spellings
+Message-ID: <cn3@example.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Decision: cust_nm, customer_name, client_name, and account_name are one custo=
+mer name concept. Keep the physical spellings and map them in the ontology.
+

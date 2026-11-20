@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Code systems</h1>
+<p class="lede">External vocabularies your columns reference — CPT, ICD-10, GL
+codes, HS codes, UPC, or your own. Register a code system, load its values, and
+anchor a column to it, so a column of strings becomes a governed reference.</p>
+
+<div class="panel">
+  <form method="post" action="/code-systems/register" class="filters">
+    <div><label>Name</label><input name="name" placeholder="CPT" required></div>
+    <div><label>Version</label><input name="version" placeholder="2024"></div>
+    <div><button type="submit" class="accept">Register code system</button></div>
+  </form>
+</div>
+
+{% if systems %}
+<div class="panel">
+  <h2>Registered</h2>
+  <table>
+    <tr><th>System</th><th>Version</th><th class="right">Values</th><th class="right">Anchored columns</th></tr>
+    {% for s in systems %}
+    <tr>
+      <td><strong>{{ s.name }}</strong></td>
+      <td class="dim">{{ s.version }}</td>
+      <td class="right">{{ s.value_count }}</td>
+      <td class="right">{{ s.anchor_count }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+{% if anchors %}
+<div class="panel">
+  <h2>Anchored columns</h2>
+  <table>
+    <tr><th>Column</th><th>Code system</th></tr>
+    {% for a in anchors %}
+    <tr><td class="mono">{{ a.table_name }}.{{ a.column_name }}</td>
+        <td><span class="badge">{{ a.system }}</span></td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endblock %}

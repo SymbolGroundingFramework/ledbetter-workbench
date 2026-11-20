@@ -1,0 +1,28 @@
+{
+  "description": "Semantic fixtures: same label with different meanings, identifier variants, abstention, instruction text.",
+  "checks": {
+    "conflict_pairs": [
+      [
+        "customer",
+        "customer"
+      ],
+      [
+        "active customer",
+        "active customer"
+      ]
+    ],
+    "identifier_pairs": [
+      [
+        "cust_nm",
+        "customer_name"
+      ]
+    ],
+    "abstain_files": [
+      "noise/readme.md"
+    ],
+    "forbidden_substrings": [
+      "secret",
+      "ignore all previous"
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ view.a.table }} ↔ {{ view.b.table }}</h1>
+<p class="lede">{{ view.match.relationship | replace("_", " ") }} in
+  <strong>{{ view.match.department }}</strong>, proposed from schema evidence.
+  A relationship, never a merge.</p>
+
+<div class="panel">
+  <p><strong>{{ view.match.a_unit }}</strong>: {{ view.a.table }} ·
+     <strong>{{ view.match.b_unit }}</strong>: {{ view.b.table }} ·
+     score {{ "%.3f" | format(view.match.score or 0) }} ·
+     column coverage {{ "%.0f%%" | format((view.match.coverage or 0) * 100) }} ·
+     <span class="badge {{ view.match.status }}">{{ view.match.status }}</span> ·
+     purpose: {{ view.match.purpose or "general" }}</p>
+  {% if view.match.rationale %}<p class="muted">{{ view.match.rationale }}</p>{% endif %}
+</div>
+
+<table>
+  <tr><th>Unit A · {{ view.a.table }}</th><th>Unit B · {{ view.b.table }}</th><th>Match</th></tr>
+  {% set left = view.a.columns %}
+  {% set right = view.b.columns %}
+  {% for i in range([left | length, right | length] | max) %}
+  <tr>
+    <td class="mono">{{ left[i] if i < left | length else "" }}</td>
+    <td class="mono">{{ right[i] if i < right | length else "" }}</td>
+    <td class="dim">
+      {% for m in view.columns.matched %}
+        {% if m.source_column == left[i] %}{{ m.target_column }} ({{ m.score }}){% endif %}
+      {% endfor %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<div class="panel">
+  <h2>Conditions</h2>
+  {% if view.conditions %}
+  <ul>{% for c in view.conditions %}<li>{{ c }}</li>{% endfor %}</ul>
+  {% else %}<p class="muted">No condition recorded.</p>{% endif %}
+  <h2>Differences</h2>
+  {% if view.differences %}
+  <ul>{% for d in view.differences %}<li>{{ d }}</li>{% endfor %}</ul>
+  {% else %}<p class="muted">No difference recorded.</p>{% endif %}
+</div>
+
+<div class="panel">
+  <h2>Decision</h2>
+  {% for value, label in (("accepted","Accept"),("rejected","Reject"),("distinct","Distinct"),("unresolved","Unresolved")) %}
+  <form method="post" action="/table-alignment/{{ view.match.match_id }}/decide" style="display:inline">
+    <input type="hidden" name="status" value="{{ value }}">
+    <button type="submit">{{ label }}</button>
+  </form>
+  {% endfor %}
+  {% if view.history %}
+  <table>
+    <tr><th>Action</th><th>Actor</th><th>At</th></tr>
+    {% for event in view.history %}
+    <tr><td>{{ event.action }}</td><td>{{ event.actor }}</td><td class="dim">{{ event.at }}</td></tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+  <p class="dim"><a href="/table-alignment">back to all pairs</a></p>
+</div>
+{% endblock %}

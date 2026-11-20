@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Review Queue</h1>
+<p class="lede">Bulk triage by rule, then accept or reject with a named actor. Every decision
+writes a review event; undo is a compensating event, not a deletion.</p>
+
+<form class="filters" method="get" action="/review">
+  <div><label>Kind</label><select name="kind">
+    <option value="">all</option>
+    {% for k in kinds %}<option value="{{ k }}" {{ 'selected' if k == kind else '' }}>{{ k }}</option>{% endfor %}
+  </select></div>
+  <div><label>Standing</label><select name="standing">
+    <option value="">all</option>
+    {% for s in standings %}<option value="{{ s }}" {{ 'selected' if s == standing else '' }}>{{ s }}</option>{% endfor %}
+  </select></div>
+  <div class="wide"><label>Search label</label><input name="q" value="{{ q }}"></div>
+  <div><button type="submit">Filter</button></div>
+</form>
+
+<form method="post" action="/review/bulk" class="panel">
+  <div class="filters">
+    <div><label>Action</label><select name="action">
+      <option value="accept">Accept</option>
+      <option value="reject">Reject</option>
+      <option value="reset">Reset to candidate</option>
+    </select></div>
+    <div><label>Actor (required)</label><input name="actor" required placeholder="who decides?"></div>
+    <div class="wide"><label>Note</label><input name="note" placeholder="basis for the batch"></div>
+    <div><button type="submit">Apply to selected</button></div>
+  </div>
+  <table>
+    <tr><th></th><th>Label</th><th>Kind</th><th>Standing</th><th>Evidence</th></tr>
+    {% for c in rows %}
+    <tr>
+      <td><input type="checkbox" name="candidate_ids" value="{{ c.candidate_id }}"></td>
+      <td><a href="/candidates/{{ c.candidate_id }}">{{ c.label }}</a></td>
+      <td><span class="badge">{{ c.kind }}</span></td>
+      <td><span class="badge {{ c.standing }}">{{ c.standing }}</span></td>
+      <td>{{ c.evidence_count }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p class="dim">{{ rows | length }} candidate(s) shown. Acceptance is a claim with an actor,
+    not a cleanup.</p>
+</form>
+
+<h2>Recent decisions</h2>
+<div class="panel">
+  <table>
+    <tr><th>When</th><th>Action</th><th>Subject</th><th>Actor</th><th></th></tr>
+    {% for e in events %}
+    <tr>
+      <td class="muted">{{ e.at }}</td>
+      <td><span class="badge">{{ e.action }}</span></td>
+      <td>{{ e.label or e.subject_id[:12] }}</td>
+      <td>{{ e.actor }}</td>
+      <td class="right">
+        {% if e.subject_kind == "candidate" %}
+        <form method="post" action="/review/undo/{{ e.event_id }}" style="display:flex;gap:6px">
+          <input name="actor" placeholder="actor" required style="width:120px">
+          <button type="submit" style="margin:0">undo</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

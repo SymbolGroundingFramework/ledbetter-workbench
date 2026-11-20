@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Reconciliation</h1>
+{% if queue_items %}
+<div class="panel">
+  <h2>Priority queue</h2>
+  <p class="dim">Ranked by uncertainty × consequence. This is the order to work
+    in when the queue is long.</p>
+  <table>
+    <tr><th>Item</th><th>Kind</th><th class="right">Confidence</th>
+        <th class="right">Priority</th><th></th></tr>
+    {% for item in queue_items %}
+    <tr>
+      <td class="mono">{{ item.a }} ↔ {{ item.b }}</td>
+      <td>{{ item.kind }}</td>
+      <td class="right">{{ "%.2f" | format(item.confidence or 0) }}</td>
+      <td class="right">{{ item.priority }}</td>
+      <td>
+        {% set action = "/table-alignment/" ~ item.id ~ "/decide" if item.scope == "table" else "/reconciliation/" ~ item.id ~ "/decide" %}
+        <form method="post" action="{{ action }}" style="display:inline">
+          <input type="hidden" name="status" value="accepted">
+          <button type="submit" class="accept">Accept</button>
+        </form>
+        <form method="post" action="{{ action }}" style="display:inline">
+          <input type="hidden" name="status" value="rejected">
+          <button type="submit" class="reject">Reject</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+{% if applied %}
+<div class="panel"><p><strong>{{ applied }}</strong> proposal(s) decided by
+  pattern review. Every decision carries the actor <code>bulk:pattern</code> and
+  its review event.</p></div>
+{% endif %}
+
+<div class="panel">
+  <h2>Pattern review</h2>
+  <p class="dim">Decide a filtered set, not a row at a time. Preview first:
+    nothing is applied until you press Accept or Reject.</p>
+  <form class="filters" method="get" action="/reconciliation">
+    <div><label>Relation</label>
+      <select name="relation"><option value="">any</option>
+        {% for name in ("sameConcept","conditional","broader","narrower","overlapping","conflict") %}
+        <option value="{{ name }}" {% if name == bulk_relation %}selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+      </select></div>
+    <div><label>Minimum confidence</label>
+      <input name="min" type="number" step="0.01" min="0" max="1" value="{{ bulk_min }}"></div>
+    <div><label>Scope</label>
+      <select name="scope">
+        <option value="reconcile" {% if bulk_scope == "reconcile" %}selected{% endif %}>term proposals</option>
+        <option value="table" {% if bulk_scope == "table" %}selected{% endif %}>table matches</option>
+        <option value="both" {% if bulk_scope == "both" %}selected{% endif %}>both</option>
+      </select></div>
+    <div><button type="submit">Preview</button></div>
+  </form>
+  {% if preview %}
+  <p><strong>{{ preview.total }}</strong> matching proposal(s):
+    {{ preview.reconcile }} term, {{ preview.table }} table.</p>
+  {% if preview.total %}
+  <form method="post" action="/reconciliation/bulk" style="display:inline">
+    <input type="hidden" name="scope" value="{{ bulk_scope }}">
+    <input type="hidden" name="relation" value="{{ bulk_relation }}">
+    <input type="hidden" name="min_confidence" value="{{ bulk_min }}">
+    <button type="submit" class="accept" name="status" value="accepted">Accept all {{ preview.total }}</button>
+  </form>
+  <form method="post" action="/reconciliation/bulk" style="display:inline">
+    <input type="hidden" name="scope" value="{{ bulk_scope }}">
+    <input type="hidden" name="relation" value="{{ bulk_relation }}">
+    <input type="hidden" name="min_confidence" value="{{ bulk_min }}">
+    <button type="submit" class="reject" name="status" value="rejected">Reject all {{ preview.total }}</button>
+  </form>
+  {% endif %}
+  {% endif %}
+</div>
+
+
+<p class="lede">Candidate pairs, generated from the register by name and definition
+matching, then ruled on by the model in small batches — never one request over the
+whole corpus. Every row is a proposal with the quotes that justified it; approving
+it records a decision and merges nothing.</p>
+
+{% if not rows %}
+<div class="panel">
+  <p class="muted">No reconciliation has run in this workspace.</p>
+  <p>Run <strong>Deep</strong> analysis from <a href="/run">Run analysis</a> (with
+    the LLM on), or from a shell:</p>
+  <pre class="mono">lb reconcile --source openrouter --out out</pre>
+  <p class="dim">The run plans its work first: grounded terms, candidate pairs, and
+    the number of calls. Cost follows the number of pairs, not the number of
+    files. See <a href="/docs/analyze-at-scale">Analyzing thousands of files</a>.</p>
+</div>
+{% else %}
+<div class="panel">
+  <p><strong>{{ rows | length }}</strong> proposal(s) ·
+    {% for status, count in counts.items() %}{{ count }} {{ status }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  <p class="dim">Approving records a decision. It does not merge the two terms:
+    the register keeps both sides and their evidence, as it does for every
+    conflict.</p>
+</div>
+
+<div class="panel">
+  <table>
+    <tr><th>A</th><th>B</th><th>Relation</th><th>Why</th><th>Conditions</th><th>Status</th><th></th></tr>
+    {% for row in rows %}
+    <tr>
+      <td><strong>{{ row.term_a }}</strong><div class="dim mono">{{ row.file_a }}</div></td>
+      <td><strong>{{ row.term_b }}</strong><div class="dim mono">{{ row.file_b }}</div></td>
+      <td><span class="badge {{ 'accepted' if row.relation == 'sameConcept' else 'candidate' }}">{{ row.relation }}</span></td>
+      <td class="muted">{{ (row.why or '')[:160] }}</td>
+      <td class="dim">{{ (row.conditions or '')[:120] }}</td>
+      <td>{{ row.status }}</td>
+      <td>
+        <form method="post" action="/reconciliation/{{ row.proposal_id }}/decide" style="display:inline">
+          <input type="hidden" name="status" value="accepted">
+          <button type="submit" class="accept">Accept</button>
+        </form>
+        <form method="post" action="/reconciliation/{{ row.proposal_id }}/decide" style="display:inline">
+          <input type="hidden" name="status" value="distinct">
+          <button type="submit">Distinct</button>
+        </form>
+        <form method="post" action="/reconciliation/{{ row.proposal_id }}/decide" style="display:inline">
+          <input type="hidden" name="status" value="unresolved">
+          <button type="submit">Unresolved</button>
+        </form>
+        <form method="post" action="/reconciliation/{{ row.proposal_id }}/decide" style="display:inline">
+          <input type="hidden" name="status" value="rejected">
+          <button type="submit" class="reject">Reject</button>
+        </form>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="7" class="dim">
+        <span class="mono">{{ (row.quote_a or '')[:140] }}</span><br>
+        <span class="mono">{{ (row.quote_b or '')[:140] }}</span>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endblock %}

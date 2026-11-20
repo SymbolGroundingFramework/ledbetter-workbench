@@ -1,0 +1,6 @@
+kind: department
+name: Dispatch
+system: haulworks
+parent: haulworks
+department: dispatch
+domain: Logistics

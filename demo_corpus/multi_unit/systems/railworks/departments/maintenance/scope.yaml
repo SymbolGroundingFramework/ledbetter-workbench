@@ -1,0 +1,6 @@
+kind: department
+name: Maintenance
+system: railworks
+parent: railworks
+department: maintenance
+domain: Rail

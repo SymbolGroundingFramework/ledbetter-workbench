@@ -1,0 +1,17 @@
+﻿corpus: Calhoun Industrial Group
+version: 1
+synthetic: true
+owner: Data Architecture (simulated)
+captured_at: 2026-11-10
+source_system: CRM, ERP, product master, warehouse, HR, marketing, support, finance, Confluence, Outlook, Jira
+scope: customer, order, product, inventory, employee, marketing, support, and finance ontology
+pii: true (synthetic names, emails, phone numbers)
+fidelity:
+  - DDL is PostgreSQL-style; SQLite is the test execution store
+  - data is deterministic synthetic, not a statistical sample
+  - email threads are .mbox exports; attachments omitted
+  - Jira export is JSON; comments omitted
+  - code excerpts are illustrative, not production systems
+notes: >-
+  Deliberate naming drift and three disagreements are documented in README.md.
+  Do not merge active customer or the customer-name spellings without a scoped ruling.

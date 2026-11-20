@@ -1,0 +1,7 @@
+﻿{
+  "corpus": "demo_corpus/easy",
+  "notes": "Hand-curated from the seven files: three tables, one code class, three document headings, one email, one ticket.",
+  "concepts": ["customer", "sales order", "product", "active customer"],
+  "relations": [["sales order", "customer"]],
+  "taxonomy": []
+}

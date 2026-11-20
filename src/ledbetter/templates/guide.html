@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Guide</h1>
+<p class="lede">Most companies already have an ontology. It is scattered across
+schemas, documents, email, tickets, comments, and code. Ledbetter recovers it,
+shows the evidence, keeps the disagreements, and projects it into standards.</p>
+
+<h2>Why ontology projects stall</h2>
+<div class="panel">
+  <ul>
+    <li><strong>Definitions live everywhere and nowhere.</strong> A column, a
+      Confluence page, an email, and a Jira ticket disagree, and no one can say
+      which one is current.</li>
+    <li><strong>The catalog and the model drift.</strong> The glossary says one
+      thing; the physical schema says another.</li>
+    <li><strong>SME time is scarce.</strong> Workshops are expensive; the
+      artifacts that already contain the decisions are not read.</li>
+    <li><strong>AI needs context, not just documents.</strong> Retrieval cannot
+      ground an answer if the terms and relationships are not explicit.</li>
+    <li><strong>Provenance is lost.</strong> A model or a person asserts a
+      definition, and no one can cite the sentence it came from.</li>
+  </ul>
+  <p><a href="/docs/pain-points">Read the pain-point fit guide</a> for who feels
+    this, what the Workbench does, and when it is a poor fit.</p>
+</div>
+
+<h2>Where the ontology already lives</h2>
+<div class="panel">
+  <table>
+    <tr><th>Source</th><th>What it reveals</th></tr>
+    <tr><td>DDL / schemas</td><td>tables, columns, keys, foreign keys, constraints, comments</td></tr>
+    <tr><td>dbt models</td><td>model descriptions, column descriptions, unique/not-null tests</td></tr>
+    <tr><td>Confluence / Markdown</td><td>definitions, scope, policy, owners, exceptions</td></tr>
+    <tr><td>Email</td><td>dated decisions, disagreements, local rulings</td></tr>
+    <tr><td>Jira tickets</td><td>issues, resolutions, naming conflicts, migration notes</td></tr>
+    <tr><td>Source code</td><td>classes, docstrings, enums, comments, stored procedures, implicit vocabulary</td></tr>
+    <tr><td>Glossaries / catalogs</td><td>approved terms, aliases, ownership</td></tr>
+  </table>
+</div>
+
+<h2>What the workbench does</h2>
+<div class="panel">
+  <ol>
+    <li><strong>Ingest</strong> a folder tree; hash every file; classify DDL, documents, email, code, tickets, glossaries.</li>
+    <li><strong>Discover</strong> classes, properties, relations, keys, constraints, value sets, definitions, conflicts, domains.</li>
+    <li><strong>Profile</strong> tabular rows for candidate keys, nulls, distinct values, sample values.</li>
+    <li><strong>Ground</strong> terms against a public dictionary or a private namespace; ghosts stay visible.</li>
+    <li><strong>Review</strong> evidence, rule on conflicts, accept or reject candidates, map to a profile.</li>
+    <li><strong>Project</strong> to RDF, RDFS, OWL, SKOS, SHACL, RDF/XML, N-Triples, Cypher, SQLite, JSON-LD, CSV/XLSX.</li>
+    <li><strong>Validate</strong> SHACL and inspect the declared loss report.</li>
+  </ol>
+</div>
+
+<h2>Inputs</h2>
+<div class="panel">
+  <p>Point the Sources page at a folder. Subfolders are walked recursively:</p>
+  <pre class="mono">corpus/
+  schemas/        *.sql
+  dbt/            *.yml
+  documents/      *.md, *.html
+  email/          *.mbox, *.eml
+  tickets/        *.json
+  code/           *.py, *.java, *.cs
+  glossaries/     *.csv, *.xlsx
+  systems/acme/   sister company A
+  systems/beta/   sister company B</pre>
+  <p class="dim">A browser cannot hand a server a local folder path. Use
+    <a href="/browse?target=corpus">Browse server folders</a> or type the path;
+    the folder is read by the machine running the workbench.</p>
+</div>
+
+<h2>Outputs</h2>
+<div class="panel">
+  <p><strong>Register</strong> — candidates with source, locator, quote, standing,
+    definitions, conflicts, domains, gaps.</p>
+  <p><strong>Standards</strong> — SKOS, RDFS, OWL candidate/accepted, RDF/XML,
+    N-Triples, SHACL.</p>
+  <p><strong>Graph and data</strong> — Cypher, SQLite, JSON-LD, CSV/XLSX.</p>
+  <p><strong>Review</strong> — CSV/XLSX review pack and the loss report.</p>
+  <p><a href="/export">Open Export &amp; Conformance</a> to generate and download.</p>
+</div>
+
+<h2>Domains and sister companies</h2>
+<div class="panel">
+  <p><strong>Domains</strong> are functional scopes — CRM, Finance, HR, Marketing,
+    Support, Warehouse. A domain is inferred only when at least two signals agree:
+    the folder path, a <code>Domain:</code> declaration, and table membership.</p>
+  <p><strong>Sister companies</strong> are separate systems. Put their files under
+    <code>systems/&lt;name&gt;/</code>. Departments go under
+    <code>systems/&lt;name&gt;/departments/&lt;dept&gt;/</code>. Classes with the
+    same label are kept in separate scopes; the Systems page proposes
+    <code>closeMatch</code> links rather than merging them. This is the difference
+    between “both call it Customer” and “it is the same Customer.”</p>
+  <p><a href="/systems">Open Systems</a> to see namespaces and proposals.</p>
+</div>
+
+<h2>What it does not do</h2>
+<div class="panel">
+  <ul>
+    <li>It does not resolve individual records across systems (entity resolution).</li>
+    <li>It does not run an OWL reasoner; it exports an OWL module for one.</li>
+    <li>It does not validate instance data with SHACL yet.</li>
+    <li>It does not decide that a definition is true. A named person rules.</li>
+  </ul>
+</div>
+
+<h2>Start</h2>
+<div class="panel">
+  <p><a href="/sources">1. Sources — choose a folder and run analysis</a></p>
+  <p><a href="/settings">2. Settings — set default input/output folders</a></p>
+  <p><a href="/candidates">3. Candidates — inspect evidence and definitions</a></p>
+  <p><a href="/export">4. Export — generate Turtle/OWL/SKOS/SHACL files</a></p>
+</div>
+{% endblock %}

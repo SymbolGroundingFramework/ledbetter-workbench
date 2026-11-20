@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ detail.system }}</h1>
+<p class="lede">One business unit. Its departments are domains; its classes are
+its local ontology. Nothing here is merged with another unit.</p>
+
+<div class="panel">
+  <p><strong>{{ detail.classes }}</strong> class(es) across
+    <strong>{{ detail.departments | length }}</strong> department(s) ·
+    <strong>{{ detail.same_domain | length }}</strong> same-domain cross-unit match(es).</p>
+</div>
+
+<table>
+  <tr><th>Department</th><th class="right">Files</th><th>Classes</th><th></th></tr>
+  {% for dept in detail.departments %}
+  <tr>
+    <td><strong>{{ dept.department or "unscoped" }}</strong></td>
+    <td class="right">{{ dept.sources }}</td>
+    <td class="mono">
+      {% for row in detail.by_department.get(dept.department or "unscoped", []) %}
+      {{ row.label }}{% if not loop.last %}, {% endif %}
+      {% endfor %}
+    </td>
+    <td class="right">{% if dept.department %}<a href="/domains/{{ dept.department | urlencode }}">domain</a>{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<div class="panel">
+  <h2>Same-domain matches involving this unit</h2>
+  {% if detail.same_domain %}
+  <table>
+    <tr><th>This unit</th><th>Other unit</th><th>Domain</th><th class="right">Confidence</th><th>Status</th></tr>
+    {% for link in detail.same_domain %}
+    <tr>
+      <td class="mono">{{ link.label_a }} <span class="dim">({{ link.system_a }})</span></td>
+      <td class="mono">{{ link.label_b }} <span class="dim">({{ link.system_b }})</span></td>
+      <td><a href="/domains/{{ link.department_a | urlencode }}">{{ link.department_a }}</a></td>
+      <td class="right">{{ "%.2f" | format(link.confidence or 0) }}</td>
+      <td><span class="badge {{ link.status }}">{{ link.status }}</span></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="muted">No same-domain match involving this unit.</p>
+  {% endif %}
+  <p class="dim">See all units for a domain, or the
+    <a href="/cross-unit">cross-unit alignment</a> overview.</p>
+</div>
+{% endblock %}

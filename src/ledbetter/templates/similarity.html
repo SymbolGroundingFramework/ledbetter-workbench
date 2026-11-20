@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Identifier variants</h1>
+<p class="lede">Probable matches from spelling, common abbreviations, and proximity.
+<b>Inspection only:</b> this page writes nothing and decides nothing.</p>
+<p class="dim">Accepting or rejecting a mapping happens on
+  <a href="/reconciliation">Reconciliation</a>, where every proposal carries its
+  quotes and a decision. These variants are evidence for that decision, not a
+  separate queue.</p>
+
+<form class="filters" method="get" action="/similarity">
+  <div><label>Threshold</label><input name="threshold" value="{{ threshold }}"></div>
+  <div><button type="submit">Recompute</button></div>
+</form>
+
+<div class="panel">
+  <table>
+    <tr><th>Kind</th><th>A</th><th>B</th><th>Score</th><th>Canonical</th>
+      <th>Context</th><th>Assessment</th></tr>
+    {% for p in pairs %}
+    <tr>
+      <td><span class="badge">{{ p.kind }}</span></td>
+      <td>{{ p.a }}</td>
+      <td>{{ p.b }}</td>
+      <td>{{ p.score }}</td>
+      <td class="mono">{{ p.canonical }}</td>
+      <td class="muted">{{ p.context | join(", ") if p.context else "—" }}</td>
+      <td>{{ p.assessment }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% if not pairs %}<p class="muted">No pairs above {{ threshold }}.</p>{% endif %}
+</div>
+
+<p class="dim">Same-table, FK-related, and same-source pairs get a context bonus.
+Identical column names in different tables are treated as join keys, not variants.</p>
+{% endblock %}

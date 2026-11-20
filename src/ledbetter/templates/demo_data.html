@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Demo data</h1>
+<p class="lede">Fictitious corpora for building, testing, and demonstrating the
+workbench. Two kinds: <strong>type 1</strong> artifacts you derive the ontology
+from (DDL, code, docs, emails, tickets), and <strong>type 2</strong> transactional
+rows that populate instances and prove the pipeline. No real companies.</p>
+
+{% for c in items %}
+<div class="panel">
+  <h2 style="margin-top:0">{{ c.title }}</h2>
+  <p class="dim">{{ c.shape }} &middot; {{ c.files }} files
+    {% if c.csv_rows %}&middot; {{ "{:,}".format(c.csv_rows) }} data rows{% endif %}
+    {% if c.units %}&middot; {{ c.units }} business units{% endif %}</p>
+  <p>{{ c.blurb }}</p>
+  {% if c.shows %}
+  <p class="dim">Demonstrates: {% for s in c.shows %}<span class="tag">{{ s }}</span> {% endfor %}</p>
+  {% endif %}
+  <p class="dim mono" style="font-size:10.5px">
+    {% for ext, n in c.exts.items()|sort %}{{ ext }}×{{ n }}{% if not loop.last %} · {% endif %}{% endfor %}
+  </p>
+  <p class="dim mono">demo_corpus/{{ c.name }}/</p>
+  <div class="actions">
+    <form method="post" action="/analysis/start" style="display:inline">
+      <input type="hidden" name="folder" value="demo_corpus/{{ c.name }}">
+      <input type="hidden" name="mode" value="quick">
+      <input type="hidden" name="clean" value="1">
+      <button type="submit" class="accept">Analyze fresh</button>
+    </form>
+    <form method="post" action="/workspace" style="display:inline">
+      <input type="hidden" name="name" value="{{ c.name }}">
+      <button type="submit">Show its sources</button>
+    </form>
+    <span class="dim">Analyze fresh clears the register first, so one company's
+      ontology never mixes with another's.</span>
+  </div>
+</div>
+{% endfor %}
+
+<div class="panel">
+  <h2>How to use them</h2>
+  <table>
+    <tr><th>To show…</th><th>Point the workbench at</th></tr>
+    <tr><td>Does it run at all?</td><td class="mono">demo_corpus/easy</td></tr>
+    <tr><td>Extraction &amp; reconciliation</td><td class="mono">demo_corpus/complex</td></tr>
+    <tr><td>Cross-unit alignment, hierarchy</td><td class="mono">demo_corpus/conglomerate</td></tr>
+    <tr><td>Instances, guardrails, UMS handshake</td><td class="mono">demo_corpus/oltp</td></tr>
+    <tr><td>Prose rule &amp; relationship mining</td><td class="mono">demo_corpus/prose_lane</td></tr>
+  </table>
+</div>
+{% endblock %}

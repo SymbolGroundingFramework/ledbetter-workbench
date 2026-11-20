@@ -1,0 +1,11 @@
+{
+  "issues": [
+    {
+      "key": "HAU-1",
+      "summary": "Customer meaning differs between IT and Dispatch",
+      "status": "Open",
+      "description": "IT treats Customer as an integration tenant; Dispatch treats it as a party that tenders freight. Keep both scoped definitions until reviewed.",
+      "labels": ["customer", "conflict", "it"]
+    }
+  ]
+}

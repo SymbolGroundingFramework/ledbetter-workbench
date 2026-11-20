@@ -1,0 +1,6 @@
+kind: department
+name: Design
+system: interchange
+parent: interchange
+department: design
+domain: Intersections

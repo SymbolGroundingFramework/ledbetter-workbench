@@ -1,0 +1,11 @@
+{
+  "issues": [
+    {
+      "key": "INT-1",
+      "summary": "Customer meaning differs between IT and Design",
+      "status": "Open",
+      "description": "IT treats Customer as an integration tenant; Design treats it as a party that sponsors an intersection project. Keep both scoped definitions until reviewed.",
+      "labels": ["customer", "conflict", "it"]
+    }
+  ]
+}
