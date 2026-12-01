@@ -2,6 +2,8 @@
 
 **A local-first ontology workbench. Files in, model out.**
 
+Part of the [Symbol Grounding Framework](https://github.com/SymbolGroundingFramework). The workbench supplies the **ontology** — the authority a knowledge graph consults when it reasons — recovered from the files a company already has rather than modelled from scratch.
+
 Your business already has an ontology. It is scattered across database schemas,
 application code, tickets, emails, and documents. Ledbetter reads those files,
 reconstructs the ontology as **evidence-backed candidates**, and gives you a
